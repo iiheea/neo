@@ -1,0 +1,18 @@
+//kage:unit pixels
+package main
+var Stage,StageSize vec2
+var Colorizer vec4
+var Radius,RasterOnly float
+func stored(v float)float{return max(ceil(floor(clamp(v,0,1)*4096)/4096*255-.5),0)/255}
+func Fragment(position vec4,texCoord vec2,color,custom vec4)vec4{
+ p:=position.xy-imageDstOrigin()-Stage
+ t:=clamp(custom.x+.00001,0,1)
+ m:=t*Colorizer.x+Colorizer.y
+ if t>=.36{m=t*Colorizer.z+Colorizer.w}
+ if t>=.72{m=1}
+ d:=abs(p-StageSize*.5)-StageSize*.5+Radius
+ coverage:=clamp(.5-(length(max(d,0))+min(max(d.x,d.y),0)-Radius),0,1)
+ m=stored(m*coverage)
+ if RasterOnly!=0{return vec4(m)}
+ return floor(imageSrc0At(texCoord)*m*255+.5)/255
+}

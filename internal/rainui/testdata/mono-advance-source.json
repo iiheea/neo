@@ -1,0 +1,193 @@
+{
+  "hashes": {
+    "css/liquid-glass.css": "dd5dae8d9bcf54492fca717141926901d0b1a7ec4d631d9ca2cf27ec4afc77c6",
+    "css/liquid-native.css": "f4f1cbfa64f5d3bfcc35fb86ac1ca695d02b6c3bbb4f1f4d3214141f41b57f86"
+  },
+  "frames": [
+    {
+      "size": 12,
+      "weight": 700,
+      "spacing": -0.24,
+      "family": "NSimSun",
+      "font": "bold 12px NSimSun",
+      "canvasWidth": 39,
+      "domWidth": 38.28125,
+      "chars": [
+        {
+          "ch": "\u672a",
+          "x": 315,
+          "w": 12.765625
+        },
+        {
+          "ch": "\u8fde",
+          "x": 327.75,
+          "w": 12.78125
+        },
+        {
+          "ch": "\u63a5",
+          "x": 340.515625,
+          "w": 12.765625
+        }
+      ],
+      "fonts": {
+        "fonts": [
+          {
+            "familyName": "NSimSun",
+            "postScriptName": "NSimSun",
+            "isCustomFont": false,
+            "glyphCount": 3
+          }
+        ]
+      },
+      "withoutSynthesis": 38.28125
+    },
+    {
+      "size": 16,
+      "weight": 700,
+      "spacing": -0.32,
+      "family": "NSimSun",
+      "font": "bold 16px NSimSun",
+      "canvasWidth": 51,
+      "domWidth": 50.046875,
+      "chars": [
+        {
+          "ch": "\u672a",
+          "x": 315,
+          "w": 16.6875
+        },
+        {
+          "ch": "\u8fde",
+          "x": 331.671875,
+          "w": 16.703125
+        },
+        {
+          "ch": "\u63a5",
+          "x": 348.359375,
+          "w": 16.6875
+        }
+      ],
+      "fonts": {
+        "fonts": [
+          {
+            "familyName": "NSimSun",
+            "postScriptName": "NSimSun",
+            "isCustomFont": false,
+            "glyphCount": 3
+          }
+        ]
+      },
+      "withoutSynthesis": 50.046875
+    },
+    {
+      "size": 20,
+      "weight": 700,
+      "spacing": -0.4,
+      "family": "NSimSun",
+      "font": "bold 20px NSimSun",
+      "canvasWidth": 61.171875,
+      "domWidth": 59.984375,
+      "chars": [
+        {
+          "ch": "\u672a",
+          "x": 315,
+          "w": 20
+        },
+        {
+          "ch": "\u8fde",
+          "x": 334.984375,
+          "w": 20
+        },
+        {
+          "ch": "\u63a5",
+          "x": 354.96875,
+          "w": 20.015625
+        }
+      ],
+      "fonts": {
+        "fonts": [
+          {
+            "familyName": "NSimSun",
+            "postScriptName": "NSimSun",
+            "isCustomFont": false,
+            "glyphCount": 3
+          }
+        ]
+      },
+      "withoutSynthesis": 59.984375
+    },
+    {
+      "size": 26,
+      "weight": 700,
+      "spacing": -0.52,
+      "family": "NSimSun",
+      "font": "bold 26px NSimSun",
+      "canvasWidth": 79.5234375,
+      "domWidth": 77.96875,
+      "chars": [
+        {
+          "ch": "\u672a",
+          "x": 315,
+          "w": 26
+        },
+        {
+          "ch": "\u8fde",
+          "x": 340.984375,
+          "w": 26
+        },
+        {
+          "ch": "\u63a5",
+          "x": 366.96875,
+          "w": 26
+        }
+      ],
+      "fonts": {
+        "fonts": [
+          {
+            "familyName": "NSimSun",
+            "postScriptName": "NSimSun",
+            "isCustomFont": false,
+            "glyphCount": 3
+          }
+        ]
+      },
+      "withoutSynthesis": 77.96875
+    },
+    {
+      "size": 32,
+      "weight": 700,
+      "spacing": -0.64,
+      "family": "NSimSun",
+      "font": "bold 32px NSimSun",
+      "canvasWidth": 97.875,
+      "domWidth": 95.96875,
+      "chars": [
+        {
+          "ch": "\u672a",
+          "x": 315,
+          "w": 32
+        },
+        {
+          "ch": "\u8fde",
+          "x": 346.984375,
+          "w": 32
+        },
+        {
+          "ch": "\u63a5",
+          "x": 378.96875,
+          "w": 32
+        }
+      ],
+      "fonts": {
+        "fonts": [
+          {
+            "familyName": "NSimSun",
+            "postScriptName": "NSimSun",
+            "isCustomFont": false,
+            "glyphCount": 3
+          }
+        ]
+      },
+      "withoutSynthesis": 95.96875
+    }
+  ]
+}

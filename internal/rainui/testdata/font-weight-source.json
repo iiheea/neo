@@ -1,0 +1,392 @@
+{
+  "source": "Original font family in full document; named Text instances selected by Windows, measured by scripts/inspect-matched-source.mjs",
+  "hashes": {
+    "index.html": "a416018c5b3a7323641f9f8b92a68988162a9cd67d3482325dd55315f05b91a2",
+    "css/liquid-glass.css": "dd5dae8d9bcf54492fca717141926901d0b1a7ec4d631d9ca2cf27ec4afc77c6",
+    "css/liquid-native.css": "f4f1cbfa64f5d3bfcc35fb86ac1ca695d02b6c3bbb4f1f4d3214141f41b57f86",
+    "css/subscription-cards.css": "de38819c462586b8cabd094c0db7aa85ce1faa1804687833ff9b8ea2d0154ba6",
+    "js/connection-orb.js": "502255374d31e448110e65bdef45f3a367c954d6f5733ed1349faeb8ffda95b9",
+    "js/liquid-app.js": "132e3d3f1766380d3d3679e30718f663065114201b48e0ae77923d54e3aa9b2a",
+    "js/liquid-native.js": "874d8579eb6942c9b0edf434c49bad21affad8682d5f47b83d4656cc4a0fa733"
+  },
+  "fontHash": "27ca1ab4bd5ad3b0404ee6a9a03b143408dbd7e5a4c9e4b2054639c03fc0f682",
+  "samples": [
+    {
+      "weight": 100,
+      "width": 69.890625,
+      "font": "100 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text-Light",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 200,
+      "width": 69.890625,
+      "font": "200 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text-Light",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 300,
+      "width": 69.890625,
+      "font": "300 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text-Light",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 325,
+      "width": 69.890625,
+      "font": "325 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text-Light",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 326,
+      "width": 71.734375,
+      "font": "326 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text-Semilight",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 349,
+      "width": 71.734375,
+      "font": "349 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text-Semilight",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 350,
+      "width": 71.734375,
+      "font": "350 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text-Semilight",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 374,
+      "width": 71.734375,
+      "font": "374 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text-Semilight",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 375,
+      "width": 71.734375,
+      "font": "375 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text-Semilight",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 376,
+      "width": 73.625,
+      "font": "376 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 400,
+      "width": 73.625,
+      "font": "14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 449,
+      "width": 73.625,
+      "font": "449 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 450,
+      "width": 73.625,
+      "font": "450 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 451,
+      "width": 73.625,
+      "font": "451 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 499,
+      "width": 73.625,
+      "font": "499 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 500,
+      "width": 76.46875,
+      "font": "500 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text-Semibold",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 501,
+      "width": 76.46875,
+      "font": "501 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text-Semibold",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 550,
+      "width": 76.46875,
+      "font": "550 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text-Semibold",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 600,
+      "width": 76.46875,
+      "font": "600 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text-Semibold",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 620,
+      "width": 76.46875,
+      "font": "620 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text-Semibold",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 624,
+      "width": 76.46875,
+      "font": "624 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text-Semibold",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 625,
+      "width": 76.46875,
+      "font": "625 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text-Semibold",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 649,
+      "width": 76.46875,
+      "font": "649 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text-Semibold",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 650,
+      "width": 79.953125,
+      "font": "650 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text-Bold",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 651,
+      "width": 79.953125,
+      "font": "651 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text-Bold",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 660,
+      "width": 79.953125,
+      "font": "660 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text-Bold",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 700,
+      "width": 79.953125,
+      "font": "700 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text-Bold",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 800,
+      "width": 79.953125,
+      "font": "800 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text-Bold",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    },
+    {
+      "weight": 900,
+      "width": 79.953125,
+      "font": "900 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+      "fonts": [
+        {
+          "familyName": "Segoe UI Variable",
+          "postScriptName": "Segoe-UI-Variable-Text-Bold",
+          "isCustomFont": false,
+          "glyphCount": 12
+        }
+      ]
+    }
+  ]
+}

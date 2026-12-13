@@ -1,0 +1,12 @@
+{
+  "source": "Complete production DOM; Canvas and Range measurements in artifacts/pages-expanded-b/source-comparison-selected.json",
+  "samples": [
+    {"text":"0.2.0-dev","size":10.5,"weight":600,"tabular":true,"width":44.004638671875,"box":60.015625},
+    {"text":"简体中文","size":10.5,"weight":600,"tabular":true,"width":42,"box":58},
+    {"text":"17890 · 修改","size":11,"weight":600,"tabular":false,"width":59.39892578125,"box":81.40625},
+    {"text":"17891 · 修改","size":11,"weight":600,"tabular":false,"width":57.7392578125,"box":79.75},
+    {"text":"选择备用节点","size":11,"weight":600,"tabular":false,"width":66,"box":88},
+    {"text":"配置映射","size":11,"weight":600,"tabular":false,"width":44,"box":66},
+    {"text":"修改 DNS","size":11,"weight":600,"tabular":false,"width":47.3408203125,"box":69.34375}
+  ]
+}

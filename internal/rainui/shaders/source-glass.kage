@@ -1,0 +1,56 @@
+//kage:unit pixels
+// Source: liquid-glass.css (.lg-glass-bg / .lg-card) and
+// subscription-cards.css (.nr-card). No added vertical lighting gradient.
+package main
+
+var Size, Origin, BackdropScale vec2
+var Radius, BorderWidth, InsetHighlight, BottomInset, HasBackdrop, OverlayOpacity float
+var Tint, Border vec4
+var Adjust vec3
+var GradientTop, GradientMiddle, GradientBottom vec4
+var GradientAt float
+var GradientDirection vec2
+
+func sample(p vec2) vec4 {
+ q:=p-.5;i:=floor(q)+.5;f:=fract(q)
+ low:=imageSrc0Origin()+.5;high:=imageSrc0Origin()+imageSrc0Size()-.5
+ return mix(mix(imageSrc0At(clamp(i,low,high)),imageSrc0At(clamp(i+vec2(1,0),low,high)),f.x),mix(imageSrc0At(clamp(i+vec2(0,1),low,high)),imageSrc0At(clamp(i+1,low,high)),f.x),f.y)
+}
+func roundedDistance(p, size vec2, radius float) float {
+ q:=abs(p-size*.5)-size*.5+radius
+ return length(max(q,0))+min(max(q.x,q.y),0)-radius
+}
+func Fragment(position vec4,texCoord vec2,color vec4) vec4 {
+ p:=texCoord-imageSrc0Origin()
+ d:=roundedDistance(p,Size,Radius)
+ mask:=1-smoothstep(-.5,.5,d)
+ col:=vec4(0)
+ if HasBackdrop>0 {col=sample((Origin+p)*BackdropScale+imageSrc0Origin())}
+ if col.a>0 {
+  rgb:=col.rgb/col.a
+  rgb=mix(vec3(dot(rgb,vec3(.213,.715,.072))),rgb,Adjust.x)
+  rgb=(rgb-.5)*Adjust.y+.5
+  col.rgb=clamp(rgb*Adjust.z,0,1)*col.a
+ }
+ tint:=Tint
+ if GradientAt>0 {
+  direction:=GradientDirection
+  if length(direction)<.1 {direction=vec2(0,1)}
+  span:=dot(abs(direction),Size)
+  t:=clamp(dot(p-Size*.5,direction)/span+.5,0,1)
+  if t<GradientAt {tint=mix(GradientTop,GradientMiddle,t/GradientAt)} else {tint=mix(GradientMiddle,GradientBottom,(t-GradientAt)/(1-GradientAt))}
+ }
+ col=vec4(tint.rgb*tint.a,tint.a)+col*(1-tint.a)
+ // CSS inset 0 1px 0 #ffffff0a follows the top rounded contour.
+ shifted:=roundedDistance(p-vec2(0,BorderWidth),Size,Radius)
+ hi:=(smoothstep(-.5,.5,shifted)-smoothstep(-.5,.5,d))*InsetHighlight
+ col=vec4(vec3(hi),hi)+col*(1-hi)
+ shifted=roundedDistance(p+vec2(0,BorderWidth),Size,Radius)
+ hi=(smoothstep(-.5,.5,shifted)-smoothstep(-.5,.5,d))*BottomInset
+ col=vec4(vec3(hi),hi)+col*(1-hi)
+ edge:=smoothstep(-BorderWidth-.5,-BorderWidth+.5,d)*Border.a
+ col=vec4(Border.rgb*edge,edge)+col*(1-edge)
+ opacity:=OverlayOpacity
+ if opacity<=0 {opacity=1}
+ return col*mask*opacity
+}

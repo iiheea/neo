@@ -1,0 +1,31 @@
+//kage:unit pixels
+package main
+var MaskOrigin,OutputSize vec2
+var White,Radius float
+var Stage,StageSize vec2
+var Recorded float
+var TileSize vec2
+var TextureClamp vec4
+func Fragment(position vec4,texCoord vec2,color,custom vec4)vec4{
+ p:=position.xy-imageDstOrigin()
+ q:=p-MaskOrigin-.5
+ if Recorded!=0{
+  uv:=clamp(custom.xy,TextureClamp.xy/TileSize,TextureClamp.zw/TileSize)
+  uv=floor(uv*2097152)/2097152
+  q=uv*TileSize-.5
+ }
+ f:=floor(fract(q)*256+.5)
+ cross:=floor(f.x*f.y/256+.5)
+ w:=vec4(256-f.x-f.y+cross,f.x-cross,f.y-cross,cross)/256
+ q=floor(q)+.5+imageSrc0Origin()
+ mask:=floor((floor(imageSrc1AtFromSrc0Pos(q).a*255+.5)*w.x+floor(imageSrc1AtFromSrc0Pos(q+vec2(1,0)).a*255+.5)*w.y+floor(imageSrc1AtFromSrc0Pos(q+vec2(0,1)).a*255+.5)*w.z+floor(imageSrc1AtFromSrc0Pos(q+vec2(1,1)).a*255+.5)*w.w)*257+.5)/65535
+ mask=floor(mask*255+.5)/255
+ clip:=vec2(1)
+ if White!=0{
+  d:=abs(p-Stage-StageSize*.5)-StageSize*.5+Radius
+  coverage:=clamp(.5-(length(max(d,0))+min(max(d.x,d.y),0)-Radius),0,1)
+  coverage=max(ceil(floor(coverage*4096)/4096*255-.5),0)/255
+  return floor(vec4(coverage)*mask*clip.x*clip.y*255+.5)/255
+ }
+ return floor(imageSrc0At(p+imageSrc0Origin())*mask*clip.x*clip.y*255+.5)/255
+}

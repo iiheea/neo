@@ -1,0 +1,18 @@
+{
+  "name": "Rain",
+  "version": "0.2.1-rc.7",
+  "build_label": "tun-phantom-20261213-v53",
+  "packaged_at_jst": "2026-12-13T15:20:55.8588656+09:00",
+  "toolchain": "go version go1.26.11 windows/amd64",
+  "cgo_enabled": false,
+  "executable_sha256": "28085E84BF7E17790A0E94C49270D85A77B7EADD2D682CB99216CB728970BBB8",
+  "runtime_sha256": {
+    "geoip.dat": "4A1B1EDDABF5614FA51DD93AC0498856CB82DD65933CD6D6D5890D8C7BB5E902",
+    "geosite.dat": "77CC7CC99D8A6F606A8C266308501E26FD7038B9C0508DB0E551B933C41CDEDF",
+    "libcronet.dll": "3217C6260FBCA5F16072E0B79735742F40109A63BB0FF88FD6B96DD6B54A2928",
+    "sing-box.exe": "5C19BB3F8C12D4E85B3D47FE63123A7624B314B58DD7A8E32F51004F1C4D2FAF",
+    "wintun.dll": "E5DA8447DC2C320EDC0FC52FA01885C103DE8C118481F683643CACC3220DAFCE",
+    "xray.exe": "1CA7A2CF61BA2C5D20B21A80D405B57933939751081CB289F07BD8DDF7CC3185"
+  },
+  "validation": "916 main tests passed, 79 skipped; 40 engine tests passed. Same-machine read-only stale-adapter preflight, six sing-box config checks. Live TUN and full 250 MiB acceptance pending."
+}

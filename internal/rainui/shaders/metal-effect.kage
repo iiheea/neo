@@ -1,0 +1,33 @@
+//kage:unit pixels
+// metal-fx un/wi compositing, adapted from canvas masks to GPU masks.
+package main
+var Mode, Opacity, OuterClip, Margin, Radius, Saturation, Brightness float
+var Size, Span vec2
+func sample2(p vec2)vec4{
+ q:=p-.5;i:=floor(q)+.5;f:=fract(q)
+ // Ebitengine 2.10 imageSrcNAt is also expressed relative to source 0.
+ // Only its extent comes from source 2; never add its atlas origin twice.
+ low:=imageSrc0Origin()+.5;high:=imageSrc0Origin()+imageSrc2Size()-.5
+ return mix(mix(imageSrc2AtFromSrc0Pos(clamp(i,low,high)),imageSrc2AtFromSrc0Pos(clamp(i+vec2(1,0),low,high)),f.x),mix(imageSrc2AtFromSrc0Pos(clamp(i+vec2(0,1),low,high)),imageSrc2AtFromSrc0Pos(clamp(i+1,low,high)),f.x),f.y)
+}
+func Fragment(position vec4,texCoord vec2,color vec4)vec4 {
+ p:=texCoord-imageSrc0Origin()
+ if Mode>2.5 {a:=imageSrc0At(texCoord).a*(1-imageSrc1AtFromSrc0Pos(texCoord).a)*Opacity;return vec4(a)}
+ if Mode<.5 {
+  uv:=(p-Margin)/Size
+  c:=sample2(imageSrc0Origin()+(.5+(uv-.5)*Span)*imageSrc2Size())
+  a:=(1-imageSrc1AtFromSrc0Pos(texCoord).a)*mix(1,imageSrc0At(texCoord).a,OuterClip)*Opacity
+  return c*a
+ }
+ if Mode<1.5 {
+  outer:=imageSrc0At(texCoord).a;inner:=imageSrc1AtFromSrc0Pos(texCoord).a
+  c:=imageSrc2AtFromSrc0Pos(texCoord)
+  return c*(.5*(1-outer)+outer*(1-inner))*Opacity
+ }
+ c:=imageSrc0At(texCoord)
+ if c.a<=0{return vec4(0)}
+ rgb:=c.rgb/c.a;lum:=dot(rgb,vec3(.2126,.7152,.0722));rgb=clamp(mix(vec3(lum),rgb,Saturation)*Brightness,0,1)
+ q:=abs(p-Size*.5)-Size*.5+Radius;d:=length(max(q,0))+min(max(q.x,q.y),0)-Radius
+ a:=c.a*(1-smoothstep(-.5,.5,d))*Opacity
+ return vec4(rgb*a,a)
+}

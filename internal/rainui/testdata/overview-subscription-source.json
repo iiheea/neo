@@ -1,0 +1,1826 @@
+{
+  "source": "Complete original document; original settled DOM geometry and platform font selection, captured by scripts/inspect-matched-source.mjs",
+  "hashes": {
+    "index.html": "a416018c5b3a7323641f9f8b92a68988162a9cd67d3482325dd55315f05b91a2",
+    "css/liquid-glass.css": "dd5dae8d9bcf54492fca717141926901d0b1a7ec4d631d9ca2cf27ec4afc77c6",
+    "css/liquid-native.css": "f4f1cbfa64f5d3bfcc35fb86ac1ca695d02b6c3bbb4f1f4d3214141f41b57f86",
+    "css/subscription-cards.css": "de38819c462586b8cabd094c0db7aa85ce1faa1804687833ff9b8ea2d0154ba6",
+    "js/connection-orb.js": "502255374d31e448110e65bdef45f3a367c954d6f5733ed1349faeb8ffda95b9",
+    "js/liquid-app.js": "132e3d3f1766380d3d3679e30718f663065114201b48e0ae77923d54e3aa9b2a",
+    "js/liquid-native.js": "874d8579eb6942c9b0edf434c49bad21affad8682d5f47b83d4656cc4a0fa733"
+  },
+  "fontHash": "27ca1ab4bd5ad3b0404ee6a9a03b143408dbd7e5a4c9e4b2054639c03fc0f682",
+  "state": {
+    "version": 1,
+    "settings": {
+      "kernelPath": "",
+      "socksPort": 17890,
+      "httpPort": 17891,
+      "dark": false,
+      "autoUpdateHours": 12
+    },
+    "nodes": [
+      {
+        "id": "c9ca1bdd0c9fc362c848d313",
+        "subscriptionId": "preview-a",
+        "name": "日本 · 东京",
+        "protocol": "vless",
+        "server": "192.0.2.1",
+        "port": 443,
+        "uuid": "00000000-0000-4000-8000-000000000001",
+        "security": "tls",
+        "sni": "example.invalid",
+        "network": "tcp"
+      },
+      {
+        "id": "3300b27bf9fde75013e6e20a",
+        "subscriptionId": "preview-a",
+        "name": "东京 · 02",
+        "protocol": "vless",
+        "server": "192.0.2.1",
+        "port": 443,
+        "uuid": "00000000-0000-4000-8000-000000000002",
+        "security": "tls",
+        "sni": "example.invalid",
+        "network": "tcp"
+      },
+      {
+        "id": "b9089ac1417adaedc619b581",
+        "subscriptionId": "preview-a",
+        "name": "东京 · 03",
+        "protocol": "vless",
+        "server": "192.0.2.1",
+        "port": 443,
+        "uuid": "00000000-0000-4000-8000-000000000003",
+        "security": "tls",
+        "sni": "example.invalid",
+        "network": "tcp"
+      },
+      {
+        "id": "7c15780c2e531a02792f0818",
+        "subscriptionId": "preview-a",
+        "name": "东京 · 04",
+        "protocol": "vless",
+        "server": "192.0.2.1",
+        "port": 443,
+        "uuid": "00000000-0000-4000-8000-000000000004",
+        "security": "tls",
+        "sni": "example.invalid",
+        "network": "tcp"
+      },
+      {
+        "id": "a169adafbf4c86f1fd733d1f",
+        "subscriptionId": "preview-b",
+        "name": "东京 · 05",
+        "protocol": "vless",
+        "server": "192.0.2.1",
+        "port": 443,
+        "uuid": "00000000-0000-4000-8000-000000000005",
+        "security": "tls",
+        "sni": "example.invalid",
+        "network": "tcp"
+      },
+      {
+        "id": "19768f8f26eb1b01b9569001",
+        "subscriptionId": "preview-b",
+        "name": "东京 · 06",
+        "protocol": "vless",
+        "server": "192.0.2.1",
+        "port": 443,
+        "uuid": "00000000-0000-4000-8000-000000000006",
+        "security": "tls",
+        "sni": "example.invalid",
+        "network": "tcp"
+      },
+      {
+        "id": "c50b38de648a81385443e0c8",
+        "subscriptionId": "preview-b",
+        "name": "东京 · 07",
+        "protocol": "vless",
+        "server": "192.0.2.1",
+        "port": 443,
+        "uuid": "00000000-0000-4000-8000-000000000007",
+        "security": "tls",
+        "sni": "example.invalid",
+        "network": "tcp"
+      },
+      {
+        "id": "22b866e188a8ddbc2f7b0d81",
+        "subscriptionId": "preview-b",
+        "name": "东京 · 08",
+        "protocol": "vless",
+        "server": "192.0.2.1",
+        "port": 443,
+        "uuid": "00000000-0000-4000-8000-000000000008",
+        "security": "tls",
+        "sni": "example.invalid",
+        "network": "tcp"
+      },
+      {
+        "id": "d1c014707b868006f5b43091",
+        "subscriptionId": "preview-b",
+        "name": "东京 · 09",
+        "protocol": "vless",
+        "server": "192.0.2.1",
+        "port": 443,
+        "uuid": "00000000-0000-4000-8000-000000000009",
+        "security": "tls",
+        "sni": "example.invalid",
+        "network": "tcp"
+      }
+    ],
+    "subscriptions": [
+      {
+        "id": "preview-a",
+        "name": "Rain · Tokyo",
+        "url": "https://example.invalid/tokyo",
+        "updatedAt": "2026-12-05T02:24:40.3765141+09:00",
+        "quota": {
+          "upload": 0,
+          "download": 33772535808,
+          "total": 107374182400,
+          "expire": 1893456000
+        },
+        "attemptedAt": "0001-01-01T00:00:00Z"
+      },
+      {
+        "id": "preview-b",
+        "name": "Rain · Seattle · 用于确认来源分组完整换行long-source-用于确认来源分组完整换行long-source-用于确认来源分组完整换行long-source-",
+        "url": "https://example.invalid/seattle",
+        "updatedAt": "2026-12-05T00:24:40.3765141+09:00",
+        "quota": {},
+        "attemptedAt": "0001-01-01T00:00:00Z"
+      }
+    ],
+    "selectedId": "c9ca1bdd0c9fc362c848d313",
+    "primarySubscriptionId": "preview-a",
+    "subscriptionRecords": [
+      {
+        "id": "fixture-failure",
+        "subscriptionId": "preview-b",
+        "name": "Rain · Seattle 更新失败的长名称用于确认所有文字都保留",
+        "start": "2026-12-05T02:24:40.3765141+09:00",
+        "end": "2026-12-05T02:24:41.3765141+09:00",
+        "trigger": "手动更新",
+        "result": "失败",
+        "http": 503,
+        "nodeCount": 0,
+        "elapsedMs": 1034,
+        "host": "example.invalid",
+        "error": "订阅服务器暂时不可用，旧节点保留。长错误信息和没有空格的server-response-verification-failure-长错误信息和没有空格的server-response-verification-failure-长错误信息和没有空格的server-response-verification-failure-长错误信息和没有空格的server-response-verification-failure-长错误信息和没有空格的server-response-verification-failure-长错误信息和没有空格的server-response-verification-failure-",
+        "parseError": "—"
+      },
+      {
+        "id": "fixture-success",
+        "subscriptionId": "preview-a",
+        "name": "Rain · Tokyo",
+        "start": "2026-12-05T01:24:40.3765141+09:00",
+        "end": "2026-12-05T01:24:41.2765141+09:00",
+        "trigger": "定时更新",
+        "result": "成功",
+        "http": 200,
+        "nodeCount": 4,
+        "elapsedMs": 900,
+        "host": "example.invalid"
+      }
+    ],
+    "dailyUsage": [
+      {
+        "date": "2026-11-06",
+        "upload": 0,
+        "download": 7382586042
+      },
+      {
+        "date": "2026-11-07",
+        "upload": 31415926,
+        "download": 567891234
+      },
+      {
+        "date": "2026-11-08",
+        "upload": 62831852,
+        "download": 4543129872
+      },
+      {
+        "date": "2026-11-09",
+        "upload": 94247778,
+        "download": 8518368510
+      },
+      {
+        "date": "2026-11-10",
+        "upload": 125663704,
+        "download": 1703673702
+      },
+      {
+        "date": "2026-11-11",
+        "upload": 157079630,
+        "download": 5678912340
+      },
+      {
+        "date": "2026-11-12",
+        "upload": 188495556,
+        "download": 9654150978
+      },
+      {
+        "date": "2026-11-13",
+        "upload": 219911482,
+        "download": 2839456170
+      },
+      {
+        "date": "2026-11-14",
+        "upload": 251327408,
+        "download": 6814694808
+      },
+      {
+        "date": "2026-11-15",
+        "upload": 282743334,
+        "download": 0
+      },
+      {
+        "date": "2026-11-16",
+        "upload": 314159260,
+        "download": 3975238638
+      },
+      {
+        "date": "2026-11-17",
+        "upload": 345575186,
+        "download": 7950477276
+      },
+      {
+        "date": "2026-11-18",
+        "upload": 376991112,
+        "download": 1135782468
+      },
+      {
+        "date": "2026-11-19",
+        "upload": 408407038,
+        "download": 5111021106
+      },
+      {
+        "date": "2026-11-20",
+        "upload": 439822964,
+        "download": 9086259744
+      },
+      {
+        "date": "2026-11-21",
+        "upload": 471238890,
+        "download": 2271564936
+      },
+      {
+        "date": "2026-11-22",
+        "upload": 502654816,
+        "download": 6246803574
+      },
+      {
+        "date": "2026-11-23",
+        "upload": 534070742,
+        "download": 10222042212
+      },
+      {
+        "date": "2026-11-24",
+        "upload": 565486668,
+        "download": 3407347404
+      },
+      {
+        "date": "2026-11-25",
+        "upload": 596902594,
+        "download": 7382586042
+      },
+      {
+        "date": "2026-11-26",
+        "upload": 628318520,
+        "download": 567891234
+      },
+      {
+        "date": "2026-11-27",
+        "upload": 659734446,
+        "download": 4543129872
+      },
+      {
+        "date": "2026-11-28",
+        "upload": 691150372,
+        "download": 8518368510
+      },
+      {
+        "date": "2026-11-29",
+        "upload": 722566298,
+        "download": 1703673702
+      },
+      {
+        "date": "2026-11-30",
+        "upload": 753982224,
+        "download": 5678912340
+      },
+      {
+        "date": "2026-12-01",
+        "upload": 785398150,
+        "download": 9654150978
+      },
+      {
+        "date": "2026-12-02",
+        "upload": 816814076,
+        "download": 2839456170
+      },
+      {
+        "date": "2026-12-03",
+        "upload": 848230002,
+        "download": 6814694808
+      },
+      {
+        "date": "2026-12-04",
+        "upload": 879645928,
+        "download": 0
+      },
+      {
+        "date": "2026-12-05",
+        "upload": 911061854,
+        "download": 3975238638
+      }
+    ]
+  },
+  "cases": [
+    {
+      "width": 1913,
+      "fields": {
+        ".bento-row-3>.lg-card:nth-child(1)": {
+          "x": 225,
+          "y": 318,
+          "w": 407.5,
+          "h": 144,
+          "text": "\n                    \n                      \n                        \n                          \n                          局域网与端口\n                        \n                        \n                          \n                        \n                      \n                      \n                        127.0.0.1\n                        SOCKS5 17890 / HTTP 17891\n                      \n                    \n                  ",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 225,
+            "y": 318,
+            "w": 407.5,
+            "h": 144
+          }
+        },
+        ".lan-info-group": {
+          "x": 240,
+          "y": 409,
+          "w": 377.5,
+          "h": 40,
+          "text": "\n                        127.0.0.1\n                        SOCKS5 17890 / HTTP 17891\n                      ",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "40px 0px 0px",
+          "padding": "0px 0px 2px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 240,
+            "y": 409,
+            "w": 377.5,
+            "h": 38
+          }
+        },
+        "#dash-lan-ip": {
+          "x": 240,
+          "y": 409,
+          "w": 377.5,
+          "h": 21,
+          "text": "127.0.0.1",
+          "font": "",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 240,
+            "y": 409,
+            "w": 91.6875,
+            "h": 21
+          }
+        },
+        "#dash-ports-txt": {
+          "x": 240,
+          "y": 434,
+          "w": 377.5,
+          "h": 13,
+          "text": "SOCKS5 17890 / HTTP 17891",
+          "font": "",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 240,
+            "y": 434,
+            "w": 161.140625,
+            "h": 13
+          }
+        },
+        ".bento-row-3>.lg-card:nth-child(2)": {
+          "x": 644.5,
+          "y": 318,
+          "w": 407.5,
+          "h": 144,
+          "text": "\n                    \n                      \n                        \n                          \n                          当前订阅\n                        \n                      \n                      \n                        Rain · Tokyo\n                        剩 1124 天\n                      \n                      \n                        \n                      \n                      \n                        31% 已用\n                        31.453125 / 100 GB\n                      \n                    \n                  ",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 644.5,
+            "y": 318,
+            "w": 407.5,
+            "h": 144
+          }
+        },
+        ".bento-row-3>.lg-card:nth-child(2)>.card-inner": {
+          "x": 644.5,
+          "y": 318,
+          "w": 407.5,
+          "h": 106,
+          "text": "\n                      \n                        \n                          \n                          当前订阅\n                        \n                      \n                      \n                        Rain · Tokyo\n                        剩 1124 天\n                      \n                      \n                        \n                      \n                      \n                        31% 已用\n                        31.453125 / 100 GB\n                      \n                    ",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "13px 15px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 659.5,
+            "y": 331,
+            "w": 377.5,
+            "h": 80
+          }
+        },
+        ".bento-row-3>.lg-card:nth-child(2) .card-head": {
+          "x": 659.5,
+          "y": 331,
+          "w": 377.5,
+          "h": 16,
+          "text": "\n                        \n                          \n                          当前订阅\n                        \n                      ",
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "center",
+          "textRect": {
+            "x": 659.5,
+            "y": 331,
+            "w": 69,
+            "h": 16
+          }
+        },
+        ".prof-title-line": {
+          "x": 659.5,
+          "y": 355,
+          "w": 377.5,
+          "h": 19,
+          "text": "\n                        Rain · Tokyo\n                        剩 1124 天\n                      ",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "8px 0px 0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "baseline",
+          "textRect": {
+            "x": 659.5,
+            "y": 355,
+            "w": 377.5,
+            "h": 19
+          }
+        },
+        "#dash-sub-name": {
+          "x": 659.5,
+          "y": 355,
+          "w": 79.953125,
+          "h": 19,
+          "text": "Rain · Tokyo",
+          "font": "660 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 659.5,
+            "y": 355,
+            "w": 79.953125,
+            "h": 19
+          }
+        },
+        "#dash-sub-days": {
+          "x": 985.25,
+          "y": 358,
+          "w": 51.75,
+          "h": 15,
+          "text": "剩 1124 天",
+          "font": "",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 985.25,
+            "y": 358,
+            "w": 51.75,
+            "h": 15
+          }
+        },
+        ".sub-progress-track": {
+          "x": 659.5,
+          "y": 386,
+          "w": 377.5,
+          "h": 8,
+          "text": "\n                        \n                      ",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "12px 0px 0px",
+          "padding": "1px",
+          "border": "1px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 661.5,
+            "y": 388,
+            "w": 115.78125,
+            "h": 4
+          }
+        },
+        "#dash-sub-fill": {
+          "x": 661.5,
+          "y": 388,
+          "w": 115.78125,
+          "h": 4,
+          "text": "",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        ".prof-stats-line": {
+          "x": 659.5,
+          "y": 394,
+          "w": 377.5,
+          "h": 17,
+          "text": "\n                        31% 已用\n                        31.453125 / 100 GB\n                      ",
+          "font": "",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "baseline",
+          "textRect": {
+            "x": 659.5,
+            "y": 394,
+            "w": 377.5,
+            "h": 17
+          }
+        },
+        "#dash-sub-pct": {
+          "x": 659.5,
+          "y": 394,
+          "w": 55.828125,
+          "h": 17,
+          "text": "31% 已用",
+          "font": "",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 659.5,
+            "y": 394,
+            "w": 55.828125,
+            "h": 17
+          }
+        },
+        "#dash-sub-quota": {
+          "x": 942.203125,
+          "y": 396,
+          "w": 94.796875,
+          "h": 15,
+          "text": "31.453125 / 100 GB",
+          "font": "",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 942.203125,
+            "y": 396,
+            "w": 94.796875,
+            "h": 15
+          }
+        }
+      },
+      "diagnostics": {
+        "font": {
+          "family": "\"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "size": "14px",
+          "weight": "660",
+          "stretch": "100%",
+          "kerning": "auto",
+          "optical": "auto",
+          "features": "normal",
+          "variations": "normal",
+          "letterSpacing": "normal",
+          "textRendering": "optimizelegibility"
+        },
+        "canvasWidth": 79.953125,
+        "chars": [
+          {
+            "char": "R",
+            "width": 9.140625
+          },
+          {
+            "char": "a",
+            "width": 7.5625
+          },
+          {
+            "char": "i",
+            "width": 3.984375
+          },
+          {
+            "char": "n",
+            "width": 8.484375
+          },
+          {
+            "char": " ",
+            "width": 3.875
+          },
+          {
+            "char": "·",
+            "width": 3.8125
+          },
+          {
+            "char": " ",
+            "width": 3.875
+          },
+          {
+            "char": "T",
+            "width": 6.859375
+          },
+          {
+            "char": "o",
+            "width": 8.578125
+          },
+          {
+            "char": "k",
+            "width": 7.84375
+          },
+          {
+            "char": "y",
+            "width": 7.546875
+          },
+          {
+            "char": "o",
+            "width": 8.5625
+          }
+        ],
+        "fill": {
+          "inline": "31%",
+          "computed": "115.781px",
+          "contentWidth": 374,
+          "animations": []
+        }
+      },
+      "platformFonts": {
+        "fonts": [
+          {
+            "familyName": "Segoe UI Variable",
+            "postScriptName": "Segoe-UI-Variable-Text-Bold",
+            "isCustomFont": false,
+            "glyphCount": 12
+          }
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "fields": {
+        ".bento-row-3>.lg-card:nth-child(1)": {
+          "x": 225,
+          "y": 318,
+          "w": 249.25,
+          "h": 144,
+          "text": "\n                    \n                      \n                        \n                          \n                          局域网与端口\n                        \n                        \n                          \n                        \n                      \n                      \n                        127.0.0.1\n                        SOCKS5 17890 / HTTP 17891\n                      \n                    \n                  ",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 225,
+            "y": 318,
+            "w": 249.25,
+            "h": 144
+          }
+        },
+        ".lan-info-group": {
+          "x": 240,
+          "y": 409,
+          "w": 219.25,
+          "h": 40,
+          "text": "\n                        127.0.0.1\n                        SOCKS5 17890 / HTTP 17891\n                      ",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "40px 0px 0px",
+          "padding": "0px 0px 2px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 240,
+            "y": 409,
+            "w": 219.25,
+            "h": 38
+          }
+        },
+        "#dash-lan-ip": {
+          "x": 240,
+          "y": 409,
+          "w": 219.25,
+          "h": 21,
+          "text": "127.0.0.1",
+          "font": "",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 240,
+            "y": 409,
+            "w": 91.6875,
+            "h": 21
+          }
+        },
+        "#dash-ports-txt": {
+          "x": 240,
+          "y": 434,
+          "w": 219.25,
+          "h": 13,
+          "text": "SOCKS5 17890 / HTTP 17891",
+          "font": "",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 240,
+            "y": 434,
+            "w": 161.140625,
+            "h": 13
+          }
+        },
+        ".bento-row-3>.lg-card:nth-child(2)": {
+          "x": 486.25,
+          "y": 318,
+          "w": 249.25,
+          "h": 144,
+          "text": "\n                    \n                      \n                        \n                          \n                          当前订阅\n                        \n                      \n                      \n                        Rain · Tokyo\n                        剩 1124 天\n                      \n                      \n                        \n                      \n                      \n                        31% 已用\n                        31.453125 / 100 GB\n                      \n                    \n                  ",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 486.25,
+            "y": 318,
+            "w": 249.25,
+            "h": 144
+          }
+        },
+        ".bento-row-3>.lg-card:nth-child(2)>.card-inner": {
+          "x": 486.25,
+          "y": 318,
+          "w": 249.25,
+          "h": 106,
+          "text": "\n                      \n                        \n                          \n                          当前订阅\n                        \n                      \n                      \n                        Rain · Tokyo\n                        剩 1124 天\n                      \n                      \n                        \n                      \n                      \n                        31% 已用\n                        31.453125 / 100 GB\n                      \n                    ",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "13px 15px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 501.25,
+            "y": 331,
+            "w": 219.25,
+            "h": 80
+          }
+        },
+        ".bento-row-3>.lg-card:nth-child(2) .card-head": {
+          "x": 501.25,
+          "y": 331,
+          "w": 219.25,
+          "h": 16,
+          "text": "\n                        \n                          \n                          当前订阅\n                        \n                      ",
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "center",
+          "textRect": {
+            "x": 501.25,
+            "y": 331,
+            "w": 69,
+            "h": 16
+          }
+        },
+        ".prof-title-line": {
+          "x": 501.25,
+          "y": 355,
+          "w": 219.25,
+          "h": 19,
+          "text": "\n                        Rain · Tokyo\n                        剩 1124 天\n                      ",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "8px 0px 0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "baseline",
+          "textRect": {
+            "x": 501.25,
+            "y": 355,
+            "w": 219.25,
+            "h": 19
+          }
+        },
+        "#dash-sub-name": {
+          "x": 501.25,
+          "y": 355,
+          "w": 79.953125,
+          "h": 19,
+          "text": "Rain · Tokyo",
+          "font": "660 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 501.25,
+            "y": 355,
+            "w": 79.953125,
+            "h": 19
+          }
+        },
+        "#dash-sub-days": {
+          "x": 668.75,
+          "y": 358,
+          "w": 51.75,
+          "h": 15,
+          "text": "剩 1124 天",
+          "font": "",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 668.75,
+            "y": 358,
+            "w": 51.75,
+            "h": 15
+          }
+        },
+        ".sub-progress-track": {
+          "x": 501.25,
+          "y": 386,
+          "w": 219.25,
+          "h": 8,
+          "text": "\n                        \n                      ",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "12px 0px 0px",
+          "padding": "1px",
+          "border": "1px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 503.25,
+            "y": 388,
+            "w": 66.71875,
+            "h": 4
+          }
+        },
+        "#dash-sub-fill": {
+          "x": 503.25,
+          "y": 388,
+          "w": 66.71875,
+          "h": 4,
+          "text": "",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        ".prof-stats-line": {
+          "x": 501.25,
+          "y": 394,
+          "w": 219.25,
+          "h": 17,
+          "text": "\n                        31% 已用\n                        31.453125 / 100 GB\n                      ",
+          "font": "",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "baseline",
+          "textRect": {
+            "x": 501.25,
+            "y": 394,
+            "w": 219.25,
+            "h": 17
+          }
+        },
+        "#dash-sub-pct": {
+          "x": 501.25,
+          "y": 394,
+          "w": 55.828125,
+          "h": 17,
+          "text": "31% 已用",
+          "font": "",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 501.25,
+            "y": 394,
+            "w": 55.828125,
+            "h": 17
+          }
+        },
+        "#dash-sub-quota": {
+          "x": 625.703125,
+          "y": 396,
+          "w": 94.796875,
+          "h": 15,
+          "text": "31.453125 / 100 GB",
+          "font": "",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 625.703125,
+            "y": 396,
+            "w": 94.796875,
+            "h": 15
+          }
+        }
+      },
+      "diagnostics": {
+        "font": {
+          "family": "\"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "size": "14px",
+          "weight": "660",
+          "stretch": "100%",
+          "kerning": "auto",
+          "optical": "auto",
+          "features": "normal",
+          "variations": "normal",
+          "letterSpacing": "normal",
+          "textRendering": "optimizelegibility"
+        },
+        "canvasWidth": 79.953125,
+        "chars": [
+          {
+            "char": "R",
+            "width": 9.140625
+          },
+          {
+            "char": "a",
+            "width": 7.5625
+          },
+          {
+            "char": "i",
+            "width": 3.984375
+          },
+          {
+            "char": "n",
+            "width": 8.484375
+          },
+          {
+            "char": " ",
+            "width": 3.875
+          },
+          {
+            "char": "·",
+            "width": 3.8125
+          },
+          {
+            "char": " ",
+            "width": 3.875
+          },
+          {
+            "char": "T",
+            "width": 6.859375
+          },
+          {
+            "char": "o",
+            "width": 8.578125
+          },
+          {
+            "char": "k",
+            "width": 7.84375
+          },
+          {
+            "char": "y",
+            "width": 7.546875
+          },
+          {
+            "char": "o",
+            "width": 8.5625
+          }
+        ],
+        "fill": {
+          "inline": "31%",
+          "computed": "66.7188px",
+          "contentWidth": 215,
+          "animations": []
+        }
+      },
+      "platformFonts": {
+        "fonts": [
+          {
+            "familyName": "Segoe UI Variable",
+            "postScriptName": "Segoe-UI-Variable-Text-Bold",
+            "isCustomFont": false,
+            "glyphCount": 12
+          }
+        ]
+      }
+    },
+    {
+      "width": 1160,
+      "fields": {
+        ".bento-row-3>.lg-card:nth-child(1)": {
+          "x": 225,
+          "y": 500.25,
+          "w": 450.5,
+          "h": 106,
+          "text": "\n                    \n                      \n                        \n                          \n                          局域网与端口\n                        \n                        \n                          \n                        \n                      \n                      \n                        127.0.0.1\n                        SOCKS5 17890 / HTTP 17891\n                      \n                    \n                  ",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 225,
+            "y": 500.25,
+            "w": 450.5,
+            "h": 106
+          }
+        },
+        ".lan-info-group": {
+          "x": 240,
+          "y": 553.25,
+          "w": 420.5,
+          "h": 40,
+          "text": "\n                        127.0.0.1\n                        SOCKS5 17890 / HTTP 17891\n                      ",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "2px 0px 0px",
+          "padding": "0px 0px 2px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 240,
+            "y": 553.25,
+            "w": 420.5,
+            "h": 38
+          }
+        },
+        "#dash-lan-ip": {
+          "x": 240,
+          "y": 553.25,
+          "w": 420.5,
+          "h": 21,
+          "text": "127.0.0.1",
+          "font": "",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 240,
+            "y": 553.25,
+            "w": 91.6875,
+            "h": 21
+          }
+        },
+        "#dash-ports-txt": {
+          "x": 240,
+          "y": 578.25,
+          "w": 420.5,
+          "h": 13,
+          "text": "SOCKS5 17890 / HTTP 17891",
+          "font": "",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 240,
+            "y": 578.25,
+            "w": 161.140625,
+            "h": 13
+          }
+        },
+        ".bento-row-3>.lg-card:nth-child(2)": {
+          "x": 687.5,
+          "y": 500.25,
+          "w": 450.5,
+          "h": 106,
+          "text": "\n                    \n                      \n                        \n                          \n                          当前订阅\n                        \n                      \n                      \n                        Rain · Tokyo\n                        剩 1124 天\n                      \n                      \n                        \n                      \n                      \n                        31% 已用\n                        31.453125 / 100 GB\n                      \n                    \n                  ",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 687.5,
+            "y": 500.25,
+            "w": 450.5,
+            "h": 106
+          }
+        },
+        ".bento-row-3>.lg-card:nth-child(2)>.card-inner": {
+          "x": 687.5,
+          "y": 500.25,
+          "w": 450.5,
+          "h": 106,
+          "text": "\n                      \n                        \n                          \n                          当前订阅\n                        \n                      \n                      \n                        Rain · Tokyo\n                        剩 1124 天\n                      \n                      \n                        \n                      \n                      \n                        31% 已用\n                        31.453125 / 100 GB\n                      \n                    ",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "13px 15px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 702.5,
+            "y": 513.25,
+            "w": 420.5,
+            "h": 80
+          }
+        },
+        ".bento-row-3>.lg-card:nth-child(2) .card-head": {
+          "x": 702.5,
+          "y": 513.25,
+          "w": 420.5,
+          "h": 16,
+          "text": "\n                        \n                          \n                          当前订阅\n                        \n                      ",
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "center",
+          "textRect": {
+            "x": 702.5,
+            "y": 513.25,
+            "w": 69,
+            "h": 16
+          }
+        },
+        ".prof-title-line": {
+          "x": 702.5,
+          "y": 537.25,
+          "w": 420.5,
+          "h": 19,
+          "text": "\n                        Rain · Tokyo\n                        剩 1124 天\n                      ",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "8px 0px 0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "baseline",
+          "textRect": {
+            "x": 702.5,
+            "y": 537.25,
+            "w": 420.5,
+            "h": 19
+          }
+        },
+        "#dash-sub-name": {
+          "x": 702.5,
+          "y": 537.25,
+          "w": 79.953125,
+          "h": 19,
+          "text": "Rain · Tokyo",
+          "font": "660 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 702.5,
+            "y": 537.25,
+            "w": 79.953125,
+            "h": 19
+          }
+        },
+        "#dash-sub-days": {
+          "x": 1071.25,
+          "y": 540.25,
+          "w": 51.75,
+          "h": 15,
+          "text": "剩 1124 天",
+          "font": "",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 1071.25,
+            "y": 540.25,
+            "w": 51.75,
+            "h": 15
+          }
+        },
+        ".sub-progress-track": {
+          "x": 702.5,
+          "y": 568.25,
+          "w": 420.5,
+          "h": 8,
+          "text": "\n                        \n                      ",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "12px 0px 0px",
+          "padding": "1px",
+          "border": "1px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 704.5,
+            "y": 570.25,
+            "w": 129.109375,
+            "h": 4
+          }
+        },
+        "#dash-sub-fill": {
+          "x": 704.5,
+          "y": 570.25,
+          "w": 129.109375,
+          "h": 4,
+          "text": "",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        ".prof-stats-line": {
+          "x": 702.5,
+          "y": 576.25,
+          "w": 420.5,
+          "h": 17,
+          "text": "\n                        31% 已用\n                        31.453125 / 100 GB\n                      ",
+          "font": "",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "baseline",
+          "textRect": {
+            "x": 702.5,
+            "y": 576.25,
+            "w": 420.5,
+            "h": 17
+          }
+        },
+        "#dash-sub-pct": {
+          "x": 702.5,
+          "y": 576.25,
+          "w": 55.828125,
+          "h": 17,
+          "text": "31% 已用",
+          "font": "",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 702.5,
+            "y": 576.25,
+            "w": 55.828125,
+            "h": 17
+          }
+        },
+        "#dash-sub-quota": {
+          "x": 1028.203125,
+          "y": 578.25,
+          "w": 94.796875,
+          "h": 15,
+          "text": "31.453125 / 100 GB",
+          "font": "",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 1028.203125,
+            "y": 578.25,
+            "w": 94.796875,
+            "h": 15
+          }
+        }
+      },
+      "diagnostics": {
+        "font": {
+          "family": "\"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "size": "14px",
+          "weight": "660",
+          "stretch": "100%",
+          "kerning": "auto",
+          "optical": "auto",
+          "features": "normal",
+          "variations": "normal",
+          "letterSpacing": "normal",
+          "textRendering": "optimizelegibility"
+        },
+        "canvasWidth": 79.953125,
+        "chars": [
+          {
+            "char": "R",
+            "width": 9.140625
+          },
+          {
+            "char": "a",
+            "width": 7.5625
+          },
+          {
+            "char": "i",
+            "width": 3.984375
+          },
+          {
+            "char": "n",
+            "width": 8.484375
+          },
+          {
+            "char": " ",
+            "width": 3.875
+          },
+          {
+            "char": "·",
+            "width": 3.8125
+          },
+          {
+            "char": " ",
+            "width": 3.875
+          },
+          {
+            "char": "T",
+            "width": 6.859375
+          },
+          {
+            "char": "o",
+            "width": 8.578125
+          },
+          {
+            "char": "k",
+            "width": 7.84375
+          },
+          {
+            "char": "y",
+            "width": 7.546875
+          },
+          {
+            "char": "o",
+            "width": 8.5625
+          }
+        ],
+        "fill": {
+          "inline": "31%",
+          "computed": "129.109px",
+          "contentWidth": 417,
+          "animations": []
+        }
+      },
+      "platformFonts": {
+        "fonts": [
+          {
+            "familyName": "Segoe UI Variable",
+            "postScriptName": "Segoe-UI-Variable-Text-Bold",
+            "isCustomFont": false,
+            "glyphCount": 12
+          }
+        ]
+      }
+    },
+    {
+      "width": 900,
+      "fields": {
+        ".bento-row-3>.lg-card:nth-child(1)": {
+          "x": 225,
+          "y": 500.25,
+          "w": 320.5,
+          "h": 106,
+          "text": "\n                    \n                      \n                        \n                          \n                          局域网与端口\n                        \n                        \n                          \n                        \n                      \n                      \n                        127.0.0.1\n                        SOCKS5 17890 / HTTP 17891\n                      \n                    \n                  ",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 225,
+            "y": 500.25,
+            "w": 320.5,
+            "h": 106
+          }
+        },
+        ".lan-info-group": {
+          "x": 240,
+          "y": 553.25,
+          "w": 290.5,
+          "h": 40,
+          "text": "\n                        127.0.0.1\n                        SOCKS5 17890 / HTTP 17891\n                      ",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "2px 0px 0px",
+          "padding": "0px 0px 2px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 240,
+            "y": 553.25,
+            "w": 290.5,
+            "h": 38
+          }
+        },
+        "#dash-lan-ip": {
+          "x": 240,
+          "y": 553.25,
+          "w": 290.5,
+          "h": 21,
+          "text": "127.0.0.1",
+          "font": "",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 240,
+            "y": 553.25,
+            "w": 91.6875,
+            "h": 21
+          }
+        },
+        "#dash-ports-txt": {
+          "x": 240,
+          "y": 578.25,
+          "w": 290.5,
+          "h": 13,
+          "text": "SOCKS5 17890 / HTTP 17891",
+          "font": "",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 240,
+            "y": 578.25,
+            "w": 161.140625,
+            "h": 13
+          }
+        },
+        ".bento-row-3>.lg-card:nth-child(2)": {
+          "x": 557.5,
+          "y": 500.25,
+          "w": 320.5,
+          "h": 106,
+          "text": "\n                    \n                      \n                        \n                          \n                          当前订阅\n                        \n                      \n                      \n                        Rain · Tokyo\n                        剩 1124 天\n                      \n                      \n                        \n                      \n                      \n                        31% 已用\n                        31.453125 / 100 GB\n                      \n                    \n                  ",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 557.5,
+            "y": 500.25,
+            "w": 320.5,
+            "h": 106
+          }
+        },
+        ".bento-row-3>.lg-card:nth-child(2)>.card-inner": {
+          "x": 557.5,
+          "y": 500.25,
+          "w": 320.5,
+          "h": 106,
+          "text": "\n                      \n                        \n                          \n                          当前订阅\n                        \n                      \n                      \n                        Rain · Tokyo\n                        剩 1124 天\n                      \n                      \n                        \n                      \n                      \n                        31% 已用\n                        31.453125 / 100 GB\n                      \n                    ",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "13px 15px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 572.5,
+            "y": 513.25,
+            "w": 290.5,
+            "h": 80
+          }
+        },
+        ".bento-row-3>.lg-card:nth-child(2) .card-head": {
+          "x": 572.5,
+          "y": 513.25,
+          "w": 290.5,
+          "h": 16,
+          "text": "\n                        \n                          \n                          当前订阅\n                        \n                      ",
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "center",
+          "textRect": {
+            "x": 572.5,
+            "y": 513.25,
+            "w": 69,
+            "h": 16
+          }
+        },
+        ".prof-title-line": {
+          "x": 572.5,
+          "y": 537.25,
+          "w": 290.5,
+          "h": 19,
+          "text": "\n                        Rain · Tokyo\n                        剩 1124 天\n                      ",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "8px 0px 0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "baseline",
+          "textRect": {
+            "x": 572.5,
+            "y": 537.25,
+            "w": 290.5,
+            "h": 19
+          }
+        },
+        "#dash-sub-name": {
+          "x": 572.5,
+          "y": 537.25,
+          "w": 79.953125,
+          "h": 19,
+          "text": "Rain · Tokyo",
+          "font": "660 14px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 572.5,
+            "y": 537.25,
+            "w": 79.953125,
+            "h": 19
+          }
+        },
+        "#dash-sub-days": {
+          "x": 811.25,
+          "y": 540.25,
+          "w": 51.75,
+          "h": 15,
+          "text": "剩 1124 天",
+          "font": "",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 811.25,
+            "y": 540.25,
+            "w": 51.75,
+            "h": 15
+          }
+        },
+        ".sub-progress-track": {
+          "x": 572.5,
+          "y": 568.25,
+          "w": 290.5,
+          "h": 8,
+          "text": "\n                        \n                      ",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "12px 0px 0px",
+          "padding": "1px",
+          "border": "1px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 574.5,
+            "y": 570.25,
+            "w": 88.8125,
+            "h": 4
+          }
+        },
+        "#dash-sub-fill": {
+          "x": 574.5,
+          "y": 570.25,
+          "w": 88.8125,
+          "h": 4,
+          "text": "",
+          "font": "13px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        ".prof-stats-line": {
+          "x": 572.5,
+          "y": 576.25,
+          "w": 290.5,
+          "h": 17,
+          "text": "\n                        31% 已用\n                        31.453125 / 100 GB\n                      ",
+          "font": "",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "baseline",
+          "textRect": {
+            "x": 572.5,
+            "y": 576.25,
+            "w": 290.5,
+            "h": 17
+          }
+        },
+        "#dash-sub-pct": {
+          "x": 572.5,
+          "y": 576.25,
+          "w": 55.828125,
+          "h": 17,
+          "text": "31% 已用",
+          "font": "",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 572.5,
+            "y": 576.25,
+            "w": 55.828125,
+            "h": 17
+          }
+        },
+        "#dash-sub-quota": {
+          "x": 768.203125,
+          "y": 578.25,
+          "w": 94.796875,
+          "h": 15,
+          "text": "31.453125 / 100 GB",
+          "font": "",
+          "lineHeight": "normal",
+          "margin": "0px",
+          "padding": "0px",
+          "border": "0px",
+          "alignItems": "normal",
+          "textRect": {
+            "x": 768.203125,
+            "y": 578.25,
+            "w": 94.796875,
+            "h": 15
+          }
+        }
+      },
+      "diagnostics": {
+        "font": {
+          "family": "\"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "size": "14px",
+          "weight": "660",
+          "stretch": "100%",
+          "kerning": "auto",
+          "optical": "auto",
+          "features": "normal",
+          "variations": "normal",
+          "letterSpacing": "normal",
+          "textRendering": "optimizelegibility"
+        },
+        "canvasWidth": 79.953125,
+        "chars": [
+          {
+            "char": "R",
+            "width": 9.140625
+          },
+          {
+            "char": "a",
+            "width": 7.5625
+          },
+          {
+            "char": "i",
+            "width": 3.984375
+          },
+          {
+            "char": "n",
+            "width": 8.484375
+          },
+          {
+            "char": " ",
+            "width": 3.875
+          },
+          {
+            "char": "·",
+            "width": 3.8125
+          },
+          {
+            "char": " ",
+            "width": 3.875
+          },
+          {
+            "char": "T",
+            "width": 6.859375
+          },
+          {
+            "char": "o",
+            "width": 8.578125
+          },
+          {
+            "char": "k",
+            "width": 7.84375
+          },
+          {
+            "char": "y",
+            "width": 7.546875
+          },
+          {
+            "char": "o",
+            "width": 8.5625
+          }
+        ],
+        "fill": {
+          "inline": "31%",
+          "computed": "88.8125px",
+          "contentWidth": 287,
+          "animations": []
+        }
+      },
+      "platformFonts": {
+        "fonts": [
+          {
+            "familyName": "Segoe UI Variable",
+            "postScriptName": "Segoe-UI-Variable-Text-Bold",
+            "isCustomFont": false,
+            "glyphCount": 12
+          }
+        ]
+      }
+    }
+  ]
+}

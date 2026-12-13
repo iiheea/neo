@@ -1,0 +1,91 @@
+{
+  "fullDOM": true,
+  "hashes": {
+    "index.html": "a416018c5b3a7323641f9f8b92a68988162a9cd67d3482325dd55315f05b91a2",
+    "css/liquid-glass.css": "dd5dae8d9bcf54492fca717141926901d0b1a7ec4d631d9ca2cf27ec4afc77c6",
+    "css/liquid-native.css": "f4f1cbfa64f5d3bfcc35fb86ac1ca695d02b6c3bbb4f1f4d3214141f41b57f86",
+    "js/connection-orb.js": "502255374d31e448110e65bdef45f3a367c954d6f5733ed1349faeb8ffda95b9"
+  },
+  "frames": [
+    {
+      "name": "geometry-1913-normal",
+      "width": 1913,
+      "available": 571,
+      "tracks": [
+        224.640625,
+        159.140625,
+        187.203125
+      ]
+    },
+    {
+      "name": "geometry-1280-normal",
+      "width": 1280,
+      "available": 254.5,
+      "tracks": [
+        100.125,
+        70.921875,
+        83.453125
+      ]
+    },
+    {
+      "name": "geometry-1160-normal",
+      "width": 1160,
+      "available": 663,
+      "tracks": [
+        260.84375,
+        184.765625,
+        217.375
+      ]
+    },
+    {
+      "name": "geometry-900-normal",
+      "width": 900,
+      "available": 403,
+      "tracks": [
+        158.546875,
+        112.3125,
+        132.125
+      ]
+    },
+    {
+      "name": "geometry-1280-long",
+      "width": 1280,
+      "available": 254.5,
+      "tracks": [
+        100.125,
+        70.921875,
+        83.453125
+      ]
+    },
+    {
+      "name": "geometry-900-long",
+      "width": 900,
+      "available": 403,
+      "tracks": [
+        158.546875,
+        112.3125,
+        132.125
+      ]
+    },
+    {
+      "name": "geometry-1280-empty",
+      "width": 1280,
+      "available": 254.5,
+      "tracks": [
+        100.125,
+        70.921875,
+        83.453125
+      ]
+    },
+    {
+      "name": "geometry-900-empty",
+      "width": 900,
+      "available": 403,
+      "tracks": [
+        158.546875,
+        112.3125,
+        132.125
+      ]
+    }
+  ]
+}

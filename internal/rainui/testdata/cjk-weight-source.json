@@ -1,0 +1,79 @@
+[
+  {
+    "weight": 300,
+    "fonts": [
+      {
+        "familyName": "Microsoft YaHei UI Light",
+        "postScriptName": "MicrosoftYaHeiUILight",
+        "isCustomFont": false,
+        "glyphCount": 1
+      }
+    ]
+  },
+  {
+    "weight": 350,
+    "fonts": [
+      {
+        "familyName": "Microsoft YaHei UI",
+        "postScriptName": "MicrosoftYaHeiUI",
+        "isCustomFont": false,
+        "glyphCount": 1
+      }
+    ]
+  },
+  {
+    "weight": 400,
+    "fonts": [
+      {
+        "familyName": "Microsoft YaHei UI",
+        "postScriptName": "MicrosoftYaHeiUI",
+        "isCustomFont": false,
+        "glyphCount": 1
+      }
+    ]
+  },
+  {
+    "weight": 500,
+    "fonts": [
+      {
+        "familyName": "Microsoft YaHei UI",
+        "postScriptName": "MicrosoftYaHeiUI",
+        "isCustomFont": false,
+        "glyphCount": 1
+      }
+    ]
+  },
+  {
+    "weight": 550,
+    "fonts": [
+      {
+        "familyName": "Microsoft YaHei UI",
+        "postScriptName": "MicrosoftYaHeiUI-Bold",
+        "isCustomFont": false,
+        "glyphCount": 1
+      }
+    ]
+  },
+  {
+    "weight": 600,
+    "fonts": [
+      {
+        "familyName": "Microsoft YaHei UI",
+        "postScriptName": "MicrosoftYaHeiUI-Bold",
+        "isCustomFont": false,
+        "glyphCount": 1
+      }
+    ]
+  },
+  {
+    "weight": 700,
+    "fonts": [
+      {
+        "familyName": "Microsoft YaHei UI",
+        "postScriptName": "MicrosoftYaHeiUI-Bold",
+        "isCustomFont": false,
+        "glyphCount": 1
+      }
+    ]
+  }
+]

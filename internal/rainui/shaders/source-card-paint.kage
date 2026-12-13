@@ -1,0 +1,39 @@
+//kage:unit pixels
+package main
+
+// Native reconstruction of the original lg-card > lg-glass-bg paint,
+// filtered-layer composition and parent rounded clip.  Intermediate RGBA8
+// stores are retained. A solid source paint needs no intermediate textures.
+var TargetOrigin, Offset, ShapeSize, RasterSize, BackingSize vec2
+var Radius float
+var Tint vec4
+
+func storedCard(v vec4) vec4 {
+ return max(ceil(floor(clamp(v,0,1)*4096)/4096*255-.5),0)/255
+}
+func cardCoverage(p vec2) float {
+ d:=abs(p-ShapeSize*.5)-ShapeSize*.5+Radius
+ return clamp(.5-(length(max(d,0))+min(max(d.x,d.y),0)-Radius),0,1)
+}
+func paintedCard(p vec2) vec4 {
+ if p.x<0 || p.y<0 || p.x>=RasterSize.x || p.y>=RasterSize.y {return vec4(0)}
+ paint:=floor(vec4(Tint.rgb*Tint.a,Tint.a)*255+.5)/255
+ return storedCard(paint*cardCoverage(p))
+}
+func Fragment(position vec4, texCoord vec2, color vec4) vec4 {
+ p:=position.xy-imageDstOrigin()-TargetOrigin
+ local:=p-Offset
+ coverage:=cardCoverage(local)
+ uv:=local*(1/BackingSize)
+ uv=clamp(uv,vec2(.5)/BackingSize,(RasterSize-.5)/BackingSize)
+ uv=floor(uv*2097152)/2097152
+ q:=uv*BackingSize-.5
+ f:=floor(fract(q)*256+.5)
+ cross:=floor(f.x*f.y/256+.5)
+ w:=vec4(256-f.x-f.y+cross,f.x-cross,f.y-cross,cross)/256
+ q=floor(q)+.5
+ sample:=floor((floor(paintedCard(q)*255+.5)*w.x+floor(paintedCard(q+vec2(1,0))*255+.5)*w.y+floor(paintedCard(q+vec2(0,1))*255+.5)*w.z+floor(paintedCard(q+vec2(1,1))*255+.5)*w.w)*257+.5)/65535
+ aa:=clamp(min(local,RasterSize-local)+.5,0,1)
+ composed:=storedCard(sample*coverage*aa.x*aa.y)
+ return storedCard(composed*coverage)
+}

@@ -1,0 +1,4039 @@
+{
+  "ahead_of_time_compiled": true,
+  "engine_shaders_included": true,
+  "passed": true,
+  "pixel_acceptance": false,
+  "project_vulkan_backend_integrated": false,
+  "scope": "Project and optional engine Kage compiled ahead of time for native Vulkan; compilation alone is not UI/pixel/resource acceptance.",
+  "shader_count": 47,
+  "shaders": [
+    {
+      "frag_spirv_bytes": 6104,
+      "frag_spirv_sha256": "3736542df4be47a27ec48ce5034d31ba799cce2be086232bad6e00da74cad188",
+      "kage_sha256": "6dcc704213e9098383da536cf0b9cb9c3edc55fa13b9a154129449601de2cff6",
+      "sampler_count": 4,
+      "shader": "blur.kage",
+      "source_id": "s2zrs42wtgrbxjcz2mbuo3qboq",
+      "uniform_buffer_bytes": 304,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "Direction",
+          "type": "vec2",
+          "offset_bytes": 288,
+          "size_bytes": 8
+        },
+        {
+          "index": 8,
+          "name": "Sigma",
+          "type": "float",
+          "offset_bytes": 296,
+          "size_bytes": 4
+        }
+      ],
+      "vert_spirv_bytes": 2688,
+      "vert_spirv_sha256": "a5066c989f60eef81baab084cd234189a495f34d81bd4a448cdad8a817bde6ab"
+    },
+    {
+      "frag_spirv_bytes": 5172,
+      "frag_spirv_sha256": "295a7bf629194607f219748759d8b2741cb0751a2b500357b8a81ff2c283306e",
+      "kage_sha256": "ff7941063ed5f0e18356006ba740cca8ffe3aa698332fe288e99519afb7f3c6b",
+      "sampler_count": 4,
+      "shader": "dots.kage",
+      "source_id": "42rseecggflbr5b2ztqzzktllu",
+      "uniform_buffer_bytes": 288,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        }
+      ],
+      "vert_spirv_bytes": 2608,
+      "vert_spirv_sha256": "b20ca2909e6d092ba13eb7047f8117e678723f75d57a86efa4a4b05ffef5cd4e"
+    },
+    {
+      "frag_spirv_bytes": 15220,
+      "frag_spirv_sha256": "b1bd11674a29da64092fdc9b4705dd8664096dd63b6788a888ae1336940d0ba6",
+      "kage_sha256": "647d3d97bd58f1287bbe54832aaf0fdba094c51a1b8722a7c8eaa03b28b71347",
+      "sampler_count": 4,
+      "shader": "focus-switch.kage",
+      "source_id": "ju6hhox53p5snhtbqg76h235nu",
+      "uniform_buffer_bytes": 336,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "Size",
+          "type": "vec2",
+          "offset_bytes": 288,
+          "size_bytes": 8
+        },
+        {
+          "index": 8,
+          "name": "Origin",
+          "type": "vec2",
+          "offset_bytes": 296,
+          "size_bytes": 8
+        },
+        {
+          "index": 9,
+          "name": "Thumb",
+          "type": "vec2",
+          "offset_bytes": 304,
+          "size_bytes": 8
+        },
+        {
+          "index": 10,
+          "name": "ThumbSize",
+          "type": "vec2",
+          "offset_bytes": 312,
+          "size_bytes": 8
+        },
+        {
+          "index": 11,
+          "name": "Scale",
+          "type": "float",
+          "offset_bytes": 320,
+          "size_bytes": 4
+        },
+        {
+          "index": 12,
+          "name": "Hover",
+          "type": "float",
+          "offset_bytes": 324,
+          "size_bytes": 4
+        },
+        {
+          "index": 13,
+          "name": "Pulse",
+          "type": "float",
+          "offset_bytes": 328,
+          "size_bytes": 4
+        },
+        {
+          "index": 14,
+          "name": "Opacity",
+          "type": "float",
+          "offset_bytes": 332,
+          "size_bytes": 4
+        }
+      ],
+      "vert_spirv_bytes": 2928,
+      "vert_spirv_sha256": "9d420d92801166185b5295f4c1e1db2fe86fe8023cc43d818d3cbd7450992fd5"
+    },
+    {
+      "frag_spirv_bytes": 8744,
+      "frag_spirv_sha256": "091c15cd1a912701885e880eed5ff80f4d4cfad0a8c8ceeb295693f602ce5f39",
+      "kage_sha256": "da8c1e94cfffc878f88843d479ef06705e50773396fea9401eb3601dc782b485",
+      "sampler_count": 4,
+      "shader": "hero-wave-layer.kage",
+      "source_id": "5kid4v3putkeqgufe3con5b74q",
+      "uniform_buffer_bytes": 368,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "TileOrigin",
+          "type": "vec2",
+          "offset_bytes": 288,
+          "size_bytes": 8
+        },
+        {
+          "index": 8,
+          "name": "TileSize",
+          "type": "vec2",
+          "offset_bytes": 296,
+          "size_bytes": 8
+        },
+        {
+          "index": 9,
+          "name": "Stage",
+          "type": "vec2",
+          "offset_bytes": 304,
+          "size_bytes": 8
+        },
+        {
+          "index": 10,
+          "name": "StageSize",
+          "type": "vec2",
+          "offset_bytes": 312,
+          "size_bytes": 8
+        },
+        {
+          "index": 11,
+          "name": "TextureClamp",
+          "type": "vec4",
+          "offset_bytes": 320,
+          "size_bytes": 16
+        },
+        {
+          "index": 12,
+          "name": "Opacity",
+          "type": "float",
+          "offset_bytes": 336,
+          "size_bytes": 4
+        },
+        {
+          "index": 13,
+          "name": "Radius",
+          "type": "float",
+          "offset_bytes": 340,
+          "size_bytes": 4
+        },
+        {
+          "index": 14,
+          "name": "Masked",
+          "type": "float",
+          "offset_bytes": 344,
+          "size_bytes": 4
+        },
+        {
+          "index": 15,
+          "name": "RightAA",
+          "type": "float",
+          "offset_bytes": 348,
+          "size_bytes": 4
+        },
+        {
+          "index": 16,
+          "name": "RightEdge",
+          "type": "float",
+          "offset_bytes": 352,
+          "size_bytes": 4
+        }
+      ],
+      "vert_spirv_bytes": 3008,
+      "vert_spirv_sha256": "e7eced3c50ecee8eb75f2dc2cd9d702bee24285ee9a9910e93f2ba577364e2b7"
+    },
+    {
+      "frag_spirv_bytes": 9620,
+      "frag_spirv_sha256": "70e4339a1c8da331b9561575cf591eb8f57bd5c67e04cf5e9ca63d2936404060",
+      "kage_sha256": "ddc4f5123ff21026c5aa894d8d72cb39bd596ef0b1a5d62add984c2698ef30cb",
+      "sampler_count": 4,
+      "shader": "hero-wave-mask-sample.kage",
+      "source_id": "oyylvs4em3jwrsaw774c6rhvye",
+      "uniform_buffer_bytes": 368,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "MaskOrigin",
+          "type": "vec2",
+          "offset_bytes": 288,
+          "size_bytes": 8
+        },
+        {
+          "index": 8,
+          "name": "OutputSize",
+          "type": "vec2",
+          "offset_bytes": 296,
+          "size_bytes": 8
+        },
+        {
+          "index": 9,
+          "name": "White",
+          "type": "float",
+          "offset_bytes": 304,
+          "size_bytes": 4
+        },
+        {
+          "index": 10,
+          "name": "Radius",
+          "type": "float",
+          "offset_bytes": 308,
+          "size_bytes": 4
+        },
+        {
+          "index": 11,
+          "name": "Stage",
+          "type": "vec2",
+          "offset_bytes": 312,
+          "size_bytes": 8
+        },
+        {
+          "index": 12,
+          "name": "StageSize",
+          "type": "vec2",
+          "offset_bytes": 320,
+          "size_bytes": 8
+        },
+        {
+          "index": 13,
+          "name": "Recorded",
+          "type": "float",
+          "offset_bytes": 328,
+          "size_bytes": 4
+        },
+        {
+          "index": 14,
+          "name": "TileSize",
+          "type": "vec2",
+          "offset_bytes": 336,
+          "size_bytes": 8
+        },
+        {
+          "index": 15,
+          "name": "TextureClamp",
+          "type": "vec4",
+          "offset_bytes": 352,
+          "size_bytes": 16
+        }
+      ],
+      "vert_spirv_bytes": 2968,
+      "vert_spirv_sha256": "9699da03c8fbb16e2259e764d677e6a0d70a666a8c4d986e5b69286e378e3329"
+    },
+    {
+      "frag_spirv_bytes": 5800,
+      "frag_spirv_sha256": "d99743f85d32c2dd1f3f242c75ddb2a752867f6778bcd9a3a8db5deaca557038",
+      "kage_sha256": "f94e4783640fde0e6a1d6130788ec5d725b094df1753cf6dc4858acd3e04db2c",
+      "sampler_count": 4,
+      "shader": "hero-wave-mask.kage",
+      "source_id": "73wvnoxqu6zzauz2essraj3xka",
+      "uniform_buffer_bytes": 336,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "Stage",
+          "type": "vec2",
+          "offset_bytes": 288,
+          "size_bytes": 8
+        },
+        {
+          "index": 8,
+          "name": "StageSize",
+          "type": "vec2",
+          "offset_bytes": 296,
+          "size_bytes": 8
+        },
+        {
+          "index": 9,
+          "name": "Colorizer",
+          "type": "vec4",
+          "offset_bytes": 304,
+          "size_bytes": 16
+        },
+        {
+          "index": 10,
+          "name": "Radius",
+          "type": "float",
+          "offset_bytes": 320,
+          "size_bytes": 4
+        },
+        {
+          "index": 11,
+          "name": "RasterOnly",
+          "type": "float",
+          "offset_bytes": 324,
+          "size_bytes": 4
+        }
+      ],
+      "vert_spirv_bytes": 2808,
+      "vert_spirv_sha256": "8e817203da64eabfa13b95c74d54a9b97b9f5e88ee359562c10fd6b4938228ba"
+    },
+    {
+      "frag_spirv_bytes": 6776,
+      "frag_spirv_sha256": "4019c1b6dfef90018e06c2899719acd74c190b5c43860a696073acea8176417e",
+      "kage_sha256": "9b793e12a161b7ab7bf3b6ce9ac9b8010e5bc1a9d9a1da33c9d52c40f31203a6",
+      "sampler_count": 4,
+      "shader": "hero-wave-raster.kage",
+      "source_id": "wrskl54dyqyi2jz55bhocmcrou",
+      "uniform_buffer_bytes": 320,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "Colors",
+          "type": "vec2",
+          "offset_bytes": 288,
+          "size_bytes": 8
+        },
+        {
+          "index": 8,
+          "name": "Extent",
+          "type": "vec2",
+          "offset_bytes": 296,
+          "size_bytes": 8
+        },
+        {
+          "index": 9,
+          "name": "Dither",
+          "type": "float",
+          "offset_bytes": 304,
+          "size_bytes": 4
+        },
+        {
+          "index": 10,
+          "name": "Atlas",
+          "type": "float",
+          "offset_bytes": 308,
+          "size_bytes": 4
+        }
+      ],
+      "vert_spirv_bytes": 2768,
+      "vert_spirv_sha256": "ca546bbf97560ee1a0e1d8abaf7021b24122f72faafeccc91e590f5e6e12ab74"
+    },
+    {
+      "frag_spirv_bytes": 14996,
+      "frag_spirv_sha256": "9573b2c68a117a513b0b29a62a62b077ba95ca51ac0c2cd675d377895e203b81",
+      "kage_sha256": "5671995c2ace6451df9f83f3d9011ba5d6e2365f6ab93d69085585daf3dc314b",
+      "sampler_count": 4,
+      "shader": "hero-wave.kage",
+      "source_id": "4b4engj7nkbnqdfhehqx6krigi",
+      "uniform_buffer_bytes": 432,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "MaskStage",
+          "type": "vec2",
+          "offset_bytes": 288,
+          "size_bytes": 8
+        },
+        {
+          "index": 8,
+          "name": "MaskVertical",
+          "type": "vec2",
+          "offset_bytes": 296,
+          "size_bytes": 8
+        },
+        {
+          "index": 9,
+          "name": "DeviceOrigin",
+          "type": "vec2",
+          "offset_bytes": 304,
+          "size_bytes": 8
+        },
+        {
+          "index": 10,
+          "name": "WaveOrigin",
+          "type": "vec2",
+          "offset_bytes": 312,
+          "size_bytes": 8
+        },
+        {
+          "index": 11,
+          "name": "WaveSpan",
+          "type": "vec2",
+          "offset_bytes": 320,
+          "size_bytes": 8
+        },
+        {
+          "index": 12,
+          "name": "LayerOpacity",
+          "type": "vec2",
+          "offset_bytes": 328,
+          "size_bytes": 8
+        },
+        {
+          "index": 13,
+          "name": "ViewClip",
+          "type": "vec4",
+          "offset_bytes": 336,
+          "size_bytes": 16
+        },
+        {
+          "index": 14,
+          "name": "ClipViewport",
+          "type": "float",
+          "offset_bytes": 352,
+          "size_bytes": 4
+        },
+        {
+          "index": 15,
+          "name": "Scale",
+          "type": "float",
+          "offset_bytes": 356,
+          "size_bytes": 4
+        },
+        {
+          "index": 16,
+          "name": "Radius",
+          "type": "float",
+          "offset_bytes": 360,
+          "size_bytes": 4
+        },
+        {
+          "index": 17,
+          "name": "BackRaster",
+          "type": "vec2",
+          "offset_bytes": 368,
+          "size_bytes": 8
+        },
+        {
+          "index": 18,
+          "name": "FrontRaster",
+          "type": "vec2",
+          "offset_bytes": 376,
+          "size_bytes": 8
+        },
+        {
+          "index": 19,
+          "name": "MaskOnly",
+          "type": "float",
+          "offset_bytes": 384,
+          "size_bytes": 4
+        },
+        {
+          "index": 20,
+          "name": "BackTransform",
+          "type": "vec3",
+          "offset_bytes": 400,
+          "size_bytes": 12
+        },
+        {
+          "index": 21,
+          "name": "FrontTransform",
+          "type": "vec3",
+          "offset_bytes": 416,
+          "size_bytes": 12
+        }
+      ],
+      "vert_spirv_bytes": 3224,
+      "vert_spirv_sha256": "fdd8d918a9cd866c098a05f990707d705f47cdba577722ea26b8fd4a7817492f"
+    },
+    {
+      "frag_spirv_bytes": 7700,
+      "frag_spirv_sha256": "96a481e3ca69e36b9ae8a10bbed5656f52306b3a921736726caafd09c5876976",
+      "kage_sha256": "99cd1705aa992c140d4fdceb70e4d7e863107d507cb3e87d46d4c7dab4f4dcf9",
+      "sampler_count": 4,
+      "shader": "mask.kage",
+      "source_id": "qc5l7jmamsvfjqdno22pw2hihi",
+      "uniform_buffer_bytes": 320,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "Size",
+          "type": "vec2",
+          "offset_bytes": 288,
+          "size_bytes": 8
+        },
+        {
+          "index": 8,
+          "name": "MaterialSpan",
+          "type": "vec2",
+          "offset_bytes": 296,
+          "size_bytes": 8
+        },
+        {
+          "index": 9,
+          "name": "TextMask",
+          "type": "float",
+          "offset_bytes": 304,
+          "size_bytes": 4
+        },
+        {
+          "index": 10,
+          "name": "Radius",
+          "type": "float",
+          "offset_bytes": 308,
+          "size_bytes": 4
+        },
+        {
+          "index": 11,
+          "name": "Opacity",
+          "type": "float",
+          "offset_bytes": 312,
+          "size_bytes": 4
+        },
+        {
+          "index": 12,
+          "name": "RingWidth",
+          "type": "float",
+          "offset_bytes": 316,
+          "size_bytes": 4
+        }
+      ],
+      "vert_spirv_bytes": 2848,
+      "vert_spirv_sha256": "a22ad828eb70a3ea796382620eb1168d11ea858588d7a06e2b89ea6e899c4f34"
+    },
+    {
+      "frag_spirv_bytes": 11296,
+      "frag_spirv_sha256": "c4d5bc12c4a8c7c33a741875af78bb77ffab4500d34b0d2dc8bb864f8b98dc8a",
+      "kage_sha256": "bfbb880ca2e7b83e3dce8ef5f097905dcabf07a7d210a4e6ff4f1452622f1663",
+      "sampler_count": 4,
+      "shader": "metal-effect.kage",
+      "source_id": "t4md6pncfv5qctufdfnl4o7354",
+      "uniform_buffer_bytes": 336,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "Mode",
+          "type": "float",
+          "offset_bytes": 288,
+          "size_bytes": 4
+        },
+        {
+          "index": 8,
+          "name": "Opacity",
+          "type": "float",
+          "offset_bytes": 292,
+          "size_bytes": 4
+        },
+        {
+          "index": 9,
+          "name": "OuterClip",
+          "type": "float",
+          "offset_bytes": 296,
+          "size_bytes": 4
+        },
+        {
+          "index": 10,
+          "name": "Margin",
+          "type": "float",
+          "offset_bytes": 300,
+          "size_bytes": 4
+        },
+        {
+          "index": 11,
+          "name": "Radius",
+          "type": "float",
+          "offset_bytes": 304,
+          "size_bytes": 4
+        },
+        {
+          "index": 12,
+          "name": "Saturation",
+          "type": "float",
+          "offset_bytes": 308,
+          "size_bytes": 4
+        },
+        {
+          "index": 13,
+          "name": "Brightness",
+          "type": "float",
+          "offset_bytes": 312,
+          "size_bytes": 4
+        },
+        {
+          "index": 14,
+          "name": "Size",
+          "type": "vec2",
+          "offset_bytes": 320,
+          "size_bytes": 8
+        },
+        {
+          "index": 15,
+          "name": "Span",
+          "type": "vec2",
+          "offset_bytes": 328,
+          "size_bytes": 8
+        }
+      ],
+      "vert_spirv_bytes": 2968,
+      "vert_spirv_sha256": "3a54f4ea87ce24d44985c25853e0a78e15bc5fcb3578bc43345c0ec0c44b8551"
+    },
+    {
+      "frag_spirv_bytes": 18088,
+      "frag_spirv_sha256": "e163edc789c3abd36e4237e74f26c5be124ce97aeefb1c60581a99c415f20ac6",
+      "kage_sha256": "fe9bdbcefea3485eee49e9639ed117b9523c4ebd2c3c85544e95e5bed180eeb7",
+      "sampler_count": 4,
+      "shader": "metal-reflection.kage",
+      "source_id": "jsonmavanhi2xjls4u3grehncm",
+      "uniform_buffer_bytes": 352,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "Size",
+          "type": "vec2",
+          "offset_bytes": 288,
+          "size_bytes": 8
+        },
+        {
+          "index": 8,
+          "name": "Pointer",
+          "type": "vec2",
+          "offset_bytes": 296,
+          "size_bytes": 8
+        },
+        {
+          "index": 9,
+          "name": "Anchor",
+          "type": "vec4",
+          "offset_bytes": 304,
+          "size_bytes": 16
+        },
+        {
+          "index": 10,
+          "name": "Scale",
+          "type": "float",
+          "offset_bytes": 320,
+          "size_bytes": 4
+        },
+        {
+          "index": 11,
+          "name": "Radius",
+          "type": "float",
+          "offset_bytes": 324,
+          "size_bytes": 4
+        },
+        {
+          "index": 12,
+          "name": "Mode",
+          "type": "float",
+          "offset_bytes": 328,
+          "size_bytes": 4
+        },
+        {
+          "index": 13,
+          "name": "SourceMargin",
+          "type": "float",
+          "offset_bytes": 332,
+          "size_bytes": 4
+        },
+        {
+          "index": 14,
+          "name": "Strength",
+          "type": "float",
+          "offset_bytes": 336,
+          "size_bytes": 4
+        },
+        {
+          "index": 15,
+          "name": "PointerActive",
+          "type": "float",
+          "offset_bytes": 340,
+          "size_bytes": 4
+        }
+      ],
+      "vert_spirv_bytes": 2968,
+      "vert_spirv_sha256": "61d32cdfc10eac42eaf822b06970f8c906efe354ee14a36025f050588dd57012"
+    },
+    {
+      "frag_spirv_bytes": 23056,
+      "frag_spirv_sha256": "84289036fed8c0fd8149b08d87cb170593d6d366ca8c7178ae2656c4c3b026c4",
+      "kage_sha256": "76a1ead2ae8af2cf37231a3930911ce43f3561f7930822849702b9d10dead481",
+      "sampler_count": 4,
+      "shader": "metal.kage",
+      "source_id": "632awufjffjdxisvvo5uquc73u",
+      "uniform_buffer_bytes": 352,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "Time",
+          "type": "float",
+          "offset_bytes": 288,
+          "size_bytes": 4
+        },
+        {
+          "index": 8,
+          "name": "Masked",
+          "type": "float",
+          "offset_bytes": 292,
+          "size_bytes": 4
+        },
+        {
+          "index": 9,
+          "name": "Opacity",
+          "type": "float",
+          "offset_bytes": 296,
+          "size_bytes": 4
+        },
+        {
+          "index": 10,
+          "name": "Radius",
+          "type": "float",
+          "offset_bytes": 300,
+          "size_bytes": 4
+        },
+        {
+          "index": 11,
+          "name": "Repetition",
+          "type": "float",
+          "offset_bytes": 304,
+          "size_bytes": 4
+        },
+        {
+          "index": 12,
+          "name": "Softness",
+          "type": "float",
+          "offset_bytes": 308,
+          "size_bytes": 4
+        },
+        {
+          "index": 13,
+          "name": "Shift",
+          "type": "float",
+          "offset_bytes": 312,
+          "size_bytes": 4
+        },
+        {
+          "index": 14,
+          "name": "ColorTint",
+          "type": "vec4",
+          "offset_bytes": 320,
+          "size_bytes": 16
+        },
+        {
+          "index": 15,
+          "name": "Size",
+          "type": "vec2",
+          "offset_bytes": 336,
+          "size_bytes": 8
+        }
+      ],
+      "vert_spirv_bytes": 2968,
+      "vert_spirv_sha256": "2dd12e9f5a76daf3e0b4f203b267e193468534b3396dc6f37ce2e2e3eb59bfb9"
+    },
+    {
+      "frag_spirv_bytes": 9164,
+      "frag_spirv_sha256": "5c7e7675083dd79d2759678b03d8d3f9f82d74b5d6850884b74e3fccf115c4e8",
+      "kage_sha256": "1e014ad565347646a4f733b7ff55a4a35d5ca98d213fff2de1f05b3dd6b7f15d",
+      "sampler_count": 4,
+      "shader": "panel.kage",
+      "source_id": "2et3hotztaz4qxh3fyo6db5hd4",
+      "uniform_buffer_bytes": 384,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "Size",
+          "type": "vec2",
+          "offset_bytes": 288,
+          "size_bytes": 8
+        },
+        {
+          "index": 8,
+          "name": "Origin",
+          "type": "vec2",
+          "offset_bytes": 296,
+          "size_bytes": 8
+        },
+        {
+          "index": 9,
+          "name": "Tint",
+          "type": "vec4",
+          "offset_bytes": 304,
+          "size_bytes": 16
+        },
+        {
+          "index": 10,
+          "name": "Rim",
+          "type": "vec4",
+          "offset_bytes": 320,
+          "size_bytes": 16
+        },
+        {
+          "index": 11,
+          "name": "Radius",
+          "type": "float",
+          "offset_bytes": 336,
+          "size_bytes": 4
+        },
+        {
+          "index": 12,
+          "name": "Blur",
+          "type": "float",
+          "offset_bytes": 340,
+          "size_bytes": 4
+        },
+        {
+          "index": 13,
+          "name": "Wallpaper",
+          "type": "float",
+          "offset_bytes": 344,
+          "size_bytes": 4
+        },
+        {
+          "index": 14,
+          "name": "BackdropScale",
+          "type": "vec2",
+          "offset_bytes": 352,
+          "size_bytes": 8
+        },
+        {
+          "index": 15,
+          "name": "Adjust",
+          "type": "vec3",
+          "offset_bytes": 368,
+          "size_bytes": 12
+        }
+      ],
+      "vert_spirv_bytes": 2984,
+      "vert_spirv_sha256": "98a40294cf4b0cb9fb6b4282e4edca824f32d3e5bf9ad4991000b4af7e404454"
+    },
+    {
+      "frag_spirv_bytes": 9512,
+      "frag_spirv_sha256": "17d43558d31652262e1bbd324930804b96cea191ae0066a8fb9bc71368240649",
+      "kage_sha256": "d0d491ed0c8f77b01aaab04b57f3cf5fe075c054272abeb4a7284ef6e1cb1be2",
+      "sampler_count": 4,
+      "shader": "source-card-paint.kage",
+      "source_id": "7yw27xdkrl4rwafdcza5uq5vfq",
+      "uniform_buffer_bytes": 352,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "TargetOrigin",
+          "type": "vec2",
+          "offset_bytes": 288,
+          "size_bytes": 8
+        },
+        {
+          "index": 8,
+          "name": "Offset",
+          "type": "vec2",
+          "offset_bytes": 296,
+          "size_bytes": 8
+        },
+        {
+          "index": 9,
+          "name": "ShapeSize",
+          "type": "vec2",
+          "offset_bytes": 304,
+          "size_bytes": 8
+        },
+        {
+          "index": 10,
+          "name": "RasterSize",
+          "type": "vec2",
+          "offset_bytes": 312,
+          "size_bytes": 8
+        },
+        {
+          "index": 11,
+          "name": "BackingSize",
+          "type": "vec2",
+          "offset_bytes": 320,
+          "size_bytes": 8
+        },
+        {
+          "index": 12,
+          "name": "Radius",
+          "type": "float",
+          "offset_bytes": 328,
+          "size_bytes": 4
+        },
+        {
+          "index": 13,
+          "name": "Tint",
+          "type": "vec4",
+          "offset_bytes": 336,
+          "size_bytes": 16
+        }
+      ],
+      "vert_spirv_bytes": 2888,
+      "vert_spirv_sha256": "0d8bbc67b2883683646a7c4e2f31e9fda9d8dfeacedfbbf2fdceb7e99746f3b2"
+    },
+    {
+      "frag_spirv_bytes": 12868,
+      "frag_spirv_sha256": "9a60ec1ee34263853e9503d06ac7b8fb107bebf12ae3a92140d7a0c9c34f57a3",
+      "kage_sha256": "edaf477fc623c674f6f2af03550ef053160613bba4fe3556fedb54ef6d78c000",
+      "sampler_count": 4,
+      "shader": "source-glass.kage",
+      "source_id": "aq7qhaaiavpkwbozkivjfrjcty",
+      "uniform_buffer_bytes": 448,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "Size",
+          "type": "vec2",
+          "offset_bytes": 288,
+          "size_bytes": 8
+        },
+        {
+          "index": 8,
+          "name": "Origin",
+          "type": "vec2",
+          "offset_bytes": 296,
+          "size_bytes": 8
+        },
+        {
+          "index": 9,
+          "name": "BackdropScale",
+          "type": "vec2",
+          "offset_bytes": 304,
+          "size_bytes": 8
+        },
+        {
+          "index": 10,
+          "name": "Radius",
+          "type": "float",
+          "offset_bytes": 312,
+          "size_bytes": 4
+        },
+        {
+          "index": 11,
+          "name": "BorderWidth",
+          "type": "float",
+          "offset_bytes": 316,
+          "size_bytes": 4
+        },
+        {
+          "index": 12,
+          "name": "InsetHighlight",
+          "type": "float",
+          "offset_bytes": 320,
+          "size_bytes": 4
+        },
+        {
+          "index": 13,
+          "name": "BottomInset",
+          "type": "float",
+          "offset_bytes": 324,
+          "size_bytes": 4
+        },
+        {
+          "index": 14,
+          "name": "HasBackdrop",
+          "type": "float",
+          "offset_bytes": 328,
+          "size_bytes": 4
+        },
+        {
+          "index": 15,
+          "name": "OverlayOpacity",
+          "type": "float",
+          "offset_bytes": 332,
+          "size_bytes": 4
+        },
+        {
+          "index": 16,
+          "name": "Tint",
+          "type": "vec4",
+          "offset_bytes": 336,
+          "size_bytes": 16
+        },
+        {
+          "index": 17,
+          "name": "Border",
+          "type": "vec4",
+          "offset_bytes": 352,
+          "size_bytes": 16
+        },
+        {
+          "index": 18,
+          "name": "Adjust",
+          "type": "vec3",
+          "offset_bytes": 368,
+          "size_bytes": 12
+        },
+        {
+          "index": 19,
+          "name": "GradientTop",
+          "type": "vec4",
+          "offset_bytes": 384,
+          "size_bytes": 16
+        },
+        {
+          "index": 20,
+          "name": "GradientMiddle",
+          "type": "vec4",
+          "offset_bytes": 400,
+          "size_bytes": 16
+        },
+        {
+          "index": 21,
+          "name": "GradientBottom",
+          "type": "vec4",
+          "offset_bytes": 416,
+          "size_bytes": 16
+        },
+        {
+          "index": 22,
+          "name": "GradientAt",
+          "type": "float",
+          "offset_bytes": 432,
+          "size_bytes": 4
+        },
+        {
+          "index": 23,
+          "name": "GradientDirection",
+          "type": "vec2",
+          "offset_bytes": 440,
+          "size_bytes": 8
+        }
+      ],
+      "vert_spirv_bytes": 3304,
+      "vert_spirv_sha256": "8401ad3035a65050bf896ab1395ff1067904af7008175a3799e9a50b64821c14"
+    },
+    {
+      "frag_spirv_bytes": 12848,
+      "frag_spirv_sha256": "184b1459aaf49ce2f789a04fe4ae9080ea16e2b02b92320125b85e25e9b3b647",
+      "kage_sha256": "8ea9281802a5e133eeee86f35d42e482e428567eb0966011ed0c2ea1c91139b9",
+      "sampler_count": 4,
+      "shader": "subscription-rain.kage",
+      "source_id": "dgzcpuezj46jfz3hyi3nct4sau",
+      "uniform_buffer_bytes": 320,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "Size",
+          "type": "vec2",
+          "offset_bytes": 288,
+          "size_bytes": 8
+        },
+        {
+          "index": 8,
+          "name": "Scale",
+          "type": "float",
+          "offset_bytes": 296,
+          "size_bytes": 4
+        },
+        {
+          "index": 9,
+          "name": "Progress",
+          "type": "float",
+          "offset_bytes": 300,
+          "size_bytes": 4
+        },
+        {
+          "index": 10,
+          "name": "RainTime",
+          "type": "float",
+          "offset_bytes": 304,
+          "size_bytes": 4
+        },
+        {
+          "index": 11,
+          "name": "GlassAlpha",
+          "type": "float",
+          "offset_bytes": 308,
+          "size_bytes": 4
+        }
+      ],
+      "vert_spirv_bytes": 2808,
+      "vert_spirv_sha256": "35199b872892dee927938e50b634e6cbed22cd6e51659a04a6eb3c8e840da805"
+    },
+    {
+      "frag_spirv_bytes": 11160,
+      "frag_spirv_sha256": "e90b0606d9a12044326696955d3016d2f89c625ecdac82410ed27ed56277167c",
+      "kage_sha256": "4175188da773b114dd7b36a2581117961e96929f02353bbfdbcf34e9bf7935d9",
+      "sampler_count": 4,
+      "shader": "surface-pass-candidate.kage",
+      "source_id": "uvnhgrrxttaey32nnzruwtbola",
+      "uniform_buffer_bytes": 368,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "Mode",
+          "type": "float",
+          "offset_bytes": 288,
+          "size_bytes": 4
+        },
+        {
+          "index": 8,
+          "name": "PaintStored",
+          "type": "float",
+          "offset_bytes": 292,
+          "size_bytes": 4
+        },
+        {
+          "index": 9,
+          "name": "VertexUV",
+          "type": "float",
+          "offset_bytes": 296,
+          "size_bytes": 4
+        },
+        {
+          "index": 10,
+          "name": "InnerClip",
+          "type": "float",
+          "offset_bytes": 300,
+          "size_bytes": 4
+        },
+        {
+          "index": 11,
+          "name": "Offset",
+          "type": "vec2",
+          "offset_bytes": 304,
+          "size_bytes": 8
+        },
+        {
+          "index": 12,
+          "name": "ShapeSize",
+          "type": "vec2",
+          "offset_bytes": 312,
+          "size_bytes": 8
+        },
+        {
+          "index": 13,
+          "name": "RasterSize",
+          "type": "vec2",
+          "offset_bytes": 320,
+          "size_bytes": 8
+        },
+        {
+          "index": 14,
+          "name": "BackingSize",
+          "type": "vec2",
+          "offset_bytes": 328,
+          "size_bytes": 8
+        },
+        {
+          "index": 15,
+          "name": "Radius",
+          "type": "float",
+          "offset_bytes": 336,
+          "size_bytes": 4
+        },
+        {
+          "index": 16,
+          "name": "Tint",
+          "type": "vec4",
+          "offset_bytes": 352,
+          "size_bytes": 16
+        }
+      ],
+      "vert_spirv_bytes": 3008,
+      "vert_spirv_sha256": "40038725531565b60ff5e5139d87e3a64915da1dc8b1fbc711b4c09035ed24a1"
+    },
+    {
+      "frag_spirv_bytes": 5524,
+      "frag_spirv_sha256": "3bf6caa43e25a6fee263a655bf8af484f073aea7e130b89c65877585c65fd233",
+      "kage_sha256": "eef034c38aad66d82a5e3f7c0330121b3bf2523ebd63f7cdb189e81093a8242c",
+      "sampler_count": 4,
+      "shader": "traffic.kage",
+      "source_id": "72b4ev5opi3xr5nm54cnixxufm",
+      "uniform_buffer_bytes": 320,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "Size",
+          "type": "vec2",
+          "offset_bytes": 288,
+          "size_bytes": 8
+        },
+        {
+          "index": 8,
+          "name": "Tint",
+          "type": "vec4",
+          "offset_bytes": 304,
+          "size_bytes": 16
+        }
+      ],
+      "vert_spirv_bytes": 2688,
+      "vert_spirv_sha256": "e73b285d6c9f5b150ce593101308a2b54a21d7136054155ac7f2761ff35d220f"
+    },
+    {
+      "frag_spirv_bytes": 8612,
+      "frag_spirv_sha256": "7f5a534212ed854d2cc8f9df18592b17ed3a7653af2a70cf10b8d8b688684ed5",
+      "kage_sha256": "0a695cde4e23f8051ead0a925f9db04d7aa91a67e02ce0f3121fe7eaf01d3274",
+      "sampler_count": 4,
+      "shader": "usage-bar.kage",
+      "source_id": "aea65h5vyidkaroj6lgrqz3hfu",
+      "uniform_buffer_bytes": 320,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "Size",
+          "type": "vec2",
+          "offset_bytes": 288,
+          "size_bytes": 8
+        },
+        {
+          "index": 8,
+          "name": "Highlight",
+          "type": "float",
+          "offset_bytes": 296,
+          "size_bytes": 4
+        },
+        {
+          "index": 9,
+          "name": "Mode",
+          "type": "float",
+          "offset_bytes": 300,
+          "size_bytes": 4
+        },
+        {
+          "index": 10,
+          "name": "Scale",
+          "type": "float",
+          "offset_bytes": 304,
+          "size_bytes": 4
+        },
+        {
+          "index": 11,
+          "name": "ChartHeight",
+          "type": "float",
+          "offset_bytes": 308,
+          "size_bytes": 4
+        }
+      ],
+      "vert_spirv_bytes": 2808,
+      "vert_spirv_sha256": "35199b872892dee927938e50b634e6cbed22cd6e51659a04a6eb3c8e840da805"
+    },
+    {
+      "frag_spirv_bytes": 2044,
+      "frag_spirv_sha256": "bf522d21ec2230ea2a0f8b00c5f24444c1876baebe0ff6301d6a8211b5bdbec1",
+      "kage_sha256": "aa486627a75377daa692f8cfc38d18d8beb91cd32ee825a6e78af83c71273e13",
+      "sampler_count": 4,
+      "shader": "engine-clear.kage",
+      "source_id": "46mmivauqrihkbupgw6imbkc7i",
+      "uniform_buffer_bytes": 288,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        }
+      ],
+      "vert_spirv_bytes": 2608,
+      "vert_spirv_sha256": "b20ca2909e6d092ba13eb7047f8117e678723f75d57a86efa4a4b05ffef5cd4e"
+    },
+    {
+      "frag_spirv_bytes": 2520,
+      "frag_spirv_sha256": "7b7c31c5ae853d03cc588c9ae20f189c9c8b7659343c7a7be2b879b41fa7dd15",
+      "kage_sha256": "d209ac8cf9aa9778515e9b523df4b0aa354cd12a5f860c44c31b3d2d84ba229b",
+      "sampler_count": 4,
+      "shader": "engine-filter-0-0.kage",
+      "source_id": "tlcmoyylwup7lfzy6eueegzsz4",
+      "uniform_buffer_bytes": 288,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        }
+      ],
+      "vert_spirv_bytes": 2608,
+      "vert_spirv_sha256": "b20ca2909e6d092ba13eb7047f8117e678723f75d57a86efa4a4b05ffef5cd4e"
+    },
+    {
+      "frag_spirv_bytes": 3888,
+      "frag_spirv_sha256": "c93ae877482c2ed277c32517bc839b0a04657667d7ac589a7f2188840dc675f7",
+      "kage_sha256": "fe75a2a2c520cb12f550cab222b65a0f065b14288137a86d672c63b0fd303f6e",
+      "sampler_count": 4,
+      "shader": "engine-colorm-0-0.kage",
+      "source_id": "lwdztkegna4oktggcil4tygera",
+      "uniform_buffer_bytes": 368,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "ColorMBody",
+          "type": "mat4",
+          "offset_bytes": 288,
+          "size_bytes": 64
+        },
+        {
+          "index": 8,
+          "name": "ColorMTranslation",
+          "type": "vec4",
+          "offset_bytes": 352,
+          "size_bytes": 16
+        }
+      ],
+      "vert_spirv_bytes": 2724,
+      "vert_spirv_sha256": "2c5b36a2c63de35786b50f383c433de42d406f09f1a73f6e6e8e2e7bb3565145"
+    },
+    {
+      "frag_spirv_bytes": 3048,
+      "frag_spirv_sha256": "89948b3fc8f48310bec116fecfb31f64fa775f7bda43274bdad0a60a9bc1cc03",
+      "kage_sha256": "7ed22baf72c06849ec06b6cad96cef632ae0eb01fa99d87e85241b8bee329794",
+      "sampler_count": 4,
+      "shader": "engine-filter-0-1.kage",
+      "source_id": "dgaonsvvfy2cc54cggo5bgnzde",
+      "uniform_buffer_bytes": 288,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        }
+      ],
+      "vert_spirv_bytes": 2608,
+      "vert_spirv_sha256": "b20ca2909e6d092ba13eb7047f8117e678723f75d57a86efa4a4b05ffef5cd4e"
+    },
+    {
+      "frag_spirv_bytes": 4368,
+      "frag_spirv_sha256": "4c9714347e61330975183c61349d9b4ffd3371439bd0af753b8e3ff3c9e473ba",
+      "kage_sha256": "c5f49add1d5bc254c78ecd704c3665c6bd63f24da4e9d8255a7253db88ae3ade",
+      "sampler_count": 4,
+      "shader": "engine-colorm-0-1.kage",
+      "source_id": "ncacz5nclftmwpakf7dx6245hy",
+      "uniform_buffer_bytes": 368,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "ColorMBody",
+          "type": "mat4",
+          "offset_bytes": 288,
+          "size_bytes": 64
+        },
+        {
+          "index": 8,
+          "name": "ColorMTranslation",
+          "type": "vec4",
+          "offset_bytes": 352,
+          "size_bytes": 16
+        }
+      ],
+      "vert_spirv_bytes": 2724,
+      "vert_spirv_sha256": "2c5b36a2c63de35786b50f383c433de42d406f09f1a73f6e6e8e2e7bb3565145"
+    },
+    {
+      "frag_spirv_bytes": 3672,
+      "frag_spirv_sha256": "ab6bc652aac7d93534ae48889c5076698aceb2b2e1da4308fc4078fec6cbd814",
+      "kage_sha256": "9a14abe4e9cfd16a67d5d6352e7557265f145b2688500859f162c22ba3db7ecd",
+      "sampler_count": 4,
+      "shader": "engine-filter-0-2.kage",
+      "source_id": "besquesythtkkz5payjd2vfocy",
+      "uniform_buffer_bytes": 288,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        }
+      ],
+      "vert_spirv_bytes": 2608,
+      "vert_spirv_sha256": "b20ca2909e6d092ba13eb7047f8117e678723f75d57a86efa4a4b05ffef5cd4e"
+    },
+    {
+      "frag_spirv_bytes": 4992,
+      "frag_spirv_sha256": "a1c95358272adc924a50fd0c7a2af6b253bac7bb964b061674f8ae3cf124a188",
+      "kage_sha256": "f6722112a4cb277539c1a27c6781cfac559c032f4d5762a2ac2e1b6efd81fb3d",
+      "sampler_count": 4,
+      "shader": "engine-colorm-0-2.kage",
+      "source_id": "uyagrnzrovruoslhtxniikqoae",
+      "uniform_buffer_bytes": 368,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "ColorMBody",
+          "type": "mat4",
+          "offset_bytes": 288,
+          "size_bytes": 64
+        },
+        {
+          "index": 8,
+          "name": "ColorMTranslation",
+          "type": "vec4",
+          "offset_bytes": 352,
+          "size_bytes": 16
+        }
+      ],
+      "vert_spirv_bytes": 2724,
+      "vert_spirv_sha256": "2c5b36a2c63de35786b50f383c433de42d406f09f1a73f6e6e8e2e7bb3565145"
+    },
+    {
+      "frag_spirv_bytes": 3864,
+      "frag_spirv_sha256": "25200bfcd7e3b10b266de44dd442065b32afbeb6de53754a9dcb6a9d63046dfb",
+      "kage_sha256": "dd21fcc8b36d8a001d0c27197824ea0e96035076d282c92cb362dae4876136b0",
+      "sampler_count": 4,
+      "shader": "engine-filter-1-0.kage",
+      "source_id": "d3wbkwnxjaw56t3izjydmw2dyy",
+      "uniform_buffer_bytes": 288,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        }
+      ],
+      "vert_spirv_bytes": 2608,
+      "vert_spirv_sha256": "b20ca2909e6d092ba13eb7047f8117e678723f75d57a86efa4a4b05ffef5cd4e"
+    },
+    {
+      "frag_spirv_bytes": 5184,
+      "frag_spirv_sha256": "1877cbc4a7c4c7e9f037e35dfa3b6d9197229f58b78451e8ffdd80baebab83a4",
+      "kage_sha256": "c67d6bdbdfd0693e0f7b42efa86eb389ddce51f51f81d8cd6efcc0b05f1baeed",
+      "sampler_count": 4,
+      "shader": "engine-colorm-1-0.kage",
+      "source_id": "bfrmxlddkap4jckbodcfjilf34",
+      "uniform_buffer_bytes": 368,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "ColorMBody",
+          "type": "mat4",
+          "offset_bytes": 288,
+          "size_bytes": 64
+        },
+        {
+          "index": 8,
+          "name": "ColorMTranslation",
+          "type": "vec4",
+          "offset_bytes": 352,
+          "size_bytes": 16
+        }
+      ],
+      "vert_spirv_bytes": 2724,
+      "vert_spirv_sha256": "2c5b36a2c63de35786b50f383c433de42d406f09f1a73f6e6e8e2e7bb3565145"
+    },
+    {
+      "frag_spirv_bytes": 4324,
+      "frag_spirv_sha256": "de625d2eb7c8b45f980214c9a28d57b5c633416d83bb258c61bd3f38c30612d9",
+      "kage_sha256": "3dd50d60a2512889d4dbc1884a3750934672b738cb31d2292e0a90353ac8aba8",
+      "sampler_count": 4,
+      "shader": "engine-filter-1-1.kage",
+      "source_id": "gpnn2n2wc3bj2ubovne6qnq6ti",
+      "uniform_buffer_bytes": 288,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        }
+      ],
+      "vert_spirv_bytes": 2608,
+      "vert_spirv_sha256": "b20ca2909e6d092ba13eb7047f8117e678723f75d57a86efa4a4b05ffef5cd4e"
+    },
+    {
+      "frag_spirv_bytes": 5644,
+      "frag_spirv_sha256": "ddb215e1be05db407bfa7b135798fadd884a16b026b1a793dcb4842594a5795f",
+      "kage_sha256": "823ca4bcdc73efabc2e600880f126bfd851a55e2e5da688e2fbdff50f08d8537",
+      "sampler_count": 4,
+      "shader": "engine-colorm-1-1.kage",
+      "source_id": "32mmdyl2kfff6fmmh3cywt7yam",
+      "uniform_buffer_bytes": 368,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "ColorMBody",
+          "type": "mat4",
+          "offset_bytes": 288,
+          "size_bytes": 64
+        },
+        {
+          "index": 8,
+          "name": "ColorMTranslation",
+          "type": "vec4",
+          "offset_bytes": 352,
+          "size_bytes": 16
+        }
+      ],
+      "vert_spirv_bytes": 2724,
+      "vert_spirv_sha256": "2c5b36a2c63de35786b50f383c433de42d406f09f1a73f6e6e8e2e7bb3565145"
+    },
+    {
+      "frag_spirv_bytes": 5068,
+      "frag_spirv_sha256": "e32ea138fcfc306150cfd2c0226518c8291c4576ea0445039d804947723a8cf6",
+      "kage_sha256": "d9c5a94fde3fbd5c1577d1840a5ae024a2aa1544236db909264a7602c9585d7d",
+      "sampler_count": 4,
+      "shader": "engine-filter-1-2.kage",
+      "source_id": "sr5q4ffeaimphtw4iv2jtsimfu",
+      "uniform_buffer_bytes": 288,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        }
+      ],
+      "vert_spirv_bytes": 2608,
+      "vert_spirv_sha256": "b20ca2909e6d092ba13eb7047f8117e678723f75d57a86efa4a4b05ffef5cd4e"
+    },
+    {
+      "frag_spirv_bytes": 6388,
+      "frag_spirv_sha256": "012cdc70a658d376434aca7538118c526b16806b26afc39a8755e5671ac50347",
+      "kage_sha256": "b06eaba9b2ba537530a18b423149a1b2f5831aee547e483bb11504109b2d674b",
+      "sampler_count": 4,
+      "shader": "engine-colorm-1-2.kage",
+      "source_id": "2vnkeibpqvgypudrfk5llez67y",
+      "uniform_buffer_bytes": 368,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "ColorMBody",
+          "type": "mat4",
+          "offset_bytes": 288,
+          "size_bytes": 64
+        },
+        {
+          "index": 8,
+          "name": "ColorMTranslation",
+          "type": "vec4",
+          "offset_bytes": 352,
+          "size_bytes": 16
+        }
+      ],
+      "vert_spirv_bytes": 2724,
+      "vert_spirv_sha256": "2c5b36a2c63de35786b50f383c433de42d406f09f1a73f6e6e8e2e7bb3565145"
+    },
+    {
+      "frag_spirv_bytes": 4360,
+      "frag_spirv_sha256": "aa8ec8f1de3cdc510f7422f1cc5fdb77eab90148ff551490ef0436ac26023979",
+      "kage_sha256": "709c09883800524fedfc43561f132ca97bd4bb2de3e99692da9e717602eb58f6",
+      "sampler_count": 4,
+      "shader": "engine-filter-2-0.kage",
+      "source_id": "ju54k7vjnpfchndfvjzypqbwwe",
+      "uniform_buffer_bytes": 288,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        }
+      ],
+      "vert_spirv_bytes": 2608,
+      "vert_spirv_sha256": "b20ca2909e6d092ba13eb7047f8117e678723f75d57a86efa4a4b05ffef5cd4e"
+    },
+    {
+      "frag_spirv_bytes": 5664,
+      "frag_spirv_sha256": "f554e1b4db2a969234574b835c378a8df6da046924ec80fa45ead86d3fd9b808",
+      "kage_sha256": "36906b8bb6054c7f6941e9fc20dc270e198cf1f773e88b19b6d83b13e9e0fe36",
+      "sampler_count": 4,
+      "shader": "engine-colorm-2-0.kage",
+      "source_id": "2gy37x2awhn76a4i7i5ihkj2ki",
+      "uniform_buffer_bytes": 368,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "ColorMBody",
+          "type": "mat4",
+          "offset_bytes": 288,
+          "size_bytes": 64
+        },
+        {
+          "index": 8,
+          "name": "ColorMTranslation",
+          "type": "vec4",
+          "offset_bytes": 352,
+          "size_bytes": 16
+        }
+      ],
+      "vert_spirv_bytes": 2724,
+      "vert_spirv_sha256": "2c5b36a2c63de35786b50f383c433de42d406f09f1a73f6e6e8e2e7bb3565145"
+    },
+    {
+      "frag_spirv_bytes": 4820,
+      "frag_spirv_sha256": "0ee36a2b9b232e83dc5bb37ec09ccea96fc4ce645c857ae4f970b0493c2a65b3",
+      "kage_sha256": "27453788afba2e4a27c88623cd0c889fe264dd20502ae093ef8cace054f1e1d4",
+      "sampler_count": 4,
+      "shader": "engine-filter-2-1.kage",
+      "source_id": "jvcxvh2xsslhlyyloeh2x7my4u",
+      "uniform_buffer_bytes": 288,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        }
+      ],
+      "vert_spirv_bytes": 2608,
+      "vert_spirv_sha256": "b20ca2909e6d092ba13eb7047f8117e678723f75d57a86efa4a4b05ffef5cd4e"
+    },
+    {
+      "frag_spirv_bytes": 6124,
+      "frag_spirv_sha256": "f3fdc39c574dff516ff15724dd15c9855b114a200704510286868e312c0717e3",
+      "kage_sha256": "409c2a18173dec53f0a5d53302630364e61d26e9b72cd508769016aa872fb839",
+      "sampler_count": 4,
+      "shader": "engine-colorm-2-1.kage",
+      "source_id": "af2mrtuaqnzypbltwbbcgabopy",
+      "uniform_buffer_bytes": 368,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "ColorMBody",
+          "type": "mat4",
+          "offset_bytes": 288,
+          "size_bytes": 64
+        },
+        {
+          "index": 8,
+          "name": "ColorMTranslation",
+          "type": "vec4",
+          "offset_bytes": 352,
+          "size_bytes": 16
+        }
+      ],
+      "vert_spirv_bytes": 2724,
+      "vert_spirv_sha256": "2c5b36a2c63de35786b50f383c433de42d406f09f1a73f6e6e8e2e7bb3565145"
+    },
+    {
+      "frag_spirv_bytes": 5564,
+      "frag_spirv_sha256": "4d9eeec5351148f4f3465b5669290a8e88fcd11f100b62720bfa3372fd554471",
+      "kage_sha256": "22c5431e126b72915a64987be6f3273eb94a7ff8eab2171f86b41aa04f524e9c",
+      "sampler_count": 4,
+      "shader": "engine-filter-2-2.kage",
+      "source_id": "tn6mqzkzxqwmhwhqhwbr3t6r3a",
+      "uniform_buffer_bytes": 288,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        }
+      ],
+      "vert_spirv_bytes": 2608,
+      "vert_spirv_sha256": "b20ca2909e6d092ba13eb7047f8117e678723f75d57a86efa4a4b05ffef5cd4e"
+    },
+    {
+      "frag_spirv_bytes": 6868,
+      "frag_spirv_sha256": "5879bb4746632ee31f4221d0f7c366b2bef746e05003abc64841aa314cf1fda0",
+      "kage_sha256": "e17e752faff82514347b59f8ff35ad7f2b70c74542e0d91c33325dcc55d88e97",
+      "sampler_count": 4,
+      "shader": "engine-colorm-2-2.kage",
+      "source_id": "jrtwvybxg2352xqets55o2dubu",
+      "uniform_buffer_bytes": 368,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        },
+        {
+          "index": 7,
+          "name": "ColorMBody",
+          "type": "mat4",
+          "offset_bytes": 288,
+          "size_bytes": 64
+        },
+        {
+          "index": 8,
+          "name": "ColorMTranslation",
+          "type": "vec4",
+          "offset_bytes": 352,
+          "size_bytes": 16
+        }
+      ],
+      "vert_spirv_bytes": 2724,
+      "vert_spirv_sha256": "2c5b36a2c63de35786b50f383c433de42d406f09f1a73f6e6e8e2e7bb3565145"
+    },
+    {
+      "frag_spirv_bytes": 2240,
+      "frag_spirv_sha256": "fdd26e4d4aad4e67a5ded79eb0a709f1a6378f9a4bc8ef794b2c4b7d5ffd1999",
+      "kage_sha256": "e0e7267614391aeed1d218d79cc81c4525633e8944ff4e39d1a8b8c912d5bbbb",
+      "sampler_count": 4,
+      "shader": "stencilbuffer-stencilBufferFillShaderSrc.kage",
+      "source_id": "dxzndxvn4tfil4bms4rip7dbye",
+      "uniform_buffer_bytes": 288,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        }
+      ],
+      "vert_spirv_bytes": 2608,
+      "vert_spirv_sha256": "b20ca2909e6d092ba13eb7047f8117e678723f75d57a86efa4a4b05ffef5cd4e"
+    },
+    {
+      "frag_spirv_bytes": 3708,
+      "frag_spirv_sha256": "c1d722dac95db871ce209bf8c5cdbb9829d333ebb8944d3d501d45aa61c312f1",
+      "kage_sha256": "559091040ae3a5ace01a2707622f5470f6e515187422d1984c0b10ea16dc8b51",
+      "sampler_count": 4,
+      "shader": "stencilbuffer-stencilBufferNonZeroShaderSrc.kage",
+      "source_id": "dq72bvhixcprncvj4unkskskse",
+      "uniform_buffer_bytes": 288,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        }
+      ],
+      "vert_spirv_bytes": 2608,
+      "vert_spirv_sha256": "b20ca2909e6d092ba13eb7047f8117e678723f75d57a86efa4a4b05ffef5cd4e"
+    },
+    {
+      "frag_spirv_bytes": 4048,
+      "frag_spirv_sha256": "e99116cae058bdff067e331ac33cd4f03b947fa0a30f89de766423af71db6022",
+      "kage_sha256": "53a60e1dc9f3b264248e6c4fbeeaacf14cac3cb97ef6f74a47ffff224fb22b3f",
+      "sampler_count": 4,
+      "shader": "stencilbuffer-stencilBufferEvenOddShaderSrc.kage",
+      "source_id": "h5wb4l5ljqqvqueacqovycvnka",
+      "uniform_buffer_bytes": 288,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        }
+      ],
+      "vert_spirv_bytes": 2608,
+      "vert_spirv_sha256": "b20ca2909e6d092ba13eb7047f8117e678723f75d57a86efa4a4b05ffef5cd4e"
+    },
+    {
+      "frag_spirv_bytes": 2368,
+      "frag_spirv_sha256": "eca5bebb3c94a9455ec1a30edab73170924f9b5cf1db3b7d4643a786a09f216a",
+      "kage_sha256": "bdd8e423a20b98c793bfb94876808105ebf36a75cc17f71234858265283ff788",
+      "sampler_count": 4,
+      "shader": "vector-stencilshader-stencilBufferFillShaderSrc.kage",
+      "source_id": "v3qnbmbbn4knz2iye2scanl3dy",
+      "uniform_buffer_bytes": 288,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        }
+      ],
+      "vert_spirv_bytes": 2608,
+      "vert_spirv_sha256": "b20ca2909e6d092ba13eb7047f8117e678723f75d57a86efa4a4b05ffef5cd4e"
+    },
+    {
+      "frag_spirv_bytes": 2808,
+      "frag_spirv_sha256": "9e538515e2756da6a02a037d88889927e0b4dd3811cce561d29c413bdd0030ca",
+      "kage_sha256": "7bd51f1e5e153413b9465d4610d0447736ad8a9f003d065c391021862a29813c",
+      "sampler_count": 4,
+      "shader": "vector-stencilshader-stencilBufferBezierShaderSrc.kage",
+      "source_id": "o2fm7ryw3fkssmalruzrl7so54",
+      "uniform_buffer_bytes": 288,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        }
+      ],
+      "vert_spirv_bytes": 2608,
+      "vert_spirv_sha256": "b20ca2909e6d092ba13eb7047f8117e678723f75d57a86efa4a4b05ffef5cd4e"
+    },
+    {
+      "frag_spirv_bytes": 3244,
+      "frag_spirv_sha256": "515ad9cb6a6b545a72354743d0dce9a1682e109531718db3800f7700531f4611",
+      "kage_sha256": "c26c30abf3e908594cd805a5a9a5ad57d562a5d60085b951024c25812e4a6d40",
+      "sampler_count": 4,
+      "shader": "vector-stencilshader-stencilBufferNonZeroShaderSrc.kage",
+      "source_id": "gggf4565uibvak4f3tttdbpxoy",
+      "uniform_buffer_bytes": 288,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        }
+      ],
+      "vert_spirv_bytes": 2608,
+      "vert_spirv_sha256": "b20ca2909e6d092ba13eb7047f8117e678723f75d57a86efa4a4b05ffef5cd4e"
+    },
+    {
+      "frag_spirv_bytes": 4196,
+      "frag_spirv_sha256": "cc5cbc421f79cfcfa333a7c2c3fe8a56c3e5f7e5cb4ebe71c50bb35bb59d710f",
+      "kage_sha256": "cb483333eefee13f113e7430bc770c31361a2ac47f350d632aaae80f0fdd3772",
+      "sampler_count": 4,
+      "shader": "vector-stencilshader-stencilBufferNonZeroAAShaderSrc.kage",
+      "source_id": "o7ctqaczdanc5m5vswr75zd7w4",
+      "uniform_buffer_bytes": 288,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        }
+      ],
+      "vert_spirv_bytes": 2608,
+      "vert_spirv_sha256": "b20ca2909e6d092ba13eb7047f8117e678723f75d57a86efa4a4b05ffef5cd4e"
+    },
+    {
+      "frag_spirv_bytes": 3584,
+      "frag_spirv_sha256": "0c1bd333719bcd2f40d5a6ff84e753aa197a01c23db6adbc4a1e23966b37e81b",
+      "kage_sha256": "9f63d32fa14dca72b2126750d02d58b24f59abc123415000cb10edbbf8a01f30",
+      "sampler_count": 4,
+      "shader": "vector-stencilshader-stencilBufferEvenOddShaderSrc.kage",
+      "source_id": "mawtlyc5dh2ubk2amloorzzh64",
+      "uniform_buffer_bytes": 288,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        }
+      ],
+      "vert_spirv_bytes": 2608,
+      "vert_spirv_sha256": "b20ca2909e6d092ba13eb7047f8117e678723f75d57a86efa4a4b05ffef5cd4e"
+    },
+    {
+      "frag_spirv_bytes": 4636,
+      "frag_spirv_sha256": "885d9f40e16af842bdd31538db0e21e1952314d66a6364c9d9e547718fe5b600",
+      "kage_sha256": "004907534cbc622361bc74e79b22f5acb26163d5ac74c8757abeaafce4153de2",
+      "sampler_count": 4,
+      "shader": "vector-stencilshader-stencilBufferEvenOddAAShaderSrc.kage",
+      "source_id": "gkmlroosc4g7skksuqvasqsdf4",
+      "uniform_buffer_bytes": 288,
+      "uniforms": [
+        {
+          "index": 0,
+          "name": "__imageDstTextureSize",
+          "type": "vec2",
+          "offset_bytes": 0,
+          "size_bytes": 8
+        },
+        {
+          "index": 1,
+          "name": "__imageSrcTextureSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 16,
+          "size_bytes": 64
+        },
+        {
+          "index": 2,
+          "name": "__imageDstRegionOrigin",
+          "type": "vec2",
+          "offset_bytes": 80,
+          "size_bytes": 8
+        },
+        {
+          "index": 3,
+          "name": "__imageDstRegionSize",
+          "type": "vec2",
+          "offset_bytes": 88,
+          "size_bytes": 8
+        },
+        {
+          "index": 4,
+          "name": "__imageSrcRegionOrigins",
+          "type": "[4]vec2",
+          "offset_bytes": 96,
+          "size_bytes": 64
+        },
+        {
+          "index": 5,
+          "name": "__imageSrcRegionSizes",
+          "type": "[4]vec2",
+          "offset_bytes": 160,
+          "size_bytes": 64
+        },
+        {
+          "index": 6,
+          "name": "__projectionMatrix",
+          "type": "mat4",
+          "offset_bytes": 224,
+          "size_bytes": 64
+        }
+      ],
+      "vert_spirv_bytes": 2608,
+      "vert_spirv_sha256": "b20ca2909e6d092ba13eb7047f8117e678723f75d57a86efa4a4b05ffef5cd4e"
+    }
+  ],
+  "stage_count": 94
+}

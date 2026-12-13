@@ -1,0 +1,27 @@
+//kage:unit pixels
+package main
+func Fragment(position vec4,texCoord vec2,color vec4,custom vec4)vec4{
+ // Canvas chooses its circle op only when the float32 bounds are square.
+ // Oval coverage is adapted from Skia's FillRRectOp (BSD-3-Clause).
+ a:=custom.z*(1-length(custom.xy))
+ if custom.w!=0 {
+  a=custom.y
+  if custom.x!=0 {
+   fn:=custom.x*(custom.x-2)+custom.y*custom.y
+   // D3D11's default derivatives use the top-left sample of the 2x2
+   // fragment group. Native OpenGL fwidth uses fine derivatives on this
+   // driver, which changes tiny oval edge pixels. Reconstruct the same
+   // group from the interpolated plane; leave the circle path unchanged.
+   q:=custom.xy
+   dx,dy:=dfdx(q),dfdy(q)
+   base:=q-dx*mod(floor(position.x),2)-dy*mod(floor(position.y),2)
+   f0:=base.x*(base.x-2)+base.y*base.y
+   qx,qy:=base+dx,base+dy
+   fx:=qx.x*(qx.x-2)+qx.y*qx.y
+   fy:=qy.x*(qy.x-2)+qy.y*qy.y
+   a=.5-fn/(abs(fx-f0)+abs(fy-f0))
+  }
+ }
+ a=clamp(a,0,1)
+ return color*a
+}

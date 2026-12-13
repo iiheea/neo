@@ -1,0 +1,83 @@
+//kage:unit pixels
+// index.html source SVGs, hero-wave-stage mask and original CSS keyframes.
+package main
+var MaskStage,MaskVertical,DeviceOrigin,WaveOrigin,WaveSpan,LayerOpacity vec2
+var ViewClip vec4
+var ClipViewport float
+var Scale,Radius float
+var BackRaster,FrontRaster vec2
+var MaskOnly float
+var BackTransform, FrontTransform vec3
+// Independent RGBA8 stores on the reference/native NVIDIA adapter use 12-bit
+// conversion followed by nearest, with halfway values going down. Keep this
+// only for intermediate surfaces; the final target already performs its store.
+func stored8(v vec4)vec4{
+ return max(ceil(floor(clamp(v,0,1)*4096)/4096*255-.5),0)/255
+}
+func roundedDistance(p,size vec2,radius float)float{
+ q:=abs(p-size*.5)-size*.5+radius
+ return length(max(q,0))+min(max(q.x,q.y),0)-radius
+}
+func waveUV(p,origin,span vec2,transform vec3)vec2{
+ // CSS transform-origin is the SVG's centre. Translation is applied after
+ // scaleY, so its displacement is not scaled with the SVG.
+ return vec2((p.x-origin.x-transform.x*Scale)/span.x,(p.y-origin.y-transform.y*Scale-span.y*.5)/(span.y*transform.z)+.5)
+}
+func backSample(uv vec2)vec4{
+ q:=uv*imageSrc0Size()-.5
+ if BackRaster.x!=0{q=uv*WaveSpan*(BackRaster/Scale)-.5}
+ f:=fract(q)
+ q=floor(q)+.5+imageSrc0Origin()
+ return mix(mix(imageSrc0At(q),imageSrc0At(q+vec2(1,0)),f.x),mix(imageSrc0At(q+vec2(0,1)),imageSrc0At(q+vec2(1,1)),f.x),f.y)
+}
+func frontSample(uv vec2)vec4{
+ q:=uv*imageSrc1Size()-.5
+ if FrontRaster.x!=0{q=uv*WaveSpan*(FrontRaster/Scale)-.5}
+ f:=fract(q)
+ q=floor(q)+.5+imageSrc0Origin()
+ return mix(mix(imageSrc1AtFromSrc0Pos(q),imageSrc1AtFromSrc0Pos(q+vec2(1,0)),f.x),mix(imageSrc1AtFromSrc0Pos(q+vec2(0,1)),imageSrc1AtFromSrc0Pos(q+vec2(1,1)),f.x),f.y)
+}
+func Fragment(position vec4,texCoord vec2,color vec4)vec4{
+ p:=position.xy-imageDstOrigin()-DeviceOrigin
+ // A non-repeating CSS gradient whose stops are inside [0,1] keeps its
+ // full-width domain. Skia LinearLayout adds 0.00001 before colorization.
+ masked:=clamp((p.x-MaskStage.x)/MaskStage.y+.00001,0,1)
+ // CSS legacy rgba() stops are stored as 8-bit color before interpolation.
+ mid:=128.0/255
+ mask:=masked*(mid/.36)
+ if masked>=.36{mask=masked*((1-mid)/.36)+(mid-.36*((1-mid)/.36))}
+ if masked>=.72{mask=1}
+ edge:=roundedDistance(p-vec2(MaskStage.x,MaskVertical.x),vec2(MaskStage.y,MaskVertical.y),Radius)
+ coverage:=clamp(.5-edge,0,1)
+ mask=stored8(vec4(mask*coverage)).a
+ mask*=stored8(vec4(coverage)).a
+ // The second clip modulates the stored mask during fixed-function blending,
+ // whose result rounds to the nearest byte. Do not perform a second shader
+ // output conversion here: it would discard the last faint corner pixels.
+ mask=floor(mask*255+.5)/255
+ if ClipViewport!=0{
+  // An uncomposited scroll viewport clips the mask after its two rounded
+  // clips. Keep fractional device coverage instead of floor/ceil scissoring.
+  clip:=clamp(min(p-ViewClip.xy,ViewClip.zw-p)+.5,0,1)
+  mask*=clip.x*clip.y
+ }
+ if MaskOnly!=0{return vec4(mask)}
+ back:=BackTransform
+ front:=FrontTransform
+ span:=WaveSpan
+ origin:=WaveOrigin
+ uv:=waveUV(p,origin,span,back)
+ a:=backSample(uv)
+ uv=waveUV(p,origin,span,front)
+ // Source 1 sampling takes coordinates relative to source 0's atlas origin.
+ // Using source 1's own origin silently sampled outside the front texture.
+ b:=frontSample(uv)
+ // CSS opacity belongs to each SVG, before their shared stage mask.
+ // Fading an already flattened pair changes overlapping wave strokes.
+ // Each CSS opacity surface is RGBA8 before the stage's shared mask.
+ // Keeping the pair in float until the last store loses faint fill pixels.
+ a=stored8(a*LayerOpacity.x)
+ b=stored8(b*LayerOpacity.y)
+ combined:=floor((b+a*(1-b.a))*255+.5)/255
+ return combined*mask
+}

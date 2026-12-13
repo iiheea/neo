@@ -1,0 +1,89 @@
+Rain Go native visual adaptations
+
+The optional TUN bridge is the independent sing-box executable by SagerNet,
+distributed under GPL-3.0-or-later. It runs as a separate process only when
+TUN is enabled. Its upstream source and build instructions are available at
+https://github.com/SagerNet/sing-box ; the version is recorded by the executable
+and runtime SHA-256 hashes are included in BUILD.json. See
+sing-box-GPL-3.0.txt and GPL-3.0.txt. Rain does not link this executable into Go.
+Wintun is distributed with its original license in Wintun-License.txt.
+The Xray executable is an independent MPL-2.0 component; see Xray-MPL-2.0.txt.
+Bundled geoip/geosite data is copied unchanged from the existing Xray runtime;
+it is used by the selected rule mode and is not a source of traffic samples.
+
+Structured Clash node-list import uses gopkg.in/yaml.v3 v3.0.1.
+See yaml-v3-MIT-Apache-2.0.txt for its original licenses and notices.
+
+The Windows adapter inventory query uses go-ole v1.3.0. See go-ole.txt.
+
+ThinkingOrb motion is adapted from dissolve-ui ThinkingOrb, MIT License,
+Copyright (c) 2026 Rayan Selmi. See ThinkingOrb-MIT.txt.
+
+Subscription disclosure, rain and umbrella treatment is adapted from
+Time Card Rain by Novaxlo, MIT License, Copyright (c) Novaxlo (Novaxlo).
+Source: https://uiverse.io/Novaxlo/sour-seahorse-34
+See Uiverse-Novaxlo-MIT.txt.
+
+The liquid-metal material is adapted from metal-fx 2.0.11 by Jakub Antalik
+(MIT License) and its Paper Shaders liquidMetal implementation by
+Paper Design, Inc. (Apache License 2.0).
+
+Rain Go changes: the original GLSL material has been ported to Kage,
+the full-fill branch retains the original chromatic/silver preset values,
+and rendering is shared between native text alpha masks and capsule masks.
+Original CSS badge and card-shadow layers are exported as static native
+assets; the metal and rain remain animated. The sources have
+therefore been modified for this application.
+
+The native subscription metal layers also port metal-fx's Bs/useMetalBend
+spring, Ce/Xe outlines, bi glow timing, Ea/fn glow sprites and za/Gi/Wi/Vi/qi
+reflection projection. Go/GPU masks replace DOM/Canvas composition. Original
+source execution fixtures and pixel comparisons remain development tools.
+
+metal-fx-upstream-NOTICE.txt is preserved as the upstream notice. Its
+statements about unmodified shaders describe the upstream metal-fx
+distribution, not Rain Go's native adaptation.
+
+See metal-fx-MIT.txt and Paper-Shaders-Apache-2.0.txt.
+
+Canvas oval edge coverage is adapted from Skia FillRRectOp.cpp,
+Copyright 2018 Google LLC, and its circle coverage formula. Rain Go ports
+the axis-aligned coverage mesh and shaders to Go/Kage, preserving local
+float32 bounds before placement. See Skia-BSD-3-Clause.txt.
+
+Windows Chinese monospace glyph coverage adapts Skia SkMaskGamma.cpp's
+white-foreground gamma conversion, Copyright 2012 Google Inc. System
+DirectWrite supplies the font rasterization; the shared native glyph cache
+retains the converted masks. See Skia-BSD-3-Clause.txt.
+
+The local go-text/typesetting v0.3.5 runtime sources preserve fractional
+font sizes in shaping/shaping.go. Copyright 2021 The go-text authors;
+BSD-3-Clause (dual Unlicense OR BSD-3-Clause upstream). See
+third_party/typesetting/LICENSE and RAIN-PATCH.md. The upstream sources
+include their original per-file notices; Windows fonts are not distributed.
+
+Rain Go also changes go-text's variable-font gvar storage to a validated
+compressed index and a bounded, shared per-glyph decode cache. Original
+tuple decoding and outline interpolation are retained.
+
+The connection-wave ease-in-out solver is adapted from Chromium
+ui/gfx/geometry/cubic_bezier.cc, Copyright 2014 The Chromium Authors.
+See Chromium-BSD-3-Clause.txt. It retains the source sample initialization,
+Newton iterations and stopping criterion in native Go.
+
+The native connection-wave mask follows Skia GrGradientShader.cpp linear
+layout epsilon and CSS gradient interval colorization (Copyright Google LLC),
+and Chromium background mask pixel snapping (Copyright The Chromium Authors).
+These formulas are adapted to native Go/Kage; no Skia or Chromium runtime
+is shipped. See Skia-BSD-3-Clause.txt and Chromium-BSD-3-Clause.txt.
+
+The native wave-raster candidate ports the source SVG's stroke subdivision
+and atlas/coverage-AA geometry from Skia SkStroke.cpp, SkGeometry.cpp,
+GrPathTessellationShader.cpp, PatchWriter.h, GrTriangulator and
+GrAATriangulator (Copyright Google LLC / The Android Open Source Project).
+The small-path scan follows the source atlas transpose and sample pattern.
+The full-compositor diagnostic follows Chromium tiling coverage and Skia
+texture quads, gradient intervals and FillRRectOp local coordinates.
+These are scoped Go/Kage adaptations; the candidate is not yet connected
+to product rendering. Diagnostic source captures are not runtime textures.
+See Skia-BSD-3-Clause.txt and Chromium-BSD-3-Clause.txt.

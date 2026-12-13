@@ -1,0 +1,1402 @@
+{
+  "source": "Complete original DOM, unchanged text ranges and zero-height inline baseline marker; inspect-sans-glyph-source.mjs --headings-only",
+  "cases": [
+    {
+      "width": 1913,
+      "dpr": 1,
+      "headings": [
+        {
+          "text": "局域网与端口",
+          "x": 556.5,
+          "y": 428,
+          "w": 93,
+          "h": 16,
+          "head": {
+            "x": 556.5,
+            "y": 424,
+            "w": 219.25,
+            "h": 24
+          },
+          "range": {
+            "x": 577.5,
+            "y": 428,
+            "w": 72,
+            "h": 16
+          },
+          "baseline": 441,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "当前订阅",
+          "x": 817.75,
+          "y": 424,
+          "w": 69,
+          "h": 16,
+          "head": {
+            "x": 817.75,
+            "y": 424,
+            "w": 219.25,
+            "h": 16
+          },
+          "range": {
+            "x": 838.75,
+            "y": 424,
+            "w": 48,
+            "h": 16
+          },
+          "baseline": 437,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "服务连通性",
+          "x": 1079,
+          "y": 428,
+          "w": 81,
+          "h": 16,
+          "head": {
+            "x": 1079,
+            "y": 424,
+            "w": 219.25,
+            "h": 24
+          },
+          "range": {
+            "x": 1100,
+            "y": 428,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 441,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "内存与内核",
+          "x": 1340.25,
+          "y": 428,
+          "w": 81,
+          "h": 16,
+          "head": {
+            "x": 1340.25,
+            "y": 424,
+            "w": 219.25,
+            "h": 24
+          },
+          "range": {
+            "x": 1361.25,
+            "y": 428,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 441,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "订阅节点组",
+          "x": 1181.09375,
+          "y": 580,
+          "w": 109.84375,
+          "h": 20,
+          "head": {
+            "x": 1181.09375,
+            "y": 580,
+            "w": 378.390625,
+            "h": 20
+          },
+          "range": {
+            "x": 1202.09375,
+            "y": 582,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 595,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "dpr": 1,
+      "headings": [
+        {
+          "text": "局域网与端口",
+          "x": 240,
+          "y": 395.375,
+          "w": 93,
+          "h": 16,
+          "head": {
+            "x": 240,
+            "y": 391.375,
+            "w": 219.25,
+            "h": 24
+          },
+          "range": {
+            "x": 261,
+            "y": 395.375,
+            "w": 72,
+            "h": 16
+          },
+          "baseline": 408.375,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "当前订阅",
+          "x": 501.25,
+          "y": 391.375,
+          "w": 69,
+          "h": 16,
+          "head": {
+            "x": 501.25,
+            "y": 391.375,
+            "w": 219.25,
+            "h": 16
+          },
+          "range": {
+            "x": 522.25,
+            "y": 391.375,
+            "w": 48,
+            "h": 16
+          },
+          "baseline": 404.375,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "服务连通性",
+          "x": 762.5,
+          "y": 395.375,
+          "w": 81,
+          "h": 16,
+          "head": {
+            "x": 762.5,
+            "y": 391.375,
+            "w": 219.25,
+            "h": 24
+          },
+          "range": {
+            "x": 783.5,
+            "y": 395.375,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 408.375,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "内存与内核",
+          "x": 1023.75,
+          "y": 395.375,
+          "w": 81,
+          "h": 16,
+          "head": {
+            "x": 1023.75,
+            "y": 391.375,
+            "w": 219.25,
+            "h": 24
+          },
+          "range": {
+            "x": 1044.75,
+            "y": 395.375,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 408.375,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "订阅节点组",
+          "x": 864.59375,
+          "y": 547.375,
+          "w": 109.84375,
+          "h": 20,
+          "head": {
+            "x": 864.59375,
+            "y": 547.375,
+            "w": 378.390625,
+            "h": 20
+          },
+          "range": {
+            "x": 885.59375,
+            "y": 549.375,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 562.375,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        }
+      ]
+    },
+    {
+      "width": 900,
+      "dpr": 1,
+      "headings": [
+        {
+          "text": "局域网与端口",
+          "x": 240,
+          "y": 517.25,
+          "w": 93,
+          "h": 16,
+          "head": {
+            "x": 240,
+            "y": 513.25,
+            "w": 290.5,
+            "h": 24
+          },
+          "range": {
+            "x": 261,
+            "y": 517.25,
+            "w": 72,
+            "h": 16
+          },
+          "baseline": 530.25,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "当前订阅",
+          "x": 572.5,
+          "y": 513.25,
+          "w": 69,
+          "h": 16,
+          "head": {
+            "x": 572.5,
+            "y": 513.25,
+            "w": 290.5,
+            "h": 16
+          },
+          "range": {
+            "x": 593.5,
+            "y": 513.25,
+            "w": 48,
+            "h": 16
+          },
+          "baseline": 526.25,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "服务连通性",
+          "x": 240,
+          "y": 635.25,
+          "w": 81,
+          "h": 16,
+          "head": {
+            "x": 240,
+            "y": 631.25,
+            "w": 290.5,
+            "h": 24
+          },
+          "range": {
+            "x": 261,
+            "y": 635.25,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 648.25,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "内存与内核",
+          "x": 572.5,
+          "y": 635.25,
+          "w": 81,
+          "h": 16,
+          "head": {
+            "x": 572.5,
+            "y": 631.25,
+            "w": 290.5,
+            "h": 24
+          },
+          "range": {
+            "x": 593.5,
+            "y": 635.25,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 648.25,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "订阅节点组",
+          "x": 240,
+          "y": 1043.25,
+          "w": 109.84375,
+          "h": 20,
+          "head": {
+            "x": 240,
+            "y": 1043.25,
+            "w": 623,
+            "h": 20
+          },
+          "range": {
+            "x": 261,
+            "y": 1045.25,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 1058.25,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        }
+      ]
+    },
+    {
+      "width": 1913,
+      "dpr": 1.25,
+      "headings": [
+        {
+          "text": "局域网与端口",
+          "x": 240,
+          "y": 335,
+          "w": 93,
+          "h": 16,
+          "head": {
+            "x": 240,
+            "y": 331,
+            "w": 377.5,
+            "h": 24
+          },
+          "range": {
+            "x": 261,
+            "y": 335,
+            "w": 72,
+            "h": 16
+          },
+          "baseline": 348,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "当前订阅",
+          "x": 659.5,
+          "y": 331,
+          "w": 69,
+          "h": 16,
+          "head": {
+            "x": 659.5,
+            "y": 331,
+            "w": 377.5,
+            "h": 16
+          },
+          "range": {
+            "x": 680.5,
+            "y": 331,
+            "w": 48,
+            "h": 16
+          },
+          "baseline": 344,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "服务连通性",
+          "x": 1079,
+          "y": 335,
+          "w": 81,
+          "h": 16,
+          "head": {
+            "x": 1079,
+            "y": 331,
+            "w": 377.5,
+            "h": 24
+          },
+          "range": {
+            "x": 1100,
+            "y": 335,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 348,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "内存与内核",
+          "x": 1498.5,
+          "y": 335,
+          "w": 81,
+          "h": 16,
+          "head": {
+            "x": 1498.5,
+            "y": 331,
+            "w": 377.5,
+            "h": 24
+          },
+          "range": {
+            "x": 1519.5,
+            "y": 335,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 348,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "订阅节点组",
+          "x": 1244.390625,
+          "y": 487,
+          "w": 109.84375,
+          "h": 20,
+          "head": {
+            "x": 1244.390625,
+            "y": 487,
+            "w": 631.59375,
+            "h": 20
+          },
+          "range": {
+            "x": 1265.390625,
+            "y": 489,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 502,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "dpr": 1.25,
+      "headings": [
+        {
+          "text": "局域网与端口",
+          "x": 240,
+          "y": 335,
+          "w": 93,
+          "h": 16,
+          "head": {
+            "x": 240,
+            "y": 331,
+            "w": 219.25,
+            "h": 24
+          },
+          "range": {
+            "x": 261,
+            "y": 335,
+            "w": 72,
+            "h": 16
+          },
+          "baseline": 348,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "当前订阅",
+          "x": 501.25,
+          "y": 331,
+          "w": 69,
+          "h": 16,
+          "head": {
+            "x": 501.25,
+            "y": 331,
+            "w": 219.25,
+            "h": 16
+          },
+          "range": {
+            "x": 522.25,
+            "y": 331,
+            "w": 48,
+            "h": 16
+          },
+          "baseline": 344,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "服务连通性",
+          "x": 762.5,
+          "y": 335,
+          "w": 81,
+          "h": 16,
+          "head": {
+            "x": 762.5,
+            "y": 331,
+            "w": 219.25,
+            "h": 24
+          },
+          "range": {
+            "x": 783.5,
+            "y": 335,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 348,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "内存与内核",
+          "x": 1023.75,
+          "y": 335,
+          "w": 81,
+          "h": 16,
+          "head": {
+            "x": 1023.75,
+            "y": 331,
+            "w": 219.25,
+            "h": 24
+          },
+          "range": {
+            "x": 1044.75,
+            "y": 335,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 348,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "订阅节点组",
+          "x": 864.59375,
+          "y": 487,
+          "w": 109.84375,
+          "h": 20,
+          "head": {
+            "x": 864.59375,
+            "y": 487,
+            "w": 378.390625,
+            "h": 20
+          },
+          "range": {
+            "x": 885.59375,
+            "y": 489,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 502,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        }
+      ]
+    },
+    {
+      "width": 900,
+      "dpr": 1.25,
+      "headings": [
+        {
+          "text": "局域网与端口",
+          "x": 240,
+          "y": 517.25,
+          "w": 93,
+          "h": 16,
+          "head": {
+            "x": 240,
+            "y": 513.25,
+            "w": 290.5,
+            "h": 24
+          },
+          "range": {
+            "x": 261,
+            "y": 517.25,
+            "w": 72,
+            "h": 16
+          },
+          "baseline": 530.25,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "当前订阅",
+          "x": 572.5,
+          "y": 513.25,
+          "w": 69,
+          "h": 16,
+          "head": {
+            "x": 572.5,
+            "y": 513.25,
+            "w": 290.5,
+            "h": 16
+          },
+          "range": {
+            "x": 593.5,
+            "y": 513.25,
+            "w": 48,
+            "h": 16
+          },
+          "baseline": 526.25,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "服务连通性",
+          "x": 240,
+          "y": 635.25,
+          "w": 81,
+          "h": 16,
+          "head": {
+            "x": 240,
+            "y": 631.25,
+            "w": 290.5,
+            "h": 24
+          },
+          "range": {
+            "x": 261,
+            "y": 635.25,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 648.25,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "内存与内核",
+          "x": 572.5,
+          "y": 635.25,
+          "w": 81,
+          "h": 16,
+          "head": {
+            "x": 572.5,
+            "y": 631.25,
+            "w": 290.5,
+            "h": 24
+          },
+          "range": {
+            "x": 593.5,
+            "y": 635.25,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 648.25,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "订阅节点组",
+          "x": 240,
+          "y": 1043.25,
+          "w": 109.84375,
+          "h": 20,
+          "head": {
+            "x": 240,
+            "y": 1043.25,
+            "w": 623,
+            "h": 20
+          },
+          "range": {
+            "x": 261,
+            "y": 1045.25,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 1058.25,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        }
+      ]
+    },
+    {
+      "width": 1913,
+      "dpr": 1.5,
+      "headings": [
+        {
+          "text": "局域网与端口",
+          "x": 240,
+          "y": 335,
+          "w": 93,
+          "h": 16,
+          "head": {
+            "x": 240,
+            "y": 331,
+            "w": 377.5,
+            "h": 24
+          },
+          "range": {
+            "x": 261,
+            "y": 335,
+            "w": 72,
+            "h": 16
+          },
+          "baseline": 348,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "当前订阅",
+          "x": 659.5,
+          "y": 331,
+          "w": 69,
+          "h": 16,
+          "head": {
+            "x": 659.5,
+            "y": 331,
+            "w": 377.5,
+            "h": 16
+          },
+          "range": {
+            "x": 680.5,
+            "y": 331,
+            "w": 48,
+            "h": 16
+          },
+          "baseline": 344,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "服务连通性",
+          "x": 1079,
+          "y": 335,
+          "w": 81,
+          "h": 16,
+          "head": {
+            "x": 1079,
+            "y": 331,
+            "w": 377.5,
+            "h": 24
+          },
+          "range": {
+            "x": 1100,
+            "y": 335,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 348,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "内存与内核",
+          "x": 1498.5,
+          "y": 335,
+          "w": 81,
+          "h": 16,
+          "head": {
+            "x": 1498.5,
+            "y": 331,
+            "w": 377.5,
+            "h": 24
+          },
+          "range": {
+            "x": 1519.5,
+            "y": 335,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 348,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "订阅节点组",
+          "x": 1244.390625,
+          "y": 487,
+          "w": 109.84375,
+          "h": 20,
+          "head": {
+            "x": 1244.390625,
+            "y": 487,
+            "w": 631.59375,
+            "h": 20
+          },
+          "range": {
+            "x": 1265.390625,
+            "y": 489,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 502,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "dpr": 1.5,
+      "headings": [
+        {
+          "text": "局域网与端口",
+          "x": 240,
+          "y": 335,
+          "w": 93,
+          "h": 16,
+          "head": {
+            "x": 240,
+            "y": 331,
+            "w": 219.25,
+            "h": 24
+          },
+          "range": {
+            "x": 261,
+            "y": 335,
+            "w": 72,
+            "h": 16
+          },
+          "baseline": 348,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "当前订阅",
+          "x": 501.25,
+          "y": 331,
+          "w": 69,
+          "h": 16,
+          "head": {
+            "x": 501.25,
+            "y": 331,
+            "w": 219.25,
+            "h": 16
+          },
+          "range": {
+            "x": 522.25,
+            "y": 331,
+            "w": 48,
+            "h": 16
+          },
+          "baseline": 344,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "服务连通性",
+          "x": 762.5,
+          "y": 335,
+          "w": 81,
+          "h": 16,
+          "head": {
+            "x": 762.5,
+            "y": 331,
+            "w": 219.25,
+            "h": 24
+          },
+          "range": {
+            "x": 783.5,
+            "y": 335,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 348,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "内存与内核",
+          "x": 1023.75,
+          "y": 335,
+          "w": 81,
+          "h": 16,
+          "head": {
+            "x": 1023.75,
+            "y": 331,
+            "w": 219.25,
+            "h": 24
+          },
+          "range": {
+            "x": 1044.75,
+            "y": 335,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 348,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "订阅节点组",
+          "x": 864.59375,
+          "y": 487,
+          "w": 109.84375,
+          "h": 20,
+          "head": {
+            "x": 864.59375,
+            "y": 487,
+            "w": 378.390625,
+            "h": 20
+          },
+          "range": {
+            "x": 885.59375,
+            "y": 489,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 502,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        }
+      ]
+    },
+    {
+      "width": 900,
+      "dpr": 1.5,
+      "headings": [
+        {
+          "text": "局域网与端口",
+          "x": 240,
+          "y": 517.25,
+          "w": 93,
+          "h": 16,
+          "head": {
+            "x": 240,
+            "y": 513.25,
+            "w": 290.5,
+            "h": 24
+          },
+          "range": {
+            "x": 261,
+            "y": 517.25,
+            "w": 72,
+            "h": 16
+          },
+          "baseline": 530.25,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "当前订阅",
+          "x": 572.5,
+          "y": 513.25,
+          "w": 69,
+          "h": 16,
+          "head": {
+            "x": 572.5,
+            "y": 513.25,
+            "w": 290.5,
+            "h": 16
+          },
+          "range": {
+            "x": 593.5,
+            "y": 513.25,
+            "w": 48,
+            "h": 16
+          },
+          "baseline": 526.25,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "服务连通性",
+          "x": 240,
+          "y": 635.25,
+          "w": 81,
+          "h": 16,
+          "head": {
+            "x": 240,
+            "y": 631.25,
+            "w": 290.5,
+            "h": 24
+          },
+          "range": {
+            "x": 261,
+            "y": 635.25,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 648.25,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "内存与内核",
+          "x": 572.5,
+          "y": 635.25,
+          "w": 81,
+          "h": 16,
+          "head": {
+            "x": 572.5,
+            "y": 631.25,
+            "w": 290.5,
+            "h": 24
+          },
+          "range": {
+            "x": 593.5,
+            "y": 635.25,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 648.25,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "订阅节点组",
+          "x": 240,
+          "y": 1043.25,
+          "w": 109.84375,
+          "h": 20,
+          "head": {
+            "x": 240,
+            "y": 1043.25,
+            "w": 623,
+            "h": 20
+          },
+          "range": {
+            "x": 261,
+            "y": 1045.25,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 1058.25,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        }
+      ]
+    },
+    {
+      "width": 1913,
+      "dpr": 2,
+      "headings": [
+        {
+          "text": "局域网与端口",
+          "x": 240,
+          "y": 335,
+          "w": 93,
+          "h": 16,
+          "head": {
+            "x": 240,
+            "y": 331,
+            "w": 377.5,
+            "h": 24
+          },
+          "range": {
+            "x": 261,
+            "y": 335,
+            "w": 72,
+            "h": 16
+          },
+          "baseline": 348,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "当前订阅",
+          "x": 659.5,
+          "y": 331,
+          "w": 69,
+          "h": 16,
+          "head": {
+            "x": 659.5,
+            "y": 331,
+            "w": 377.5,
+            "h": 16
+          },
+          "range": {
+            "x": 680.5,
+            "y": 331,
+            "w": 48,
+            "h": 16
+          },
+          "baseline": 344,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "服务连通性",
+          "x": 1079,
+          "y": 335,
+          "w": 81,
+          "h": 16,
+          "head": {
+            "x": 1079,
+            "y": 331,
+            "w": 377.5,
+            "h": 24
+          },
+          "range": {
+            "x": 1100,
+            "y": 335,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 348,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "内存与内核",
+          "x": 1498.5,
+          "y": 335,
+          "w": 81,
+          "h": 16,
+          "head": {
+            "x": 1498.5,
+            "y": 331,
+            "w": 377.5,
+            "h": 24
+          },
+          "range": {
+            "x": 1519.5,
+            "y": 335,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 348,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "订阅节点组",
+          "x": 1244.390625,
+          "y": 487,
+          "w": 109.84375,
+          "h": 20,
+          "head": {
+            "x": 1244.390625,
+            "y": 487,
+            "w": 631.59375,
+            "h": 20
+          },
+          "range": {
+            "x": 1265.390625,
+            "y": 489,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 502,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "dpr": 2,
+      "headings": [
+        {
+          "text": "局域网与端口",
+          "x": 240,
+          "y": 335,
+          "w": 93,
+          "h": 16,
+          "head": {
+            "x": 240,
+            "y": 331,
+            "w": 219.25,
+            "h": 24
+          },
+          "range": {
+            "x": 261,
+            "y": 335,
+            "w": 72,
+            "h": 16
+          },
+          "baseline": 348,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "当前订阅",
+          "x": 501.25,
+          "y": 331,
+          "w": 69,
+          "h": 16,
+          "head": {
+            "x": 501.25,
+            "y": 331,
+            "w": 219.25,
+            "h": 16
+          },
+          "range": {
+            "x": 522.25,
+            "y": 331,
+            "w": 48,
+            "h": 16
+          },
+          "baseline": 344,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "服务连通性",
+          "x": 762.5,
+          "y": 335,
+          "w": 81,
+          "h": 16,
+          "head": {
+            "x": 762.5,
+            "y": 331,
+            "w": 219.25,
+            "h": 24
+          },
+          "range": {
+            "x": 783.5,
+            "y": 335,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 348,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "内存与内核",
+          "x": 1023.75,
+          "y": 335,
+          "w": 81,
+          "h": 16,
+          "head": {
+            "x": 1023.75,
+            "y": 331,
+            "w": 219.25,
+            "h": 24
+          },
+          "range": {
+            "x": 1044.75,
+            "y": 335,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 348,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "订阅节点组",
+          "x": 864.59375,
+          "y": 487,
+          "w": 109.84375,
+          "h": 20,
+          "head": {
+            "x": 864.59375,
+            "y": 487,
+            "w": 378.390625,
+            "h": 20
+          },
+          "range": {
+            "x": 885.59375,
+            "y": 489,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 502,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        }
+      ]
+    },
+    {
+      "width": 900,
+      "dpr": 2,
+      "headings": [
+        {
+          "text": "局域网与端口",
+          "x": 240,
+          "y": 517.25,
+          "w": 93,
+          "h": 16,
+          "head": {
+            "x": 240,
+            "y": 513.25,
+            "w": 290.5,
+            "h": 24
+          },
+          "range": {
+            "x": 261,
+            "y": 517.25,
+            "w": 72,
+            "h": 16
+          },
+          "baseline": 530.25,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "当前订阅",
+          "x": 572.5,
+          "y": 513.25,
+          "w": 69,
+          "h": 16,
+          "head": {
+            "x": 572.5,
+            "y": 513.25,
+            "w": 290.5,
+            "h": 16
+          },
+          "range": {
+            "x": 593.5,
+            "y": 513.25,
+            "w": 48,
+            "h": 16
+          },
+          "baseline": 526.25,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "服务连通性",
+          "x": 240,
+          "y": 635.25,
+          "w": 81,
+          "h": 16,
+          "head": {
+            "x": 240,
+            "y": 631.25,
+            "w": 290.5,
+            "h": 24
+          },
+          "range": {
+            "x": 261,
+            "y": 635.25,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 648.25,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "内存与内核",
+          "x": 572.5,
+          "y": 635.25,
+          "w": 81,
+          "h": 16,
+          "head": {
+            "x": 572.5,
+            "y": 631.25,
+            "w": 290.5,
+            "h": 24
+          },
+          "range": {
+            "x": 593.5,
+            "y": 635.25,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 648.25,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        },
+        {
+          "text": "订阅节点组",
+          "x": 240,
+          "y": 1043.25,
+          "w": 109.84375,
+          "h": 20,
+          "head": {
+            "x": 240,
+            "y": 1043.25,
+            "w": 623,
+            "h": 20
+          },
+          "range": {
+            "x": 261,
+            "y": 1045.25,
+            "w": 60,
+            "h": 16
+          },
+          "baseline": 1058.25,
+          "font": "600 12px \"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, -apple-system, sans-serif",
+          "lineHeight": "normal"
+        }
+      ]
+    }
+  ],
+  "hashes": {
+    "index.html": "a416018c5b3a7323641f9f8b92a68988162a9cd67d3482325dd55315f05b91a2",
+    "css/liquid-glass.css": "dd5dae8d9bcf54492fca717141926901d0b1a7ec4d631d9ca2cf27ec4afc77c6",
+    "css/liquid-native.css": "f4f1cbfa64f5d3bfcc35fb86ac1ca695d02b6c3bbb4f1f4d3214141f41b57f86"
+  }
+}

@@ -1,0 +1,58 @@
+//kage:unit pixels
+// Native port of the retained rain and foreground in subscription-cards.css.
+// Rain: From Uiverse.io by Novaxlo - https://uiverse.io/Novaxlo/sour-seahorse-34
+// MIT License, Copyright (c) Novaxlo (Novaxlo)
+package main
+
+var Size vec2
+var Scale, Progress, RainTime, GlassAlpha float
+
+func rainAt(pixel vec2) vec4 {
+ offsets:=[10]float{-32,-8,24,48,72,96,136,160,192,224}
+ delays:=[10]float{0,.25,.45,.35,.7,.25,.45,.35,.7,0}
+ result:=vec4(0)
+ for i:=0;i<10;i++ {
+  elapsed:=RainTime-delays[i]
+  phase:=fract(elapsed)
+  if elapsed>=0 && phase<.9 {
+   t:=phase/.9
+   // Invert CSS translate(x,y) rotate(-20deg) translate(offset), around
+   // the original 2.4 x 32px rectangle's center, including rotated offsets.
+   d:=pixel-vec2(1.2,-64)-vec2(96,280)*t
+   local:=vec2(.9396926208*d.x-.3420201433*d.y,.3420201433*d.x+.9396926208*d.y)-vec2(offsets[i],0)
+   edge:=abs(local)-vec2(1.2,16)
+   dist:=length(max(edge,0))+min(max(edge.x,edge.y),0)
+   cover:=1-smoothstep(-.5/Scale,.5/Scale,dist)
+   // CSS interpolates transparent gradient colors in premultiplied alpha.
+   a:=(160.0/255)*(1-clamp((local.y+16)/32,0,1))*.5*(1-t)*cover
+   drop:=vec4(vec3(205,216,229)/255*a,a)
+   result=drop+result*(1-a)
+  }
+ }
+ // Opacity belongs to the rain group, after its ten children composite.
+ return result*(Progress*.46)
+}
+
+func Fragment(position vec4, texCoord vec2, color vec4) vec4 {
+ pixel:=(texCoord-imageSrc0Origin())/Scale
+ logicalSize:=Size/Scale
+ radius:=min(24,min(logicalSize.x,logicalSize.y)*.5)
+ corner:=abs(pixel-logicalSize*.5)-logicalSize*.5+radius
+ dist:=length(max(corner,0))+min(max(corner.x,corner.y),0)-radius
+ mask:=1-smoothstep(-.5/Scale,.5/Scale,dist)
+ if mask==0 {return vec4(0)}
+ result:=vec4(0)
+ // Every original drop is already transparent below y=244. Do not run
+ // ten inverse transforms per pixel in the long information/action area.
+ if Progress>0 && pixel.y<244 {rain:=rainAt(pixel);result=rain+result*(1-rain.a)}
+ // The foreground begins 30% down the changing card, then moves 32px on
+ // expansion.
+ y:=pixel.y-logicalSize.y*.3-Progress*32
+ if y>=0 {
+  a:=GlassAlpha*.14*clamp(y/70,0,1)
+  if y>70 {a=GlassAlpha*mix(.14,.28,clamp((y-70)/100,0,1))}
+  front:=vec4(vec3(10,12,18)/255*a,a)
+  result=front+result*(1-a)
+ }
+ return result*mask
+}

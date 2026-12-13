@@ -1,0 +1,188 @@
+[
+  {
+    "id": "general",
+    "name": "通用",
+    "items": [
+      {
+        "title": "开机自动启动",
+        "desc": "登录系统时启动并驻留托盘",
+        "type": "sw",
+        "value": true
+      },
+      {
+        "title": "关闭窗口最小化到托盘",
+        "desc": "后台保持代理连接",
+        "type": "sw",
+        "value": true
+      },
+      {
+        "title": "真连测速",
+        "desc": "通过节点请求 HTTPS 204，显示完整请求耗时",
+        "type": "sw",
+        "value": true
+      },
+      {
+        "title": "界面语言",
+        "desc": "当前版本提供简体中文",
+        "type": "text",
+        "value": "简体中文"
+      }
+    ]
+  },
+  {
+    "id": "network",
+    "name": "网络与端口",
+    "items": [
+      {
+        "title": "SOCKS5 本地端口",
+        "desc": "127.0.0.1:21808",
+        "type": "action",
+        "btn": "21808 · 修改",
+        "key": "port-socks"
+      },
+      {
+        "title": "HTTP 本地端口",
+        "desc": "127.0.0.1:21809",
+        "type": "action",
+        "btn": "21809 · 修改",
+        "key": "port-http"
+      },
+      {
+        "title": "自动修复系统代理",
+        "desc": "系统代理被外部改动时恢复接管",
+        "type": "sw",
+        "value": true
+      },
+      {
+        "title": "自动故障转移",
+        "desc": "选择最多 5 个备用节点，按顺序自动切换",
+        "type": "action",
+        "btn": "选择备用节点",
+        "key": "failover"
+      },
+      {
+        "title": "清理 TUN 残留",
+        "desc": "重置虚拟网卡与系统路由",
+        "type": "action",
+        "btn": "立即清理",
+        "key": "clean-tun"
+      }
+    ]
+  },
+  {
+    "id": "kernel",
+    "name": "内核管理",
+    "items": [
+      {
+        "title": "xray-core",
+        "desc": "25.9.6 · VLESS / REALITY",
+        "type": "action",
+        "btn": "检查更新",
+        "key": "up-xray"
+      },
+      {
+        "title": "sing-box",
+        "desc": "TUN / Hysteria2 / WireGuard",
+        "type": "action",
+        "btn": "检查更新",
+        "key": "up-sing"
+      },
+      {
+        "title": "mihomo",
+        "desc": "Clash YAML 配置支持",
+        "type": "action",
+        "btn": "检查更新",
+        "key": "up-mihomo"
+      },
+      {
+        "title": "协议指定内核",
+        "desc": "按协议分配运行内核",
+        "type": "action",
+        "btn": "配置映射",
+        "key": "core-map"
+      },
+      {
+        "title": "异常退出自动重启",
+        "desc": "核心进程意外中止后重新拉起",
+        "type": "sw",
+        "value": true
+      }
+    ]
+  },
+  {
+    "id": "routing",
+    "name": "分流与规则",
+    "items": [
+      {
+        "title": "国内域名与 IP 直连",
+        "desc": "geosite:cn / geoip:cn",
+        "type": "sw",
+        "value": true
+      },
+      {
+        "title": "DNS 服务器",
+        "desc": "223.5.5.5",
+        "type": "action",
+        "btn": "修改 DNS",
+        "key": "dns"
+      },
+      {
+        "title": "Rust 配置构建器",
+        "desc": "多订阅大配置高速编译",
+        "type": "sw",
+        "value": false
+      }
+    ]
+  },
+  {
+    "id": "about",
+    "name": "备份与关于",
+    "items": [
+      {
+        "title": "当前版本",
+        "desc": "Rain Windows Desktop",
+        "type": "text",
+        "value": "0.3.0"
+      },
+      {
+        "title": "日志保留天数",
+        "desc": "自动清理过期日志",
+        "type": "select",
+        "value": "7 天",
+        "options": [
+          "7 天",
+          "15 天",
+          "30 天"
+        ]
+      },
+      {
+        "title": "导出配置备份",
+        "desc": "导出节点、订阅与设置 (.zip)",
+        "type": "action",
+        "btn": "导出配置",
+        "key": "export-cfg"
+      },
+      {
+        "title": "导出诊断包",
+        "desc": "导出脱敏日志与网络摘要",
+        "type": "action",
+        "btn": "导出诊断",
+        "key": "export-diag"
+      },
+      {
+        "title": "检查软件更新",
+        "desc": "GitHub Release",
+        "type": "action",
+        "btn": "检查更新",
+        "key": "app-update"
+      },
+      {
+        "title": "恢复默认设置",
+        "desc": "保留订阅与节点，重置基础设置",
+        "type": "action",
+        "btn": "恢复默认",
+        "key": "reset-def"
+      }
+    ]
+  }
+]

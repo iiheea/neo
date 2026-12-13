@@ -1,0 +1,39 @@
+//kage:unit pixels
+package main
+
+// Development-only card pass reconstruction. Sampling/storage follows the
+// existing native wave compositor; no reference image is sampled here.
+var Mode,PaintStored,VertexUV,InnerClip float
+var Offset,ShapeSize,RasterSize,BackingSize vec2
+var Radius float
+var Tint vec4
+func store(v vec4)vec4{return max(ceil(floor(clamp(v,0,1)*4096)/4096*255-.5),0)/255}
+func roundCoverage(p vec2)float{
+ d:=abs(p-ShapeSize*.5)-ShapeSize*.5+Radius
+ return clamp(.5-(length(max(d,0))+min(max(d.x,d.y),0)-Radius),0,1)
+}
+func Fragment(position vec4,texCoord vec2,color,custom vec4)vec4{
+ p:=position.xy-imageDstOrigin()
+ if Mode==0{
+  a:=roundCoverage(p)
+  paint:=vec4(Tint.rgb*Tint.a,Tint.a)
+  if PaintStored!=0{paint=floor(paint*255+.5)/255}
+  return store(paint*a)
+ }
+ coverage:=roundCoverage(p-Offset)
+ if InnerClip!=0{inner:=max(Offset+Radius-p,p-(Offset+ShapeSize-Radius));coverage=clamp(Radius+.5-length(max(inner,0)),0,1)}
+ if Mode==2{return store(imageSrc0At(p+imageSrc0Origin())*coverage)}
+ local:=p-Offset
+ uv:=local*(1/BackingSize)
+ if VertexUV!=0{uv=custom.xy}
+ uv=clamp(uv,vec2(.5)/BackingSize,(RasterSize-.5)/BackingSize)
+ uv=floor(uv*2097152)/2097152
+ q:=uv*BackingSize-.5
+ f:=floor(fract(q)*256+.5)
+ cross:=floor(f.x*f.y/256+.5)
+ w:=vec4(256-f.x-f.y+cross,f.x-cross,f.y-cross,cross)/256
+ q=floor(q)+.5+imageSrc0Origin()
+ sample:=floor((floor(imageSrc0At(q)*255+.5)*w.x+floor(imageSrc0At(q+vec2(1,0))*255+.5)*w.y+floor(imageSrc0At(q+vec2(0,1))*255+.5)*w.z+floor(imageSrc0At(q+vec2(1,1))*255+.5)*w.w)*257+.5)/65535
+ aa:=clamp(min(local,RasterSize-local)+.5,0,1)
+ return store(sample*coverage*aa.x*aa.y)
+}

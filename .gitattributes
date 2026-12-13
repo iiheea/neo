@@ -1,0 +1,5 @@
+# Preserve exact Go, shader, resource and dependency bytes in every checkout.
+* -text
+*.go diff
+*.md diff
+*.ps1 diff

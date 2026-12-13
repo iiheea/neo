@@ -1,0 +1,58 @@
+//kage:unit pixels
+// metal-fx za/Gi/Wi/Vi/qi: child update ring projected to article edges.
+package main
+var Size,Pointer vec2
+var Anchor vec4
+var Scale,Radius,Mode,SourceMargin,Strength,PointerActive float
+func source(p vec2)vec4{
+ p+=imageSrc0Origin();q:=p-.5;i:=floor(q)+.5;f:=fract(q)
+ return mix(mix(imageSrc0At(i),imageSrc0At(i+vec2(1,0)),f.x),mix(imageSrc0At(i+vec2(0,1)),imageSrc0At(i+1),f.x),f.y)
+}
+func Fragment(position vec4,texCoord vec2,color vec4)vec4 {
+ p:=texCoord-imageSrc0Origin();q:=abs(p-Size*.5)-Size*.5+Radius
+ d:=length(max(q,0))+min(max(q.x,q.y),0)-Radius
+ band:=24*Scale;if Mode>.5 {band=max(1,floor(Scale+.5))}
+ if d>0||d < -band {return vec4(0)}
+ center:=Anchor.xy+Anchor.zw*.5;delta:=center-Size*.5
+ gain:=1.3*.7*Strength
+ result:=vec4(0)
+ for axis:=0;axis<2;axis++ {
+  horizontal:=axis==0;edgeDistance:=0.0;uv:=vec2(0);visible:=false;coordinate:=0.0;across:=0.0
+  depth:=235*max(.1,Anchor.z/Scale/140)*Scale
+  if horizontal {
+   edgeDistance=p.x;if delta.x>0 {edgeDistance=Size.x-p.x}
+   u:=1-edgeDistance/depth;if delta.x>0 {u=edgeDistance/depth}
+   uv=vec2(u,(p.y-Anchor.y)/Anchor.w)
+   visible=p.y>=Anchor.y&&p.y<=Anchor.y+Anchor.w
+   coordinate=Pointer.x;across=Pointer.y
+  } else {
+   edgeDistance=p.y;if delta.y>0 {edgeDistance=Size.y-p.y}
+   v:=1-edgeDistance/depth;if delta.y>0 {v=edgeDistance/depth}
+   uv=vec2((p.x-Anchor.x)/Anchor.z,v)
+   visible=p.x>=Anchor.x&&p.x<=Anchor.x+Anchor.z
+   coordinate=Pointer.y;across=Pointer.x
+  }
+  if !visible||edgeDistance>12*Scale {continue}
+  t:=clamp(edgeDistance/(12*Scale),0,1);fade:=0.0
+  if t<.5 {fade=mix(1,.85,t*2)}else{fade=mix(.85,0,(t-.5)*2)}
+  c:=source(SourceMargin+uv*Anchor.zw)
+  power:=gain*2.535*.7*.5;if Mode>.5 {power=gain*.52}
+  c*=power*fade
+  if Mode>.5 {a:=.044*gain*max(0,mix(1,.45,min(t*2,1)))*(1-smoothstep(.5,1,t));c+=vec4(vec3(a),a)}
+  if PointerActive>0 {
+   start,end,low,high:=0.0,0.0,0.0,0.0
+   if horizontal {start=Size.x;end=Anchor.x;if Anchor.x>=Size.x {start=Size.x;end=Anchor.x}else {start=Anchor.x+Anchor.z;end=0};low=Anchor.y;high=Anchor.y+Anchor.w} else {start=Size.y;end=Anchor.y;if Anchor.y>=Size.y {start=Size.y;end=Anchor.y}else {start=Anchor.y+Anchor.w;end=0};low=Anchor.x;high=Anchor.x+Anchor.z}
+   lo,hi:=min(start,end),max(start,end);radius:=11.5*Scale;distance:=max(1,hi-lo)
+   if coordinate>=lo-radius&&coordinate<=hi+radius&&across>=low-radius&&across<=high+radius {
+    m:=clamp(abs(coordinate-start)/distance,0,1);edgeFade:=max(.5,radius*.7)
+    amount:=.57*(1-.21*m)*min(1,min(coordinate-(lo-radius),hi+radius-coordinate)/edgeFade)*min(1,min(across-(low-radius),high+radius-across)/edgeFade)
+    penumbra:=radius*(1+.55*m);acrossPixel:=p.y;if !horizontal {acrossPixel=p.x}
+    u:=(acrossPixel-(across-penumbra))/(2*penumbra);f:=(1-.24)*.5;soft:=1.0
+    if u<f {soft=u/f}else if u>1-f {soft=(1-u)/f}
+    c*=1-amount*clamp(soft,0,1)
+   }
+  }
+  result+=c
+ }
+ return clamp(result,0,1)
+}

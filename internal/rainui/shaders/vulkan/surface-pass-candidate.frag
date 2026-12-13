@@ -1,0 +1,166 @@
+#version 450
+
+#if defined(GL_ES)
+precision highp float;
+precision highp int;
+#else
+#define lowp
+#define mediump
+#define highp
+#endif
+
+layout(location = 0) out vec4 fragColor;
+
+int modInt(int x, int y) {
+	return x - y*(x/y);
+}
+
+ivec2 modInt(ivec2 x, int y) {
+	return x - y*(x/y);
+}
+
+ivec3 modInt(ivec3 x, int y) {
+	return x - y*(x/y);
+}
+
+ivec4 modInt(ivec4 x, int y) {
+	return x - y*(x/y);
+}
+
+ivec2 modInt(ivec2 x, ivec2 y) {
+	return x - y*(x/y);
+}
+
+ivec3 modInt(ivec3 x, ivec3 y) {
+	return x - y*(x/y);
+}
+
+ivec4 modInt(ivec4 x, ivec4 y) {
+	return x - y*(x/y);
+}
+
+layout(set = 0, binding = 0, std140) uniform RainUniforms {
+    layout(offset = 0) vec2 U0;
+    layout(offset = 16) vec2 U1[4];
+    layout(offset = 80) vec2 U2;
+    layout(offset = 88) vec2 U3;
+    layout(offset = 96) vec2 U4[4];
+    layout(offset = 160) vec2 U5[4];
+    layout(offset = 224) mat4 U6;
+    layout(offset = 288) float U7;
+    layout(offset = 292) float U8;
+    layout(offset = 296) float U9;
+    layout(offset = 300) float U10;
+    layout(offset = 304) vec2 U11;
+    layout(offset = 312) vec2 U12;
+    layout(offset = 320) vec2 U13;
+    layout(offset = 328) vec2 U14;
+    layout(offset = 336) float U15;
+    layout(offset = 352) vec4 U16;
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+layout(set = 0, binding = 1) uniform sampler2D T0;
+layout(set = 0, binding = 2) uniform sampler2D T1;
+layout(set = 0, binding = 3) uniform sampler2D T2;
+layout(set = 0, binding = 4) uniform sampler2D T3;
+layout(location = 0) in vec2 V0;
+layout(location = 1) in vec4 V1;
+layout(location = 2) in vec4 V2;
+
+vec4 F0(in vec4 l0);
+float F1(in vec2 l0);
+vec2 F11(void);
+vec2 F14(void);
+vec4 F18(in vec2 l0);
+vec4 F34(in vec4 l0, in vec2 l1, in vec4 l2, in vec4 l3);
+
+vec4 F0(in vec4 l0) {
+	return (max(ceil((((floor((clamp(l0, 0.0, 1.0)) * (4096.0))) / (4096.0)) * (255.0)) - (5.0000000000e-01)), 0.0)) / (255.0);
+}
+
+float F1(in vec2 l0) {
+	vec2 l1 = vec2(0);
+	l1 = ((abs((l0) - ((U12) * (5.0000000000e-01)))) - ((U12) * (5.0000000000e-01))) + (U15);
+	return clamp((5.0000000000e-01) - (((length(max(l1, 0.0))) + (min(max((l1).x, (l1).y), 0.0))) - (U15)), 0.0, 1.0);
+}
+
+vec2 F11(void) {
+	return U2;
+}
+
+vec2 F14(void) {
+	return (U4)[0];
+}
+
+vec4 F18(in vec2 l0) {
+	vec2 l1 = vec2(0);
+	l1 = (step((U4)[0], l0)) - (step(((U4)[0]) + ((U5)[0]), l0));
+	return ((texelFetch(T0, ivec2(floor(l0)), 0)) * ((l1).x)) * ((l1).y);
+}
+
+vec4 F34(in vec4 l0, in vec2 l1, in vec4 l2, in vec4 l3) {
+	vec2 l4 = vec2(0);
+	float l5 = float(0);
+	vec2 l6 = vec2(0);
+	vec2 l7 = vec2(0);
+	vec2 l8 = vec2(0);
+	vec2 l9 = vec2(0);
+	float l10 = float(0);
+	vec4 l11 = vec4(0);
+	vec4 l12 = vec4(0);
+	vec2 l13 = vec2(0);
+	l4 = ((l0).xy) - (F11());
+	if ((U7) == (0.0)) {
+		float l5 = float(0);
+		vec4 l6 = vec4(0);
+		l5 = F1(l4);
+		l6 = vec4(((U16).rgb) * ((U16).a), (U16).a);
+		if ((U8) != (0.0)) {
+			l6 = (floor(((l6) * (255.0)) + (5.0000000000e-01))) / (255.0);
+		}
+		return F0((l6) * (l5));
+	}
+	l5 = F1((l4) - (U11));
+	if ((U10) != (0.0)) {
+		vec2 l6 = vec2(0);
+		l6 = max(((U11) + (U15)) - (l4), (l4) - (((U11) + (U12)) - (U15)));
+		l5 = clamp(((U15) + (5.0000000000e-01)) - (length(max(l6, 0.0))), 0.0, 1.0);
+	}
+	if ((U7) == (2.0)) {
+		return F0((F18((l4) + (F14()))) * (l5));
+	}
+	l6 = (l4) - (U11);
+	l7 = (l6) * ((1.0) / (U14));
+	if ((U9) != (0.0)) {
+		l7 = (l3).xy;
+	}
+	l7 = clamp(l7, (vec2(5.0000000000e-01)) / (U14), ((U13) - (5.0000000000e-01)) / (U14));
+	l7 = (floor((l7) * (2097152.0))) / (2097152.0);
+	l8 = ((l7) * (U14)) - (5.0000000000e-01);
+	l9 = floor(((fract(l8)) * (256.0)) + (5.0000000000e-01));
+	l10 = floor(((((l9).x) * ((l9).y)) / (256.0)) + (5.0000000000e-01));
+	l11 = (vec4((((256.0) - ((l9).x)) - ((l9).y)) + (l10), ((l9).x) - (l10), ((l9).y) - (l10), l10)) / (256.0);
+	l8 = ((floor(l8)) + (5.0000000000e-01)) + (F14());
+	l12 = (floor(((((((floor(((F18(l8)) * (255.0)) + (5.0000000000e-01))) * ((l11).x)) + ((floor(((F18((l8) + (vec2(1.0, 0.0)))) * (255.0)) + (5.0000000000e-01))) * ((l11).y))) + ((floor(((F18((l8) + (vec2(0.0, 1.0)))) * (255.0)) + (5.0000000000e-01))) * ((l11).z))) + ((floor(((F18((l8) + (vec2(1.0, 1.0)))) * (255.0)) + (5.0000000000e-01))) * ((l11).w))) * (257.0)) + (5.0000000000e-01))) / (65535.0);
+	l13 = clamp((min(l6, (U13) - (l6))) + (5.0000000000e-01), 0.0, 1.0);
+	return F0((((l12) * (l5)) * ((l13).x)) * ((l13).y));
+}
+
+void main(void) {
+	fragColor = F34(gl_FragCoord, V0, V1, V2);
+}

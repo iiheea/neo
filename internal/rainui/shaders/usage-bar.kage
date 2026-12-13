@@ -1,0 +1,31 @@
+//kage:unit pixels
+package main
+var Size vec2
+var Highlight,Mode,Scale,ChartHeight float
+func rampColor(level float) vec3 {
+ x:=clamp(level,0,1)*(imageSrc0Size().x-1)
+ i:=floor(x)
+ origin:=imageSrc0Origin()+vec2(.5,.5)
+ return mix(imageSrc0At(origin+vec2(i,0)).rgb,imageSrc0At(origin+vec2(min(i+1,imageSrc0Size().x-1),0)).rgb,fract(x))
+}
+func Fragment(dst vec4, uv vec2, color vec4) vec4 {
+ p:=uv-imageSrc0Origin()
+ if Mode==1 {
+  radius:=Size.y*.5
+  q:=abs(p-Size*.5)-Size*.5+radius
+  distance:=length(max(q,0))+min(max(q.x,q.y),0)-radius
+  coverage:=clamp(.5-distance,0,1)
+  c:=mix(vec3(91,184,255),vec3(152,215,255),clamp(p.x/Size.x,0,1))/255.0
+  highlight:=.6*clamp(Scale-p.y+.5,0,1)
+  return vec4(mix(c,vec3(1),highlight)*coverage,coverage)
+ }
+ r:=min(5.0,Size.x/2.0)
+ if p.y>Size.y/2.0 {r=min(2.0,r)}
+ d:=length(max(abs(p-Size/2.0)-Size/2.0+vec2(r),vec2(0)))+min(max(abs(p.x-Size.x/2.0)-Size.x/2.0+r,abs(p.y-Size.y/2.0)-Size.y/2.0+r),0)-r
+ a:=1.0-smoothstep(-0.5,0.5,d)
+ // One absolute plot-height gradient shared by all bars.
+ level:=clamp((Size.y-p.y)/max(ChartHeight,1),0,1)
+ c:=rampColor(level)
+ c=mix(c,vec3(1),Highlight*.10)
+ return vec4(c,1)*a
+}

@@ -1,0 +1,506 @@
+{
+  "source": "E:\\\u684c\u9762\\\u5f00\u53d1\u5de5\u4f5c\u533a\\neo\\src\\Neo.App\\Assets\\HtmlShell",
+  "hashes": {
+    "index.html": "a416018c5b3a7323641f9f8b92a68988162a9cd67d3482325dd55315f05b91a2",
+    "css/liquid-glass.css": "dd5dae8d9bcf54492fca717141926901d0b1a7ec4d631d9ca2cf27ec4afc77c6",
+    "css/liquid-native.css": "f4f1cbfa64f5d3bfcc35fb86ac1ca695d02b6c3bbb4f1f4d3214141f41b57f86"
+  },
+  "cases": [
+    {
+      "name": "mask-1913-1",
+      "width": 1913,
+      "dpr": 1,
+      "hero": {
+        "x": 225,
+        "y": 58,
+        "w": 821,
+        "h": 184
+      },
+      "stage": {
+        "x": 487.734375,
+        "y": 58,
+        "w": 558.265625,
+        "h": 184
+      },
+      "scroll": {
+        "x": 225,
+        "y": 58,
+        "w": 1678,
+        "h": 940,
+        "clientW": 1668,
+        "clientH": 940,
+        "scrollW": 1668,
+        "scrollH": 940,
+        "left": 0,
+        "top": 0
+      },
+      "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 36%, rgb(0, 0, 0) 72%)",
+      "radius": "16px"
+    },
+    {
+      "name": "mask-1280-1",
+      "width": 1280,
+      "dpr": 1,
+      "hero": {
+        "x": 225,
+        "y": 58,
+        "w": 504.5,
+        "h": 184
+      },
+      "stage": {
+        "x": 386.453125,
+        "y": 58,
+        "w": 343.046875,
+        "h": 184
+      },
+      "scroll": {
+        "x": 225,
+        "y": 58,
+        "w": 1045,
+        "h": 940,
+        "clientW": 1035,
+        "clientH": 940,
+        "scrollW": 1035,
+        "scrollH": 940,
+        "left": 0,
+        "top": 0
+      },
+      "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 36%, rgb(0, 0, 0) 72%)",
+      "radius": "16px"
+    },
+    {
+      "name": "mask-1160-1",
+      "width": 1160,
+      "dpr": 1,
+      "hero": {
+        "x": 225,
+        "y": 58,
+        "w": 913,
+        "h": 184
+      },
+      "stage": {
+        "x": 517.171875,
+        "y": 58,
+        "w": 620.828125,
+        "h": 184
+      },
+      "scroll": {
+        "x": 225,
+        "y": 58,
+        "w": 925,
+        "h": 940,
+        "clientW": 915,
+        "clientH": 940,
+        "scrollW": 918,
+        "scrollH": 1032,
+        "left": 0,
+        "top": 0
+      },
+      "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 36%, rgb(0, 0, 0) 72%)",
+      "radius": "16px"
+    },
+    {
+      "name": "mask-900-1",
+      "width": 900,
+      "dpr": 1,
+      "hero": {
+        "x": 225,
+        "y": 58,
+        "w": 653,
+        "h": 184
+      },
+      "stage": {
+        "x": 433.96875,
+        "y": 58,
+        "w": 444.03125,
+        "h": 184
+      },
+      "scroll": {
+        "x": 225,
+        "y": 58,
+        "w": 665,
+        "h": 940,
+        "clientW": 655,
+        "clientH": 940,
+        "scrollW": 658,
+        "scrollH": 1032,
+        "left": 0,
+        "top": 0
+      },
+      "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 36%, rgb(0, 0, 0) 72%)",
+      "radius": "16px"
+    },
+    {
+      "name": "mask-1913-1.25",
+      "width": 1913,
+      "dpr": 1.25,
+      "hero": {
+        "x": 225,
+        "y": 58,
+        "w": 821,
+        "h": 184
+      },
+      "stage": {
+        "x": 487.734375,
+        "y": 58,
+        "w": 558.265625,
+        "h": 184
+      },
+      "scroll": {
+        "x": 225,
+        "y": 58,
+        "w": 1678,
+        "h": 940,
+        "clientW": 1668,
+        "clientH": 940,
+        "scrollW": 1668,
+        "scrollH": 940,
+        "left": 0,
+        "top": 0
+      },
+      "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 36%, rgb(0, 0, 0) 72%)",
+      "radius": "16px"
+    },
+    {
+      "name": "mask-1280-1.25",
+      "width": 1280,
+      "dpr": 1.25,
+      "hero": {
+        "x": 225,
+        "y": 58,
+        "w": 504.5,
+        "h": 184
+      },
+      "stage": {
+        "x": 386.453125,
+        "y": 58,
+        "w": 343.046875,
+        "h": 184
+      },
+      "scroll": {
+        "x": 225,
+        "y": 58,
+        "w": 1045,
+        "h": 940,
+        "clientW": 1035,
+        "clientH": 940,
+        "scrollW": 1035,
+        "scrollH": 940,
+        "left": 0,
+        "top": 0
+      },
+      "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 36%, rgb(0, 0, 0) 72%)",
+      "radius": "16px"
+    },
+    {
+      "name": "mask-1160-1.25",
+      "width": 1160,
+      "dpr": 1.25,
+      "hero": {
+        "x": 225,
+        "y": 58,
+        "w": 913,
+        "h": 184
+      },
+      "stage": {
+        "x": 517.171875,
+        "y": 58,
+        "w": 620.828125,
+        "h": 184
+      },
+      "scroll": {
+        "x": 225,
+        "y": 58,
+        "w": 925,
+        "h": 940,
+        "clientW": 915,
+        "clientH": 940,
+        "scrollW": 918,
+        "scrollH": 1032,
+        "left": 0,
+        "top": 0
+      },
+      "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 36%, rgb(0, 0, 0) 72%)",
+      "radius": "16px"
+    },
+    {
+      "name": "mask-900-1.25",
+      "width": 900,
+      "dpr": 1.25,
+      "hero": {
+        "x": 225,
+        "y": 58,
+        "w": 653,
+        "h": 184
+      },
+      "stage": {
+        "x": 433.96875,
+        "y": 58,
+        "w": 444.03125,
+        "h": 184
+      },
+      "scroll": {
+        "x": 225,
+        "y": 58,
+        "w": 665,
+        "h": 940,
+        "clientW": 655,
+        "clientH": 940,
+        "scrollW": 658,
+        "scrollH": 1032,
+        "left": 0,
+        "top": 0
+      },
+      "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 36%, rgb(0, 0, 0) 72%)",
+      "radius": "16px"
+    },
+    {
+      "name": "mask-1913-1.5",
+      "width": 1913,
+      "dpr": 1.5,
+      "hero": {
+        "x": 225,
+        "y": 58,
+        "w": 821,
+        "h": 184
+      },
+      "stage": {
+        "x": 487.734375,
+        "y": 58,
+        "w": 558.265625,
+        "h": 184
+      },
+      "scroll": {
+        "x": 225,
+        "y": 58,
+        "w": 1678,
+        "h": 940,
+        "clientW": 1668,
+        "clientH": 940,
+        "scrollW": 1668,
+        "scrollH": 940,
+        "left": 0,
+        "top": 0
+      },
+      "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 36%, rgb(0, 0, 0) 72%)",
+      "radius": "16px"
+    },
+    {
+      "name": "mask-1280-1.5",
+      "width": 1280,
+      "dpr": 1.5,
+      "hero": {
+        "x": 225,
+        "y": 58,
+        "w": 504.5,
+        "h": 184
+      },
+      "stage": {
+        "x": 386.453125,
+        "y": 58,
+        "w": 343.046875,
+        "h": 184
+      },
+      "scroll": {
+        "x": 225,
+        "y": 58,
+        "w": 1045,
+        "h": 940,
+        "clientW": 1035,
+        "clientH": 940,
+        "scrollW": 1035,
+        "scrollH": 940,
+        "left": 0,
+        "top": 0
+      },
+      "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 36%, rgb(0, 0, 0) 72%)",
+      "radius": "16px"
+    },
+    {
+      "name": "mask-1160-1.5",
+      "width": 1160,
+      "dpr": 1.5,
+      "hero": {
+        "x": 225,
+        "y": 58,
+        "w": 913,
+        "h": 184
+      },
+      "stage": {
+        "x": 517.171875,
+        "y": 58,
+        "w": 620.828125,
+        "h": 184
+      },
+      "scroll": {
+        "x": 225,
+        "y": 58,
+        "w": 925,
+        "h": 940,
+        "clientW": 915,
+        "clientH": 940,
+        "scrollW": 918,
+        "scrollH": 1032,
+        "left": 0,
+        "top": 0
+      },
+      "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 36%, rgb(0, 0, 0) 72%)",
+      "radius": "16px"
+    },
+    {
+      "name": "mask-900-1.5",
+      "width": 900,
+      "dpr": 1.5,
+      "hero": {
+        "x": 225,
+        "y": 58,
+        "w": 653,
+        "h": 184
+      },
+      "stage": {
+        "x": 433.96875,
+        "y": 58,
+        "w": 444.03125,
+        "h": 184
+      },
+      "scroll": {
+        "x": 225,
+        "y": 58,
+        "w": 665,
+        "h": 940,
+        "clientW": 655,
+        "clientH": 940,
+        "scrollW": 658,
+        "scrollH": 1032,
+        "left": 0,
+        "top": 0
+      },
+      "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 36%, rgb(0, 0, 0) 72%)",
+      "radius": "16px"
+    },
+    {
+      "name": "mask-1913-2",
+      "width": 1913,
+      "dpr": 2,
+      "hero": {
+        "x": 225,
+        "y": 58,
+        "w": 821,
+        "h": 184
+      },
+      "stage": {
+        "x": 487.734375,
+        "y": 58,
+        "w": 558.265625,
+        "h": 184
+      },
+      "scroll": {
+        "x": 225,
+        "y": 58,
+        "w": 1678,
+        "h": 940,
+        "clientW": 1668,
+        "clientH": 940,
+        "scrollW": 1668,
+        "scrollH": 940,
+        "left": 0,
+        "top": 0
+      },
+      "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 36%, rgb(0, 0, 0) 72%)",
+      "radius": "16px"
+    },
+    {
+      "name": "mask-1280-2",
+      "width": 1280,
+      "dpr": 2,
+      "hero": {
+        "x": 225,
+        "y": 58,
+        "w": 504.5,
+        "h": 184
+      },
+      "stage": {
+        "x": 386.453125,
+        "y": 58,
+        "w": 343.046875,
+        "h": 184
+      },
+      "scroll": {
+        "x": 225,
+        "y": 58,
+        "w": 1045,
+        "h": 940,
+        "clientW": 1035,
+        "clientH": 940,
+        "scrollW": 1035,
+        "scrollH": 940,
+        "left": 0,
+        "top": 0
+      },
+      "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 36%, rgb(0, 0, 0) 72%)",
+      "radius": "16px"
+    },
+    {
+      "name": "mask-1160-2",
+      "width": 1160,
+      "dpr": 2,
+      "hero": {
+        "x": 225,
+        "y": 58,
+        "w": 913,
+        "h": 184
+      },
+      "stage": {
+        "x": 517.171875,
+        "y": 58,
+        "w": 620.828125,
+        "h": 184
+      },
+      "scroll": {
+        "x": 225,
+        "y": 58,
+        "w": 925,
+        "h": 940,
+        "clientW": 915,
+        "clientH": 940,
+        "scrollW": 918,
+        "scrollH": 1032,
+        "left": 0,
+        "top": 0
+      },
+      "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 36%, rgb(0, 0, 0) 72%)",
+      "radius": "16px"
+    },
+    {
+      "name": "mask-900-2",
+      "width": 900,
+      "dpr": 2,
+      "hero": {
+        "x": 225,
+        "y": 58,
+        "w": 653,
+        "h": 184
+      },
+      "stage": {
+        "x": 433.96875,
+        "y": 58,
+        "w": 444.03125,
+        "h": 184
+      },
+      "scroll": {
+        "x": 225,
+        "y": 58,
+        "w": 665,
+        "h": 940,
+        "clientW": 655,
+        "clientH": 940,
+        "scrollW": 658,
+        "scrollH": 1032,
+        "left": 0,
+        "top": 0
+      },
+      "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 36%, rgb(0, 0, 0) 72%)",
+      "radius": "16px"
+    }
+  ]
+}

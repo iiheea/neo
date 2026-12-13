@@ -1,0 +1,20 @@
+//kage:unit pixels
+// Original SVG paint order: local gradient -> dither -> geometric coverage.
+package main
+var Colors,Extent vec2
+var Dither,Atlas float
+func waveStored(v float)float{return max(ceil(floor(clamp(v,0,1)*4096)/4096*255-.5),0)/255}
+func Fragment(position vec4,texCoord vec2,color vec4)vec4{
+ p:=position.xy-imageDstOrigin()
+ edge:=clamp(Extent-p+.5,0,1)
+ coverage:=color.g
+ if Atlas!=0{coverage=imageSrc0At(texCoord).a}
+ coverage*=edge.x*edge.y
+ t:=clamp(color.r+.00001,0,1)
+ a:=mix(Colors.x,Colors.y,t)
+ x,y:=floor(p.x),floor(p.y)
+ m:=mod(y,2)*32+mod(x,2)*16+mod(floor(y/2),2)*8+mod(floor(x/2),2)*4+mod(floor(y/4),2)*2+mod(floor(x/4),2)
+ lut:=floor((m/64+1.0/128)*255+.5)/255
+ rgb:=clamp(a+Dither*(lut-.5)/255,0,a)
+ return vec4(waveStored(rgb*coverage),waveStored(rgb*coverage),waveStored(rgb*coverage),waveStored(a*coverage))
+}

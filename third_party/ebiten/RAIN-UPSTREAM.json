@@ -1,0 +1,2449 @@
+{
+  "upstream_module": "github.com/hajimehoshi/ebiten/v2",
+  "upstream_version": "v2.10.6",
+  "upstream_module_checksum": "h1:GXnY8UMglSjsszZJpBxbqzdQHkmWqS0vMxD/h93sE7k=",
+  "omitted": [
+    "examples",
+    "misc",
+    ".github",
+    "skills",
+    "cmd",
+    "testdata",
+    "upstream *_test.go"
+  ],
+  "files": {
+    ".clang-format": {
+      "upstream_sha256": "c8b198b3f7e6280ab6979f8a180d9852d5b4fb6bafd3ad1b29307b4822158302",
+      "retained_sha256": "c8b198b3f7e6280ab6979f8a180d9852d5b4fb6bafd3ad1b29307b4822158302",
+      "modified": false
+    },
+    ".gitignore": {
+      "upstream_sha256": "909efd9a22b7b1306968122935807e5713e6a5b262b075abe59595867c6478a2",
+      "retained_sha256": "909efd9a22b7b1306968122935807e5713e6a5b262b075abe59595867c6478a2",
+      "modified": false
+    },
+    "audio/audio.go": {
+      "upstream_sha256": "ef56736c4a06c721b918672f8271e125ce7e26e389c65d73b0e97ecf298cd1e1",
+      "retained_sha256": "ef56736c4a06c721b918672f8271e125ce7e26e389c65d73b0e97ecf298cd1e1",
+      "modified": false
+    },
+    "audio/context.go": {
+      "upstream_sha256": "b72c22787dd81693350007bdde59dca15d799ca6d5d5b55b5cc30dfd41916179",
+      "retained_sha256": "b72c22787dd81693350007bdde59dca15d799ca6d5d5b55b5cc30dfd41916179",
+      "modified": false
+    },
+    "audio/error_ios.go": {
+      "upstream_sha256": "3687102a2c5e16744add066f3bb9e39a3edb1126ce1dedfa91d923e4abdebdf1",
+      "retained_sha256": "3687102a2c5e16744add066f3bb9e39a3edb1126ce1dedfa91d923e4abdebdf1",
+      "modified": false
+    },
+    "audio/error_notios.go": {
+      "upstream_sha256": "900815c555d2a5e7664c34a30725f7be45e18edfbb91cc5d2ebb074abd814224",
+      "retained_sha256": "900815c555d2a5e7664c34a30725f7be45e18edfbb91cc5d2ebb074abd814224",
+      "modified": false
+    },
+    "audio/internal/convert/float32.go": {
+      "upstream_sha256": "4fb2fb50ac0ac3def0b43b634525dc514b4bc47131dfbe1ad925eda7ed21461d",
+      "retained_sha256": "4fb2fb50ac0ac3def0b43b634525dc514b4bc47131dfbe1ad925eda7ed21461d",
+      "modified": false
+    },
+    "audio/internal/convert/resampling.go": {
+      "upstream_sha256": "27e1591f2835d36185ca0a985ea57fce62d384eb0a46dfde8b82a5d78a7011f3",
+      "retained_sha256": "27e1591f2835d36185ca0a985ea57fce62d384eb0a46dfde8b82a5d78a7011f3",
+      "modified": false
+    },
+    "audio/internal/convert/stereof32.go": {
+      "upstream_sha256": "5ccc11137d267de7610b4cb60160773f9397deca84e88c12771615b4a23a138a",
+      "retained_sha256": "5ccc11137d267de7610b4cb60160773f9397deca84e88c12771615b4a23a138a",
+      "modified": false
+    },
+    "audio/internal/convert/stereoi16.go": {
+      "upstream_sha256": "89dfe6a6c82fae009fb5aa692718c5a3bfdf7aa7e0c8910635b5d07a4859b8f5",
+      "retained_sha256": "89dfe6a6c82fae009fb5aa692718c5a3bfdf7aa7e0c8910635b5d07a4859b8f5",
+      "modified": false
+    },
+    "audio/internal/vmaudio/vmaudio.go": {
+      "upstream_sha256": "1a9f4739f3f014251932d9b2c7ec512fde3c6bd5a9018c7173e4cbf629d02dac",
+      "retained_sha256": "1a9f4739f3f014251932d9b2c7ec512fde3c6bd5a9018c7173e4cbf629d02dac",
+      "modified": false
+    },
+    "audio/loop.go": {
+      "upstream_sha256": "93f59c9924808928121b723aed6d26039b7d52fe99e10569f4ae6cf11f7ae186",
+      "retained_sha256": "93f59c9924808928121b723aed6d26039b7d52fe99e10569f4ae6cf11f7ae186",
+      "modified": false
+    },
+    "audio/mp3/decode.go": {
+      "upstream_sha256": "99be2ccd994542ca55295ea01bdf6663febbd01030521c6d03f172568436f5e3",
+      "retained_sha256": "99be2ccd994542ca55295ea01bdf6663febbd01030521c6d03f172568436f5e3",
+      "modified": false
+    },
+    "audio/player.go": {
+      "upstream_sha256": "63011aa5e4ac833d2dc957a51513540a52cf319b8c20d9571bc5eaf23390a7a9",
+      "retained_sha256": "63011aa5e4ac833d2dc957a51513540a52cf319b8c20d9571bc5eaf23390a7a9",
+      "modified": false
+    },
+    "audio/stopwatch.go": {
+      "upstream_sha256": "66c08113dcc9b46cb2b049cf63b51908bc61d535410fe708d9aa14a4edc60d51",
+      "retained_sha256": "66c08113dcc9b46cb2b049cf63b51908bc61d535410fe708d9aa14a4edc60d51",
+      "modified": false
+    },
+    "audio/vorbis/float32.go": {
+      "upstream_sha256": "101fc4d4c8550cf5f353f9b6030a3a80f791a700bbda70443f49e3d2a5920d26",
+      "retained_sha256": "101fc4d4c8550cf5f353f9b6030a3a80f791a700bbda70443f49e3d2a5920d26",
+      "modified": false
+    },
+    "audio/vorbis/int16.go": {
+      "upstream_sha256": "fc60c140f647c3afed364b0425ebf08415abe26c0baad3ab6d29ff3fa8cd4571",
+      "retained_sha256": "fc60c140f647c3afed364b0425ebf08415abe26c0baad3ab6d29ff3fa8cd4571",
+      "modified": false
+    },
+    "audio/vorbis/test_mono.ogg": {
+      "upstream_sha256": "ce647077070edaf9bdb004f5909627502e9a220192502e5306287484b010c7dd",
+      "retained_sha256": "ce647077070edaf9bdb004f5909627502e9a220192502e5306287484b010c7dd",
+      "modified": false
+    },
+    "audio/vorbis/test_stereo.ogg": {
+      "upstream_sha256": "3c702da19dbe1cee15a7de33074362b8929a0062554dd3713717ae66a19190d8",
+      "retained_sha256": "3c702da19dbe1cee15a7de33074362b8929a0062554dd3713717ae66a19190d8",
+      "modified": false
+    },
+    "audio/vorbis/test_tooshort.ogg": {
+      "upstream_sha256": "027b2eb055626d2bd9f23827af776d8cf5f79947341507cedeeebd1bd31cfd53",
+      "retained_sha256": "027b2eb055626d2bd9f23827af776d8cf5f79947341507cedeeebd1bd31cfd53",
+      "modified": false
+    },
+    "audio/vorbis/vorbis.go": {
+      "upstream_sha256": "9d3edcf56a5087bf306e575ac0414029e521ce6878793fa2ae38fe0ddced3337",
+      "retained_sha256": "9d3edcf56a5087bf306e575ac0414029e521ce6878793fa2ae38fe0ddced3337",
+      "modified": false
+    },
+    "audio/wav/decode.go": {
+      "upstream_sha256": "39af50019e2b634ad19506d5c030001dc4ef6aff6b1c4a5a9eeac31f763f1678",
+      "retained_sha256": "39af50019e2b634ad19506d5c030001dc4ef6aff6b1c4a5a9eeac31f763f1678",
+      "modified": false
+    },
+    "audio/wav/sectionreader.go": {
+      "upstream_sha256": "7f821f3b83a8e578d12a95e6d11cdcd271df037cb9363636c1b3da5ac200d84e",
+      "retained_sha256": "7f821f3b83a8e578d12a95e6d11cdcd271df037cb9363636c1b3da5ac200d84e",
+      "modified": false
+    },
+    "blend.go": {
+      "upstream_sha256": "7babb3ed4b5cd1ac53690c53c5be90936c6786c5ea5645a080df4284c582e314",
+      "retained_sha256": "7babb3ed4b5cd1ac53690c53c5be90936c6786c5ea5645a080df4284c582e314",
+      "modified": false
+    },
+    "CODE_OF_CONDUCT.md": {
+      "upstream_sha256": "9662847941ec3e43d1792a83bdc2d8ba51ff8c835152e9744348a6b4f3a72781",
+      "retained_sha256": "9662847941ec3e43d1792a83bdc2d8ba51ff8c835152e9744348a6b4f3a72781",
+      "modified": false
+    },
+    "colorm/colorm.go": {
+      "upstream_sha256": "a33348cfbbd2194211f82fd3d1bad5900e96bf70417376b3df4c6fc27501bdff",
+      "retained_sha256": "a33348cfbbd2194211f82fd3d1bad5900e96bf70417376b3df4c6fc27501bdff",
+      "modified": false
+    },
+    "colorm/draw.go": {
+      "upstream_sha256": "b4372213210bd15d8e8c11672ee67e406f33ce7fc3a5cd7e86b34b52d5261f75",
+      "retained_sha256": "b4372213210bd15d8e8c11672ee67e406f33ce7fc3a5cd7e86b34b52d5261f75",
+      "modified": false
+    },
+    "colorm.go": {
+      "upstream_sha256": "559db6a822d298c1afd1a2325cba7ddaf075e8523cd6a94ca4a8781960106fe6",
+      "retained_sha256": "559db6a822d298c1afd1a2325cba7ddaf075e8523cd6a94ca4a8781960106fe6",
+      "modified": false
+    },
+    "colormode.go": {
+      "upstream_sha256": "6f430bde1c1e6d774fb2ddf7049252321e260eb3caad98074842ca280a36befe",
+      "retained_sha256": "6f430bde1c1e6d774fb2ddf7049252321e260eb3caad98074842ca280a36befe",
+      "modified": false
+    },
+    "colorscale.go": {
+      "upstream_sha256": "a8563ebc796083d0fa89a58cd85bbb793498240a708419fcc7b937ea67641842",
+      "retained_sha256": "a8563ebc796083d0fa89a58cd85bbb793498240a708419fcc7b937ea67641842",
+      "modified": false
+    },
+    "compositemode.go": {
+      "upstream_sha256": "adef0bf7b8382290febb9abc0d17e7a25f91d1a918f6b8935cbb6fbef6968872",
+      "retained_sha256": "adef0bf7b8382290febb9abc0d17e7a25f91d1a918f6b8935cbb6fbef6968872",
+      "modified": false
+    },
+    "CONTRIBUTING.md": {
+      "upstream_sha256": "3bca1d3cc2afef03ff4166b3187173568e8d6fa5a347b3c65a91e1174eba17ae",
+      "retained_sha256": "3bca1d3cc2afef03ff4166b3187173568e8d6fa5a347b3c65a91e1174eba17ae",
+      "modified": false
+    },
+    "cursor.go": {
+      "upstream_sha256": "8949a046e247afebe84194503a255bf7c691cfffc5c5d485ef9751d01a79379c",
+      "retained_sha256": "8949a046e247afebe84194503a255bf7c691cfffc5c5d485ef9751d01a79379c",
+      "modified": false
+    },
+    "doc.go": {
+      "upstream_sha256": "d648846370073687ec8d1b2c477590f11b21033c69dddb8f12a356196aeb4c34",
+      "retained_sha256": "d648846370073687ec8d1b2c477590f11b21033c69dddb8f12a356196aeb4c34",
+      "modified": false
+    },
+    "ebitenutil/debugprint.go": {
+      "upstream_sha256": "778df9286db50f7e576a4a7a3c6e7f8447d43dbe80404513bb3cc744b60abccf",
+      "retained_sha256": "778df9286db50f7e576a4a7a3c6e7f8447d43dbe80404513bb3cc744b60abccf",
+      "modified": false
+    },
+    "ebitenutil/doc.go": {
+      "upstream_sha256": "6ffcefda2b0b5c76e17b53ed6e4d7a025421920269a9822d4be9bead6a32ebb4",
+      "retained_sha256": "6ffcefda2b0b5c76e17b53ed6e4d7a025421920269a9822d4be9bead6a32ebb4",
+      "modified": false
+    },
+    "ebitenutil/file_js.go": {
+      "upstream_sha256": "aa41531a6a15dff69bf3b844bf386c2ded48b8bd4a01267214c5c0c88e2f26bc",
+      "retained_sha256": "aa41531a6a15dff69bf3b844bf386c2ded48b8bd4a01267214c5c0c88e2f26bc",
+      "modified": false
+    },
+    "ebitenutil/file_notjs.go": {
+      "upstream_sha256": "ef3b2b59dc9fc2ddd361ca461088b16c062808554ce4cdcec20a9b50ad80e771",
+      "retained_sha256": "ef3b2b59dc9fc2ddd361ca461088b16c062808554ce4cdcec20a9b50ad80e771",
+      "modified": false
+    },
+    "ebitenutil/fs.go": {
+      "upstream_sha256": "4537841acbfe5a8b3486fad554503c914aa8c0713eaa28d1bac8d6afa1d38bfc",
+      "retained_sha256": "4537841acbfe5a8b3486fad554503c914aa8c0713eaa28d1bac8d6afa1d38bfc",
+      "modified": false
+    },
+    "ebitenutil/gen.go": {
+      "upstream_sha256": "77930eb4ebfac9c66a2c1021a6064cac4fbe28b9772299fa9db34090ec7f35dd",
+      "retained_sha256": "77930eb4ebfac9c66a2c1021a6064cac4fbe28b9772299fa9db34090ec7f35dd",
+      "modified": false
+    },
+    "ebitenutil/io.go": {
+      "upstream_sha256": "ac9ee79aa016a29b7e2883357e99e350c4e91b1e4f25b2cc7be3c479e57fdd3a",
+      "retained_sha256": "ac9ee79aa016a29b7e2883357e99e350c4e91b1e4f25b2cc7be3c479e57fdd3a",
+      "modified": false
+    },
+    "ebitenutil/loadimage.go": {
+      "upstream_sha256": "485f4482c87abdcfba3e8ee57c5f5597e6dd9c249e23fcd96037550dc008ab50",
+      "retained_sha256": "485f4482c87abdcfba3e8ee57c5f5597e6dd9c249e23fcd96037550dc008ab50",
+      "modified": false
+    },
+    "ebitenutil/loadimage_notmobile.go": {
+      "upstream_sha256": "283558870a25ba07010480127ab1e9b9e14b1396ce9ac0d332b6efd8388db591",
+      "retained_sha256": "283558870a25ba07010480127ab1e9b9e14b1396ce9ac0d332b6efd8388db591",
+      "modified": false
+    },
+    "ebitenutil/shapes.go": {
+      "upstream_sha256": "291ed4843d7e1c267f4d8031e5142e29b8658ddd595c89678155d326e6dd2cde",
+      "retained_sha256": "291ed4843d7e1c267f4d8031e5142e29b8658ddd595c89678155d326e6dd2cde",
+      "modified": false
+    },
+    "ebitenutil/text.png": {
+      "upstream_sha256": "cf57562e4ed0b60d5efe6ab89b599be0f652c63211fe7607a6dd29e1086722c8",
+      "retained_sha256": "cf57562e4ed0b60d5efe6ab89b599be0f652c63211fe7607a6dd29e1086722c8",
+      "modified": false
+    },
+    "exp/shaderprecomp/doc.go": {
+      "upstream_sha256": "79c26a0a68fc4ce05c0874bf4068720802bebbe534541744fc0c49c222d10197",
+      "retained_sha256": "79c26a0a68fc4ce05c0874bf4068720802bebbe534541744fc0c49c222d10197",
+      "modified": false
+    },
+    "exp/shaderprecomp/shaderprecomp.go": {
+      "upstream_sha256": "07aae3e813ff250e1f84d7a33bfd66120446b94ea9518999c02a428586112786",
+      "retained_sha256": "07aae3e813ff250e1f84d7a33bfd66120446b94ea9518999c02a428586112786",
+      "modified": false
+    },
+    "exp/textinput/api_linbsd.go": {
+      "upstream_sha256": "352c69ed505890968ff2531091721e856b266f7d07d77bf0ce20bd213818db64",
+      "retained_sha256": "352c69ed505890968ff2531091721e856b266f7d07d77bf0ce20bd213818db64",
+      "modified": false
+    },
+    "exp/textinput/api_windows.go": {
+      "upstream_sha256": "68efdee1c592aaf758ae7698702a308d516dfb496011127344ce23e211bc30e6",
+      "retained_sha256": "68efdee1c592aaf758ae7698702a308d516dfb496011127344ce23e211bc30e6",
+      "modified": false
+    },
+    "exp/textinput/composer.go": {
+      "upstream_sha256": "3685489ec6f90d5bceddf0a6124c9167055bb576a621bc122e85b39f5c996a7f",
+      "retained_sha256": "3685489ec6f90d5bceddf0a6124c9167055bb576a621bc122e85b39f5c996a7f",
+      "modified": false
+    },
+    "exp/textinput/diffsender.go": {
+      "upstream_sha256": "8ff5a006c30cda1d572c8903b9bbeffa6605d706c1dc2a2da3de09b3b0e32c00",
+      "retained_sha256": "8ff5a006c30cda1d572c8903b9bbeffa6605d706c1dc2a2da3de09b3b0e32c00",
+      "modified": false
+    },
+    "exp/textinput/field.go": {
+      "upstream_sha256": "9085587a9fce88edfdb13056a940640c5f729b01ec5c75d51aa54f60c43e420e",
+      "retained_sha256": "9085587a9fce88edfdb13056a940640c5f729b01ec5c75d51aa54f60c43e420e",
+      "modified": false
+    },
+    "exp/textinput/seedgate.go": {
+      "upstream_sha256": "9bf1cc9eaa6145fd048ce9bc68237fd9ff29e42d39aa4ae25067348f3860bfa2",
+      "retained_sha256": "9bf1cc9eaa6145fd048ce9bc68237fd9ff29e42d39aa4ae25067348f3860bfa2",
+      "modified": false
+    },
+    "exp/textinput/session.go": {
+      "upstream_sha256": "419972e0ab2a815f21bdb8b9f3eb2bd2545646776668c00ae8cbe11cb727d889",
+      "retained_sha256": "419972e0ab2a815f21bdb8b9f3eb2bd2545646776668c00ae8cbe11cb727d889",
+      "modified": false
+    },
+    "exp/textinput/textinput.go": {
+      "upstream_sha256": "c7574a18593b9ef62f8f566d4355c12d52546ff72b7b69b656dfe2d015f24f59",
+      "retained_sha256": "c7574a18593b9ef62f8f566d4355c12d52546ff72b7b69b656dfe2d015f24f59",
+      "modified": false
+    },
+    "exp/textinput/textinput_android.go": {
+      "upstream_sha256": "c6cd64729118eef762e2a792d4d8cb15cd21366a3546eed889e25ace79aebf49",
+      "retained_sha256": "c6cd64729118eef762e2a792d4d8cb15cd21366a3546eed889e25ace79aebf49",
+      "modified": false
+    },
+    "exp/textinput/textinput_darwin.go": {
+      "upstream_sha256": "f251ece24315f34e94ea8685a8b9f387bdaa8bab155a9c623ee58a62d4dc92ee",
+      "retained_sha256": "f251ece24315f34e94ea8685a8b9f387bdaa8bab155a9c623ee58a62d4dc92ee",
+      "modified": false
+    },
+    "exp/textinput/textinput_ios.go": {
+      "upstream_sha256": "f0ef1cb2bea57ca599cc17534a7442ca6a82af3911d1417289c1a9a695758ef4",
+      "retained_sha256": "f0ef1cb2bea57ca599cc17534a7442ca6a82af3911d1417289c1a9a695758ef4",
+      "modified": false
+    },
+    "exp/textinput/textinput_js.go": {
+      "upstream_sha256": "5cc6d65ccda994a21e855911561f2dc1aab4a53a38e107be2f6a8fa522edcbeb",
+      "retained_sha256": "5cc6d65ccda994a21e855911561f2dc1aab4a53a38e107be2f6a8fa522edcbeb",
+      "modified": false
+    },
+    "exp/textinput/textinput_linbsd.go": {
+      "upstream_sha256": "44a9aebbcac9db01df49f9fb76216c44bb118f93201707c406e62129a9eb294d",
+      "retained_sha256": "44a9aebbcac9db01df49f9fb76216c44bb118f93201707c406e62129a9eb294d",
+      "modified": false
+    },
+    "exp/textinput/textinput_noime.go": {
+      "upstream_sha256": "3f15e0e7274a8714dbb76701386e41d59ad30a25e738d20fb606f7707af4af91",
+      "retained_sha256": "3f15e0e7274a8714dbb76701386e41d59ad30a25e738d20fb606f7707af4af91",
+      "modified": false
+    },
+    "exp/textinput/textinput_vmguest.go": {
+      "upstream_sha256": "8208010d708b52cd4d1b02802c8960371dfb7338d52ef8c14701e0c3b455bd14",
+      "retained_sha256": "8208010d708b52cd4d1b02802c8960371dfb7338d52ef8c14701e0c3b455bd14",
+      "modified": false
+    },
+    "exp/textinput/textinput_windows.go": {
+      "upstream_sha256": "bb7f084623c0252bae05c5a49c4d6fd3b1f34c87c4f74bb625a2235d7377440c",
+      "retained_sha256": "bb7f084623c0252bae05c5a49c4d6fd3b1f34c87c4f74bb625a2235d7377440c",
+      "modified": false
+    },
+    "exp/textinput/virtualkeyboard.go": {
+      "upstream_sha256": "a3952fafea007690b6783e66cc4e6a22137a8c29b9cfa09bb33cbb3bc5ed3154",
+      "retained_sha256": "a3952fafea007690b6783e66cc4e6a22137a8c29b9cfa09bb33cbb3bc5ed3154",
+      "modified": false
+    },
+    "exp/textinput/virtualkeyboard_other.go": {
+      "upstream_sha256": "2e551cf48cd9f83123ed86d5f522662a44f73e8100ca713a941cbbbbd70eb391",
+      "retained_sha256": "2e551cf48cd9f83123ed86d5f522662a44f73e8100ca713a941cbbbbd70eb391",
+      "modified": false
+    },
+    "exp/vmhost/guestaudiostream.go": {
+      "upstream_sha256": "ff5f3f726b8e3520b7476f69bcf7c0b31e7ae253079ccfe29a31199c87351b20",
+      "retained_sha256": "ff5f3f726b8e3520b7476f69bcf7c0b31e7ae253079ccfe29a31199c87351b20",
+      "modified": false
+    },
+    "exp/vmhost/guestsession.go": {
+      "upstream_sha256": "7a47d2f37469e9ec361ea0de7e7e60c61c50389876d2185e46d6c47a90956623",
+      "retained_sha256": "7a47d2f37469e9ec361ea0de7e7e60c61c50389876d2185e46d6c47a90956623",
+      "modified": false
+    },
+    "exp/vmhost/guesttextinput.go": {
+      "upstream_sha256": "217e010a5c5cbc93739034a4a510cf5ffc17123ae33202eddaf31aec03108cf1",
+      "retained_sha256": "217e010a5c5cbc93739034a4a510cf5ffc17123ae33202eddaf31aec03108cf1",
+      "modified": false
+    },
+    "exp/vmhost/render.go": {
+      "upstream_sha256": "29614a12694e63834ad883e70ae87729817c2fcde9b9cfc0a7fefe079cf01650",
+      "retained_sha256": "29614a12694e63834ad883e70ae87729817c2fcde9b9cfc0a7fefe079cf01650",
+      "modified": false
+    },
+    "exp/vmhost/vmhostutil/composerforwarder.go": {
+      "upstream_sha256": "a7c0a4a4978779f264d24c363c9e90253177c095a873494e4d0ee428d9be9768",
+      "retained_sha256": "a7c0a4a4978779f264d24c363c9e90253177c095a873494e4d0ee428d9be9768",
+      "modified": false
+    },
+    "gameforui.go": {
+      "upstream_sha256": "32940dc676437d9ae09b6ea2330f63377bb8acc401fda8457b34ed3ee4a4b3ec",
+      "retained_sha256": "32940dc676437d9ae09b6ea2330f63377bb8acc401fda8457b34ed3ee4a4b3ec",
+      "modified": false
+    },
+    "gamepad.go": {
+      "upstream_sha256": "2e4ca8e1bca97d8d212c3db8988217df120714e77be7655c69d7e809277eb0d5",
+      "retained_sha256": "2e4ca8e1bca97d8d212c3db8988217df120714e77be7655c69d7e809277eb0d5",
+      "modified": false
+    },
+    "generate.go": {
+      "upstream_sha256": "4491e60ce27cc0ba0f0f5435b17009ca24312d801e3fa13816812a7280ae17e6",
+      "retained_sha256": "4491e60ce27cc0ba0f0f5435b17009ca24312d801e3fa13816812a7280ae17e6",
+      "modified": false
+    },
+    "genkeys.go": {
+      "upstream_sha256": "cce2d09b098edcc53916e8801377ca6b805627788450861a931b9773b3e92283",
+      "retained_sha256": "cce2d09b098edcc53916e8801377ca6b805627788450861a931b9773b3e92283",
+      "modified": false
+    },
+    "geom.go": {
+      "upstream_sha256": "f98a38d286addb07417d8add032e0acbb5a2b8276d13fbc7ea96b843ab178700",
+      "retained_sha256": "f98a38d286addb07417d8add032e0acbb5a2b8276d13fbc7ea96b843ab178700",
+      "modified": false
+    },
+    "go.mod": {
+      "upstream_sha256": "ecaaa4ee5979e95edac9b2a59520b8aa9eabf73ce521c6d4dac157d5a9dbe9e4",
+      "retained_sha256": "ecaaa4ee5979e95edac9b2a59520b8aa9eabf73ce521c6d4dac157d5a9dbe9e4",
+      "modified": false
+    },
+    "go.sum": {
+      "upstream_sha256": "6525c17e9db6e7f5fc4d62cc598e63a2aa9b5dd53cd27131e60452fe0cae5365",
+      "retained_sha256": "6525c17e9db6e7f5fc4d62cc598e63a2aa9b5dd53cd27131e60452fe0cae5365",
+      "modified": false
+    },
+    "graphics.go": {
+      "upstream_sha256": "32be8468d2d77bba61e768a178004c1dc4aa8080b283dba04c87fa9f40983c35",
+      "retained_sha256": "5d8723e3f263ea01c7e99278d796b3d6dce5cbd2d4750d8f877b74f06b5b96f0",
+      "modified": true
+    },
+    "image.go": {
+      "upstream_sha256": "ece5093e6bfc41c2ecdd80462829f5e0281c1bcd3aaa5053715c0bd7cfa79872",
+      "retained_sha256": "9e409fe6f6f2b5f51ee719b306c8a6715966e5802810bdebdd53871b8f1b4d9f",
+      "modified": true
+    },
+    "imagedumper.go": {
+      "upstream_sha256": "bc0b1646e1b7f6554c1b03c1abc614989c32c7a7d5d5983855d87ca548f6497c",
+      "retained_sha256": "bc0b1646e1b7f6554c1b03c1abc614989c32c7a7d5d5983855d87ca548f6497c",
+      "modified": false
+    },
+    "imagetobytes.go": {
+      "upstream_sha256": "9c46d95b3e5394d8eb2e31f08df6ac4c39cf1fe138bf9327e1779b1631e4b481",
+      "retained_sha256": "9c46d95b3e5394d8eb2e31f08df6ac4c39cf1fe138bf9327e1779b1631e4b481",
+      "modified": false
+    },
+    "input.go": {
+      "upstream_sha256": "f9fd0d3b877e894b9dbee1ebd5f5fc6c4e9133591d058c8a6da67f295f908c20",
+      "retained_sha256": "f9fd0d3b877e894b9dbee1ebd5f5fc6c4e9133591d058c8a6da67f295f908c20",
+      "modified": false
+    },
+    "inpututil/inpututil.go": {
+      "upstream_sha256": "45ac2fdbdcedf5cf0321532b1c513edc8555e24fd193bc2b69e991b8a714c24a",
+      "retained_sha256": "45ac2fdbdcedf5cf0321532b1c513edc8555e24fd193bc2b69e991b8a714c24a",
+      "modified": false
+    },
+    "internal/affine/affine.go": {
+      "upstream_sha256": "a8758e196d336208b1661f128ffcc360a65a6c7f74914f67e73c3b099ec8e62c",
+      "retained_sha256": "a8758e196d336208b1661f128ffcc360a65a6c7f74914f67e73c3b099ec8e62c",
+      "modified": false
+    },
+    "internal/affine/colorm.go": {
+      "upstream_sha256": "e6de6d8bcc21afa297afee6189b3d771831491d11e475654619b1fef51f2594b",
+      "retained_sha256": "e6de6d8bcc21afa297afee6189b3d771831491d11e475654619b1fef51f2594b",
+      "modified": false
+    },
+    "internal/atlas/gpuresources.go": {
+      "upstream_sha256": "3be72f1dddafff9a7454aef8e2dcfe7149f1f566618619976a57625cd94e8c10",
+      "retained_sha256": "3be72f1dddafff9a7454aef8e2dcfe7149f1f566618619976a57625cd94e8c10",
+      "modified": false
+    },
+    "internal/atlas/image.go": {
+      "upstream_sha256": "5ec34e305a366dd3621cff1c3a884111765dc5da23da1bbf01c2aa32b89e5e1e",
+      "retained_sha256": "498c5b508ee52aec9e2d4eca72c2210a46d7b8402ec3586ee1787263c2f1d313",
+      "modified": true
+    },
+    "internal/atlas/set.go": {
+      "upstream_sha256": "a40bc51ddbdaea4a6f00f0ce6dba7efda9c1f314cde1fd76b15dff4f07625eb3",
+      "retained_sha256": "a40bc51ddbdaea4a6f00f0ce6dba7efda9c1f314cde1fd76b15dff4f07625eb3",
+      "modified": false
+    },
+    "internal/atlas/shader.go": {
+      "upstream_sha256": "f6e2ef87a7c93a82354e954bb77fadf951d03a05b240027e0eeae2c29e6c7e96",
+      "retained_sha256": "f6e2ef87a7c93a82354e954bb77fadf951d03a05b240027e0eeae2c29e6c7e96",
+      "modified": false
+    },
+    "internal/buffered/image.go": {
+      "upstream_sha256": "56eaa4825fda13ffc1be24a73760281df4faffc16f82d364155f6cca43809bd9",
+      "retained_sha256": "975e76e9b7a3fac4d8da5e86fc1c1ed63100b56e8aa5ade436ab963d6080c9e2",
+      "modified": true
+    },
+    "internal/buffered/pixelcache.go": {
+      "upstream_sha256": "3915139770b74b0571cc9c7470a7a7d7b025ce834bc1b939268cf03d4bd2c213",
+      "retained_sha256": "3915139770b74b0571cc9c7470a7a7d7b025ce834bc1b939268cf03d4bd2c213",
+      "modified": false
+    },
+    "internal/builtinshader/defs.go": {
+      "upstream_sha256": "ab9a05a1f305c81456d9743b69b9be04fdd0167c40b2d4d30c6176e72040c754",
+      "retained_sha256": "ab9a05a1f305c81456d9743b69b9be04fdd0167c40b2d4d30c6176e72040c754",
+      "modified": false
+    },
+    "internal/builtinshader/gen.go": {
+      "upstream_sha256": "453e54c56dcd729416ebbe50f9e3a83cf187cd4a0fce3e1e8a6fb9f6380e545d",
+      "retained_sha256": "453e54c56dcd729416ebbe50f9e3a83cf187cd4a0fce3e1e8a6fb9f6380e545d",
+      "modified": false
+    },
+    "internal/builtinshader/shader.go": {
+      "upstream_sha256": "c37e473dfc068aa388ce180d730a56ba149aa1ae7ef1dab7939796a7a90e86a2",
+      "retained_sha256": "c37e473dfc068aa388ce180d730a56ba149aa1ae7ef1dab7939796a7a90e86a2",
+      "modified": false
+    },
+    "internal/clock/clock.go": {
+      "upstream_sha256": "3d7e149ade6d8198104c4e0389a4d24c3635221db9f1f480dd2895b85caaa6a4",
+      "retained_sha256": "3d7e149ade6d8198104c4e0389a4d24c3635221db9f1f480dd2895b85caaa6a4",
+      "modified": false
+    },
+    "internal/clock/now.go": {
+      "upstream_sha256": "0f412b1be3f5004bfb9a05d303c386232f5a5c1e6b63c68f5fe85cb8e8880e14",
+      "retained_sha256": "0f412b1be3f5004bfb9a05d303c386232f5a5c1e6b63c68f5fe85cb8e8880e14",
+      "modified": false
+    },
+    "internal/cocoa/api_cocoa_darwin.go": {
+      "upstream_sha256": "86aa77e85c2637206bc318a3acaa3076bfe881cf6eb12c8be044a4674d47dcc2",
+      "retained_sha256": "86aa77e85c2637206bc318a3acaa3076bfe881cf6eb12c8be044a4674d47dcc2",
+      "modified": false
+    },
+    "internal/color/color.go": {
+      "upstream_sha256": "82437a2b37e93b95f9644a90058a186ef3cd7d33a61c406656f591ac76dc1492",
+      "retained_sha256": "82437a2b37e93b95f9644a90058a186ef3cd7d33a61c406656f591ac76dc1492",
+      "modified": false
+    },
+    "internal/colormode/colormode.go": {
+      "upstream_sha256": "cfa9698abf2fba8ddda05974d4d9c6ebe401493b087135a87a0650fbea5a1fee",
+      "retained_sha256": "cfa9698abf2fba8ddda05974d4d9c6ebe401493b087135a87a0650fbea5a1fee",
+      "modified": false
+    },
+    "internal/colormode/colormode_android.go": {
+      "upstream_sha256": "5bfe8360f3a85662ec01f4f0be35533901f3f668b11405489850651b233ef7d9",
+      "retained_sha256": "5bfe8360f3a85662ec01f4f0be35533901f3f668b11405489850651b233ef7d9",
+      "modified": false
+    },
+    "internal/colormode/colormode_console.go": {
+      "upstream_sha256": "58ea40f9618d02f8315198bc023d843acd652e88088b9a3ba66da0bf3f628e63",
+      "retained_sha256": "58ea40f9618d02f8315198bc023d843acd652e88088b9a3ba66da0bf3f628e63",
+      "modified": false
+    },
+    "internal/colormode/colormode_ios.go": {
+      "upstream_sha256": "5bfe8360f3a85662ec01f4f0be35533901f3f668b11405489850651b233ef7d9",
+      "retained_sha256": "5bfe8360f3a85662ec01f4f0be35533901f3f668b11405489850651b233ef7d9",
+      "modified": false
+    },
+    "internal/colormode/colormode_js.go": {
+      "upstream_sha256": "43ffe595355a68d25afda088ae592beef58221402b5f8932027bcd0a03fa3ed9",
+      "retained_sha256": "43ffe595355a68d25afda088ae592beef58221402b5f8932027bcd0a03fa3ed9",
+      "modified": false
+    },
+    "internal/colormode/colormode_linbsd.go": {
+      "upstream_sha256": "8a42e9aa775dd277a3ed572013b5bd797fef4351fb86762d8c5c0f6205e18665",
+      "retained_sha256": "8a42e9aa775dd277a3ed572013b5bd797fef4351fb86762d8c5c0f6205e18665",
+      "modified": false
+    },
+    "internal/colormode/colormode_macos.go": {
+      "upstream_sha256": "030baf752871b0f4e6e04034df08dcc6108452cc99ab98e709443a12aa40bcb3",
+      "retained_sha256": "030baf752871b0f4e6e04034df08dcc6108452cc99ab98e709443a12aa40bcb3",
+      "modified": false
+    },
+    "internal/colormode/colormode_windows.go": {
+      "upstream_sha256": "33477ccf3785127c528ce841d5d42eac7a676a2e13b32153b21a5b3ba4c848e8",
+      "retained_sha256": "33477ccf3785127c528ce841d5d42eac7a676a2e13b32153b21a5b3ba4c848e8",
+      "modified": false
+    },
+    "internal/colormshader/defs.go": {
+      "upstream_sha256": "df8a4c4c432a7fed3ba18abf360053fd773631f160728ab5cddeb4fec235ba3c",
+      "retained_sha256": "df8a4c4c432a7fed3ba18abf360053fd773631f160728ab5cddeb4fec235ba3c",
+      "modified": false
+    },
+    "internal/colormshader/gen.go": {
+      "upstream_sha256": "b309f92506800b3a4e3c4f78f59fcb2a2d8cd566c25a0b97fc55dae6da00a045",
+      "retained_sha256": "b309f92506800b3a4e3c4f78f59fcb2a2d8cd566c25a0b97fc55dae6da00a045",
+      "modified": false
+    },
+    "internal/colormshader/shader.go": {
+      "upstream_sha256": "64d3e7652dfab658e1035362d64d814c747fef693ac66f32684bddba7bc0ae32",
+      "retained_sha256": "64d3e7652dfab658e1035362d64d814c747fef693ac66f32684bddba7bc0ae32",
+      "modified": false
+    },
+    "internal/debug/caller.go": {
+      "upstream_sha256": "3399bb9882b1954d1e94569392ab06d695427b85c84af0c567ca2ffe7f9ffb02",
+      "retained_sha256": "3399bb9882b1954d1e94569392ab06d695427b85c84af0c567ca2ffe7f9ffb02",
+      "modified": false
+    },
+    "internal/debug/debug.go": {
+      "upstream_sha256": "370840b24129b2168f6b3b0d57993dafbcbbbd4a49f27db56785fb4d875f7127",
+      "retained_sha256": "370840b24129b2168f6b3b0d57993dafbcbbbd4a49f27db56785fb4d875f7127",
+      "modified": false
+    },
+    "internal/debug/debug_ebitenginedebug.go": {
+      "upstream_sha256": "f9c9f6c7a7505a1d9b2c69255c5ce694c20433e2b329d624adf4e22345b444e5",
+      "retained_sha256": "f9c9f6c7a7505a1d9b2c69255c5ce694c20433e2b329d624adf4e22345b444e5",
+      "modified": false
+    },
+    "internal/debug/debug_notebitenginedebug.go": {
+      "upstream_sha256": "02967bdf64aef9d70a7c99b0a4e5121e27f859241411a15a12c298a37aecaf74",
+      "retained_sha256": "02967bdf64aef9d70a7c99b0a4e5121e27f859241411a15a12c298a37aecaf74",
+      "modified": false
+    },
+    "internal/exeicon/exeicon_windows.go": {
+      "upstream_sha256": "bcf0678ecb7ec1b4925fc85308dc697d5ad72200616e077045842b51f690d1d8",
+      "retained_sha256": "bcf0678ecb7ec1b4925fc85308dc697d5ad72200616e077045842b51f690d1d8",
+      "modified": false
+    },
+    "internal/fbdev/display_linux.go": {
+      "upstream_sha256": "26c06dbda4e157c9e475c1b1723bbec0e1f07c59bf915a608611aacce67e06c2",
+      "retained_sha256": "26c06dbda4e157c9e475c1b1723bbec0e1f07c59bf915a608611aacce67e06c2",
+      "modified": false
+    },
+    "internal/fbdev/egl_linux.go": {
+      "upstream_sha256": "30e851b892458154d1e3abe2858b1e4f8ce4784b7a87334499e65bef2d8a027c",
+      "retained_sha256": "30e851b892458154d1e3abe2858b1e4f8ce4784b7a87334499e65bef2d8a027c",
+      "modified": false
+    },
+    "internal/file/file_js.go": {
+      "upstream_sha256": "deb1b5c550c7807a7580e3b5d24b77acfd98e810dfa793fba9054176ca074f0e",
+      "retained_sha256": "deb1b5c550c7807a7580e3b5d24b77acfd98e810dfa793fba9054176ca074f0e",
+      "modified": false
+    },
+    "internal/file/file_notjs.go": {
+      "upstream_sha256": "193d5117c40501d3bf829c507251a4a4586afa51f1d7f3a7234e7c501d5e938a",
+      "retained_sha256": "193d5117c40501d3bf829c507251a4a4586afa51f1d7f3a7234e7c501d5e938a",
+      "modified": false
+    },
+    "internal/gamepad/api_cf_darwin.go": {
+      "upstream_sha256": "79cf09b141062689cb912760b9299ea2323b874336d1ef2fe9922213444b7ac9",
+      "retained_sha256": "79cf09b141062689cb912760b9299ea2323b874336d1ef2fe9922213444b7ac9",
+      "modified": false
+    },
+    "internal/gamepad/api_desktop_windows.go": {
+      "upstream_sha256": "b88dd8aa78af77816c61e569a17aae85719fefe8d49b45fc144975d53d079e6e",
+      "retained_sha256": "b88dd8aa78af77816c61e569a17aae85719fefe8d49b45fc144975d53d079e6e",
+      "modified": false
+    },
+    "internal/gamepad/api_gc_darwin.go": {
+      "upstream_sha256": "a49345dd51ae3d78fdb9d1c00b9c3561863f8383a19a9949c3da0bf94210a8c0",
+      "retained_sha256": "a49345dd51ae3d78fdb9d1c00b9c3561863f8383a19a9949c3da0bf94210a8c0",
+      "modified": false
+    },
+    "internal/gamepad/api_iokit_darwin.go": {
+      "upstream_sha256": "251f61e83f455293b77ad7003713b2f42aa63b2c9ab3e31ee937c0865a375f23",
+      "retained_sha256": "251f61e83f455293b77ad7003713b2f42aa63b2c9ab3e31ee937c0865a375f23",
+      "modified": false
+    },
+    "internal/gamepad/api_linux.go": {
+      "upstream_sha256": "499c392e08a9f859d204aabe529f1ca2e2f05e34224e171316df351d6647f612",
+      "retained_sha256": "499c392e08a9f859d204aabe529f1ca2e2f05e34224e171316df351d6647f612",
+      "modified": false
+    },
+    "internal/gamepad/api_xbox_windows.go": {
+      "upstream_sha256": "b885d8d5c73c076516ddb1953c639eff23ddbc90800a6be28f3daf2d481c00d3",
+      "retained_sha256": "b885d8d5c73c076516ddb1953c639eff23ddbc90800a6be28f3daf2d481c00d3",
+      "modified": false
+    },
+    "internal/gamepad/button.go": {
+      "upstream_sha256": "99ae70fb81ec184f353eecf4fdf1f9e19fc3cfcd19fc1ad9201b9531b0333174",
+      "retained_sha256": "99ae70fb81ec184f353eecf4fdf1f9e19fc3cfcd19fc1ad9201b9531b0333174",
+      "modified": false
+    },
+    "internal/gamepad/extern_android.go": {
+      "upstream_sha256": "97c0e383b1ee69f400035ea94b7fd23fe2556fb289d0ec67925a4f2040114b0f",
+      "retained_sha256": "97c0e383b1ee69f400035ea94b7fd23fe2556fb289d0ec67925a4f2040114b0f",
+      "modified": false
+    },
+    "internal/gamepad/gamepad.go": {
+      "upstream_sha256": "770b6ef8ef804169abf0fc941ef58fe89ba2ee3a1195ff9c87ac1864e5e3e700",
+      "retained_sha256": "770b6ef8ef804169abf0fc941ef58fe89ba2ee3a1195ff9c87ac1864e5e3e700",
+      "modified": false
+    },
+    "internal/gamepad/gamepad_android.go": {
+      "upstream_sha256": "fc2cf10a8ee8358af572a2d5750fbf713b73a5caf32739b1a249c20c6aadea11",
+      "retained_sha256": "fc2cf10a8ee8358af572a2d5750fbf713b73a5caf32739b1a249c20c6aadea11",
+      "modified": false
+    },
+    "internal/gamepad/gamepad_darwin.go": {
+      "upstream_sha256": "ec5e7f0d9d20a270d6270d11033b71cdd44f19fb26a6dc33fb469a4e147afb1a",
+      "retained_sha256": "ec5e7f0d9d20a270d6270d11033b71cdd44f19fb26a6dc33fb469a4e147afb1a",
+      "modified": false
+    },
+    "internal/gamepad/gamepad_desktop_windows.go": {
+      "upstream_sha256": "a31dc84632058100cf2e77afcb2b900647f2aafe2090bc1b1b3ca7c633655202",
+      "retained_sha256": "a31dc84632058100cf2e77afcb2b900647f2aafe2090bc1b1b3ca7c633655202",
+      "modified": false
+    },
+    "internal/gamepad/gamepad_gc_darwin.go": {
+      "upstream_sha256": "4ef0824ec8be85b6440afe0c1f2aadb2be8e9415e8821f38b78363e7b1f00bb0",
+      "retained_sha256": "4ef0824ec8be85b6440afe0c1f2aadb2be8e9415e8821f38b78363e7b1f00bb0",
+      "modified": false
+    },
+    "internal/gamepad/gamepad_iokit_darwin.go": {
+      "upstream_sha256": "96bb0fc7c6d5c0820d2e313ab9c793645697a3de328ee17cae163d050df839e4",
+      "retained_sha256": "96bb0fc7c6d5c0820d2e313ab9c793645697a3de328ee17cae163d050df839e4",
+      "modified": false
+    },
+    "internal/gamepad/gamepad_js.go": {
+      "upstream_sha256": "1d56dfbda17f956635abce2adbee136baf61555450ed3a45e13527fff3b74491",
+      "retained_sha256": "1d56dfbda17f956635abce2adbee136baf61555450ed3a45e13527fff3b74491",
+      "modified": false
+    },
+    "internal/gamepad/gamepad_linux.go": {
+      "upstream_sha256": "fef72ecc27cf0487b22cc03ec403b1fed01888e95f7d00deeb212f1527729628",
+      "retained_sha256": "fef72ecc27cf0487b22cc03ec403b1fed01888e95f7d00deeb212f1527729628",
+      "modified": false
+    },
+    "internal/gamepad/gamepad_nintendosdk.cpp": {
+      "upstream_sha256": "fa961763f71631dd811cded1b6ad99679c5e12f15792e313a54194d5451c5dac",
+      "retained_sha256": "fa961763f71631dd811cded1b6ad99679c5e12f15792e313a54194d5451c5dac",
+      "modified": false
+    },
+    "internal/gamepad/gamepad_nintendosdk.go": {
+      "upstream_sha256": "60ff5777522acf49c02fa99c10e63b73f248fb40fe3ecd4b88ccd8fb9f59a65d",
+      "retained_sha256": "60ff5777522acf49c02fa99c10e63b73f248fb40fe3ecd4b88ccd8fb9f59a65d",
+      "modified": false
+    },
+    "internal/gamepad/gamepad_nintendosdk.h": {
+      "upstream_sha256": "4e6d02cbaf4a85f56b54f3ba1afd69e7522c1fc4b2b046f07e85bb445e1faaa0",
+      "retained_sha256": "4e6d02cbaf4a85f56b54f3ba1afd69e7522c1fc4b2b046f07e85bb445e1faaa0",
+      "modified": false
+    },
+    "internal/gamepad/gamepad_null.go": {
+      "upstream_sha256": "2b997dc563099ec90f01b2f42355a883454811da59743ba7bf061cda7fefd2b3",
+      "retained_sha256": "2b997dc563099ec90f01b2f42355a883454811da59743ba7bf061cda7fefd2b3",
+      "modified": false
+    },
+    "internal/gamepad/gamepad_playstation5.cpp": {
+      "upstream_sha256": "3aff5d81f4e5131aecf7431d69fb42429b19251fa5e58b508fee5f3e5ac5f44d",
+      "retained_sha256": "3aff5d81f4e5131aecf7431d69fb42429b19251fa5e58b508fee5f3e5ac5f44d",
+      "modified": false
+    },
+    "internal/gamepad/gamepad_playstation5.go": {
+      "upstream_sha256": "87f055cfd30215d8bf591266e8cee411c8bf796b7abc92f79c56969fb65d50d7",
+      "retained_sha256": "87f055cfd30215d8bf591266e8cee411c8bf796b7abc92f79c56969fb65d50d7",
+      "modified": false
+    },
+    "internal/gamepad/gamepad_playstation5.h": {
+      "upstream_sha256": "b3e855a20e87ac2e1751e6603e4b0a11ea16e114aadbd7303771ad11ecd39ca2",
+      "retained_sha256": "b3e855a20e87ac2e1751e6603e4b0a11ea16e114aadbd7303771ad11ecd39ca2",
+      "modified": false
+    },
+    "internal/gamepad/gamepad_virtual.go": {
+      "upstream_sha256": "dcf409b6571325b278f5bf602da73cc084d38dd527e1e48e7508ee884f1e4e39",
+      "retained_sha256": "dcf409b6571325b278f5bf602da73cc084d38dd527e1e48e7508ee884f1e4e39",
+      "modified": false
+    },
+    "internal/gamepad/gamepad_windows.go": {
+      "upstream_sha256": "748970eeae4a89a2248b8652fbe977fc1dc626cc5db1d36a33444fe366d68903",
+      "retained_sha256": "748970eeae4a89a2248b8652fbe977fc1dc626cc5db1d36a33444fe366d68903",
+      "modified": false
+    },
+    "internal/gamepad/gamepad_xbox_windows.go": {
+      "upstream_sha256": "c47cbbae809b9b39768aaf55be5f3a89fd0dcd4d05e133d40869fdd4d932ea8b",
+      "retained_sha256": "c47cbbae809b9b39768aaf55be5f3a89fd0dcd4d05e133d40869fdd4d932ea8b",
+      "modified": false
+    },
+    "internal/gamepad/haptics_gc_darwin.go": {
+      "upstream_sha256": "d3bc69111dbce85631a46170212c45e760735e79a156705172d5a984bf298f1e",
+      "retained_sha256": "d3bc69111dbce85631a46170212c45e760735e79a156705172d5a984bf298f1e",
+      "modified": false
+    },
+    "internal/gamepaddb/button.go": {
+      "upstream_sha256": "8bdc702b9df585f6c78d0a249c77896568c5818d3fe4cb4a4bff7e94fe3dec02",
+      "retained_sha256": "8bdc702b9df585f6c78d0a249c77896568c5818d3fe4cb4a4bff7e94fe3dec02",
+      "modified": false
+    },
+    "internal/gamepaddb/db_android.go": {
+      "upstream_sha256": "596426022830f310f95564f13c1e5de3c03ffdce2e85f56492525cf16a446efd",
+      "retained_sha256": "596426022830f310f95564f13c1e5de3c03ffdce2e85f56492525cf16a446efd",
+      "modified": false
+    },
+    "internal/gamepaddb/db_gc_darwin.go": {
+      "upstream_sha256": "7c8a96e81ebf178425a24c623068d3574eddaa142286fa40c58099a63638066e",
+      "retained_sha256": "7c8a96e81ebf178425a24c623068d3574eddaa142286fa40c58099a63638066e",
+      "modified": false
+    },
+    "internal/gamepaddb/db_iokit_darwin.go": {
+      "upstream_sha256": "111f7fed330d4fcba86ddae08bdd7ce1909f488a5da2dc36d7a279426a94fd4a",
+      "retained_sha256": "111f7fed330d4fcba86ddae08bdd7ce1909f488a5da2dc36d7a279426a94fd4a",
+      "modified": false
+    },
+    "internal/gamepaddb/db_linbsd.go": {
+      "upstream_sha256": "315e74c40a593963b499f93a4f4242f98a799499e96df4fb788b162f8b0754c0",
+      "retained_sha256": "315e74c40a593963b499f93a4f4242f98a799499e96df4fb788b162f8b0754c0",
+      "modified": false
+    },
+    "internal/gamepaddb/db_windows.go": {
+      "upstream_sha256": "12086b3b05018f04bbfa03c35f71853e35099cf5a0ccfc03367274cbee5e0f77",
+      "retained_sha256": "4a2d7bfab006b64a21af00a2fd35de017899544c82f33b59df14021dfc1e4fa4",
+      "modified": true
+    },
+    "internal/gamepaddb/gamecontrollerdb.txt": {
+      "upstream_sha256": "1ea1994ca65eac57bc4a1c28e7c52c5acdbb9fac810038ae35bd03a3b9edcddd",
+      "retained_sha256": "1ea1994ca65eac57bc4a1c28e7c52c5acdbb9fac810038ae35bd03a3b9edcddd",
+      "modified": false
+    },
+    "internal/gamepaddb/gamecontrollerdb_android.txt": {
+      "upstream_sha256": "6c027c69b6cd509d2fb45b0caccc2878625a993c2d2720def3513e10a6431d17",
+      "retained_sha256": "6c027c69b6cd509d2fb45b0caccc2878625a993c2d2720def3513e10a6431d17",
+      "modified": false
+    },
+    "internal/gamepaddb/gamecontrollerdb_gc_darwin.txt": {
+      "upstream_sha256": "ca6151e8c3b95b49f9a95ee7340740839904a6073636579615491a82322c096d",
+      "retained_sha256": "ca6151e8c3b95b49f9a95ee7340740839904a6073636579615491a82322c096d",
+      "modified": false
+    },
+    "internal/gamepaddb/gamecontrollerdb_iokit_darwin.txt": {
+      "upstream_sha256": "0855c0efe5d200d9748aa6be45f9e75ecb1c0d68de041a7e18847cdbfd0e200c",
+      "retained_sha256": "0855c0efe5d200d9748aa6be45f9e75ecb1c0d68de041a7e18847cdbfd0e200c",
+      "modified": false
+    },
+    "internal/gamepaddb/gamecontrollerdb_linbsd.txt": {
+      "upstream_sha256": "69cccc4fa956c0d8e77c5c673325b339e195ab1cf7bcf0575d00176bae1dd8a6",
+      "retained_sha256": "69cccc4fa956c0d8e77c5c673325b339e195ab1cf7bcf0575d00176bae1dd8a6",
+      "modified": false
+    },
+    "internal/gamepaddb/gamecontrollerdb_windows.txt": {
+      "upstream_sha256": "bd81db876edef6e9a1fc07d3c2021d3d23a0e3aab8d4bea4dc7853681fd29703",
+      "retained_sha256": "bd81db876edef6e9a1fc07d3c2021d3d23a0e3aab8d4bea4dc7853681fd29703",
+      "modified": false
+    },
+    "internal/gamepaddb/gamepaddb.go": {
+      "upstream_sha256": "77dfedfb93c5421a8fd7bb0aad0527a255ea060755cb432afb650a88337c1aeb",
+      "retained_sha256": "da0f0e000e9e9ee18a9c469819fbe8d0ae9a98148cd0c4d7dc84a654eb7bc5f7",
+      "modified": true
+    },
+    "internal/gamepaddb/gen.go": {
+      "upstream_sha256": "7f83294db124583d8a32320e2ce40f99b51580a8cb14df2d316565cf7c3aae0f",
+      "retained_sha256": "7f83294db124583d8a32320e2ce40f99b51580a8cb14df2d316565cf7c3aae0f",
+      "modified": false
+    },
+    "internal/gamepaddb/sdl.go": {
+      "upstream_sha256": "129df683a8bd2c64edb1629dc1e9338961a292e93d8d1133a03f3978cff3afeb",
+      "retained_sha256": "129df683a8bd2c64edb1629dc1e9338961a292e93d8d1133a03f3978cff3afeb",
+      "modified": false
+    },
+    "internal/glfw/api_darwin.go": {
+      "upstream_sha256": "f0e402856a954b18cf94dcceebc106a1337b8024c5d3560229597bbffdbae97f",
+      "retained_sha256": "f0e402856a954b18cf94dcceebc106a1337b8024c5d3560229597bbffdbae97f",
+      "modified": false
+    },
+    "internal/glfw/api_windows.go": {
+      "upstream_sha256": "bbbc2d047dbd1515da8ec58b6730322b40883aa537e876ebb6aeb7a1601c8501",
+      "retained_sha256": "371bc86083d689f421053e717940ad473b616826d6f4ab8757246936566d580e",
+      "modified": true
+    },
+    "internal/glfw/cocoa_init_darwin.go": {
+      "upstream_sha256": "5e82efbc2bbc0f4595642ec930314d157146b1f74ed3cb9f13d09fa3e6da49d2",
+      "retained_sha256": "5e82efbc2bbc0f4595642ec930314d157146b1f74ed3cb9f13d09fa3e6da49d2",
+      "modified": false
+    },
+    "internal/glfw/cocoa_monitor_darwin.go": {
+      "upstream_sha256": "f2bb6476199bfae5dc5ec507eb81aff701f078956b664bcde89e8b87aabb7f83",
+      "retained_sha256": "f2bb6476199bfae5dc5ec507eb81aff701f078956b664bcde89e8b87aabb7f83",
+      "modified": false
+    },
+    "internal/glfw/cocoa_platform_darwin.go": {
+      "upstream_sha256": "d5e151ecc05028698d3e48015aac26ee6fa2f99d414bf2c32394df8ce71c162d",
+      "retained_sha256": "d5e151ecc05028698d3e48015aac26ee6fa2f99d414bf2c32394df8ce71c162d",
+      "modified": false
+    },
+    "internal/glfw/cocoa_time_darwin.go": {
+      "upstream_sha256": "fde907df034013fec1a5daf06699350e554effee2fe3453cc748040174f63e80",
+      "retained_sha256": "fde907df034013fec1a5daf06699350e554effee2fe3453cc748040174f63e80",
+      "modified": false
+    },
+    "internal/glfw/cocoa_window_darwin.go": {
+      "upstream_sha256": "7122b211704b0b86426ef4dbda9ede565b953c22828cf9e5ae298e11252db443",
+      "retained_sha256": "7122b211704b0b86426ef4dbda9ede565b953c22828cf9e5ae298e11252db443",
+      "modified": false
+    },
+    "internal/glfw/const.go": {
+      "upstream_sha256": "23e7b725dc917df5e77aded40f67f0c0ee0342fb8e1a37b5edf9a8bf2132a0a7",
+      "retained_sha256": "73153845b4ff3d693e4c31893d5c1e76e8c7d60e619aa253dd45647df072131b",
+      "modified": true
+    },
+    "internal/glfw/context.go": {
+      "upstream_sha256": "aa8037a83fe8219714918ddda145d61f974d49c508b18a533e6519176021094b",
+      "retained_sha256": "aa8037a83fe8219714918ddda145d61f974d49c508b18a533e6519176021094b",
+      "modified": false
+    },
+    "internal/glfw/egl_context_linbsd.go": {
+      "upstream_sha256": "69a21a6594cf88eae21cc5890af80ebc2001554465c65cc31af4108b4385231d",
+      "retained_sha256": "69a21a6594cf88eae21cc5890af80ebc2001554465c65cc31af4108b4385231d",
+      "modified": false
+    },
+    "internal/glfw/error_darwin.go": {
+      "upstream_sha256": "e8f7ba083b15a86647d28a27889c670eadcd45e6729e18af7cfad8397b4e30e1",
+      "retained_sha256": "e8f7ba083b15a86647d28a27889c670eadcd45e6729e18af7cfad8397b4e30e1",
+      "modified": false
+    },
+    "internal/glfw/glfw3.go": {
+      "upstream_sha256": "76871a636178f1d5e3afc59396e60bf731a8c14017e6bb451a2581c935e2427c",
+      "retained_sha256": "76871a636178f1d5e3afc59396e60bf731a8c14017e6bb451a2581c935e2427c",
+      "modified": false
+    },
+    "internal/glfw/glx_context_linbsd.go": {
+      "upstream_sha256": "7f22ca7ea6a9a6124213998dfdb825c3382bcf890f4f274d3e3eda896bd028ef",
+      "retained_sha256": "7f22ca7ea6a9a6124213998dfdb825c3382bcf890f4f274d3e3eda896bd028ef",
+      "modified": false
+    },
+    "internal/glfw/init.go": {
+      "upstream_sha256": "93df85fef7ae799e4f9fed193b498ffb5d092ce485ecf31c3eaa3ede299fc72f",
+      "retained_sha256": "93df85fef7ae799e4f9fed193b498ffb5d092ce485ecf31c3eaa3ede299fc72f",
+      "modified": false
+    },
+    "internal/glfw/init_darwin.go": {
+      "upstream_sha256": "367e531ca59a8ee61d1e4d5058572e1da2584a3aeab12cfe86aa103337a76f91",
+      "retained_sha256": "367e531ca59a8ee61d1e4d5058572e1da2584a3aeab12cfe86aa103337a76f91",
+      "modified": false
+    },
+    "internal/glfw/init_linbsd.go": {
+      "upstream_sha256": "961c7d7bf2ad7d0818235884151d4ccf3d71ba12122476fb1f4bd23d430a4d18",
+      "retained_sha256": "961c7d7bf2ad7d0818235884151d4ccf3d71ba12122476fb1f4bd23d430a4d18",
+      "modified": false
+    },
+    "internal/glfw/input.go": {
+      "upstream_sha256": "7c477b984ef386c92ad67455ed971ca36a037f1279b0abc0d363e615ae71b5be",
+      "retained_sha256": "7c477b984ef386c92ad67455ed971ca36a037f1279b0abc0d363e615ae71b5be",
+      "modified": false
+    },
+    "internal/glfw/internal.go": {
+      "upstream_sha256": "1392f84399f0bb3d4c845e06a896716335f5ed33be0157a9f7f4f5eff8a572cf",
+      "retained_sha256": "93f5964713c6ef6e614a4927e61d3e552c35b67f68579dac60ff5764e451024f",
+      "modified": true
+    },
+    "internal/glfw/keys.go": {
+      "upstream_sha256": "a602dbd96bb37c4d52c09e28edb68a8bd56d09493fd48a1d294f7236f5c89e16",
+      "retained_sha256": "a602dbd96bb37c4d52c09e28edb68a8bd56d09493fd48a1d294f7236f5c89e16",
+      "modified": false
+    },
+    "internal/glfw/monitor.go": {
+      "upstream_sha256": "72872277b31ba5272822cd2ec47303333ae88f8d63be5eec66c67bcf0b8e22c7",
+      "retained_sha256": "72872277b31ba5272822cd2ec47303333ae88f8d63be5eec66c67bcf0b8e22c7",
+      "modified": false
+    },
+    "internal/glfw/native_darwin.go": {
+      "upstream_sha256": "6889466ded7629331be9d2c286124fc2a5eea5c4095127ac3c6a304f0c0c2e38",
+      "retained_sha256": "6889466ded7629331be9d2c286124fc2a5eea5c4095127ac3c6a304f0c0c2e38",
+      "modified": false
+    },
+    "internal/glfw/native_x11_linbsd.go": {
+      "upstream_sha256": "c042e93014184a771692615fd2f296026d38ae9acfc090f58b5ecd23023d9d54",
+      "retained_sha256": "c042e93014184a771692615fd2f296026d38ae9acfc090f58b5ecd23023d9d54",
+      "modified": false
+    },
+    "internal/glfw/nsgl_context_darwin.go": {
+      "upstream_sha256": "162381961a000d90c1e08d10015558be7fdc4e94f199023009eeb1476fdfa5d2",
+      "retained_sha256": "162381961a000d90c1e08d10015558be7fdc4e94f199023009eeb1476fdfa5d2",
+      "modified": false
+    },
+    "internal/glfw/wgl_context_windows.go": {
+      "upstream_sha256": "63e8b7dffc15b0c960ed8ae33bb248334681f86912b694cf5a4609e2d191c432",
+      "retained_sha256": "63e8b7dffc15b0c960ed8ae33bb248334681f86912b694cf5a4609e2d191c432",
+      "modified": false
+    },
+    "internal/glfw/win32_init_windows.go": {
+      "upstream_sha256": "1c3113ded0201f37360c74164364a3c5ec5a30850a5636652a270d6b2898ad4e",
+      "retained_sha256": "1c3113ded0201f37360c74164364a3c5ec5a30850a5636652a270d6b2898ad4e",
+      "modified": false
+    },
+    "internal/glfw/win32_monitor_windows.go": {
+      "upstream_sha256": "2fe9835ac472de31c8a76e911ea3269d849058a7a66b0b02db9fd08974b8df87",
+      "retained_sha256": "2fe9835ac472de31c8a76e911ea3269d849058a7a66b0b02db9fd08974b8df87",
+      "modified": false
+    },
+    "internal/glfw/win32_platform_windows.go": {
+      "upstream_sha256": "3ad4d1a575f5e01bfdf50824ca4e5472d2114954d072ee3cd92f626fa0d6463b",
+      "retained_sha256": "3ad4d1a575f5e01bfdf50824ca4e5472d2114954d072ee3cd92f626fa0d6463b",
+      "modified": false
+    },
+    "internal/glfw/win32_window_windows.go": {
+      "upstream_sha256": "2a0745c2b6ee98683b933cf54f70864bc7834c7de60aaf14abaff3d553ba0ebf",
+      "retained_sha256": "bbde38dbc4fac00850e9c0fdf314c5f3fc35b14e7879b901651fcbba4226aad9",
+      "modified": true
+    },
+    "internal/glfw/window.go": {
+      "upstream_sha256": "065c50bbfacf11af2830fa8bf65fea17a77b8c833b2a767e37da5423ba4145dd",
+      "retained_sha256": "435daaab5589a85d884db77098dd357c453ad470cc50d7514414b46469c4bd41",
+      "modified": true
+    },
+    "internal/glfw/x11_api_linbsd.go": {
+      "upstream_sha256": "a96e8d6d87cbb82eeef6263c2d5929c58a4bcd55b97235e41fe87230671a65d9",
+      "retained_sha256": "a96e8d6d87cbb82eeef6263c2d5929c58a4bcd55b97235e41fe87230671a65d9",
+      "modified": false
+    },
+    "internal/glfw/x11_consts_linbsd.go": {
+      "upstream_sha256": "92e43d2ef27a655defe085d4d2ce393f67d3633e1118cf268006f793db6700ab",
+      "retained_sha256": "92e43d2ef27a655defe085d4d2ce393f67d3633e1118cf268006f793db6700ab",
+      "modified": false
+    },
+    "internal/glfw/x11_ime_linbsd.go": {
+      "upstream_sha256": "d1f017fbeb8792c216d71e4e03388676919af289c7eb82d700f2a40bb45a0bb1",
+      "retained_sha256": "d1f017fbeb8792c216d71e4e03388676919af289c7eb82d700f2a40bb45a0bb1",
+      "modified": false
+    },
+    "internal/glfw/x11_init_linbsd.go": {
+      "upstream_sha256": "33eb53d369d0ca71051f3ea4c04246ddee4ee9c49dabbbc989d50fc6aa0a4717",
+      "retained_sha256": "33eb53d369d0ca71051f3ea4c04246ddee4ee9c49dabbbc989d50fc6aa0a4717",
+      "modified": false
+    },
+    "internal/glfw/x11_monitor_linbsd.go": {
+      "upstream_sha256": "5cbbc81f778ffcbe1b2224338b1ee6cc78e22f645ecfd4b007e7b646ba2da6c8",
+      "retained_sha256": "5cbbc81f778ffcbe1b2224338b1ee6cc78e22f645ecfd4b007e7b646ba2da6c8",
+      "modified": false
+    },
+    "internal/glfw/x11_platform_linbsd.go": {
+      "upstream_sha256": "c5cc510ceb757a79b48d8e68ccbf3b6294c71ef205086893b8f8d8c606a33374",
+      "retained_sha256": "c5cc510ceb757a79b48d8e68ccbf3b6294c71ef205086893b8f8d8c606a33374",
+      "modified": false
+    },
+    "internal/glfw/x11_types_linbsd.go": {
+      "upstream_sha256": "14b5255675a3124b808929653379f531a3d63034f59b398dd7e4a89e626d9945",
+      "retained_sha256": "14b5255675a3124b808929653379f531a3d63034f59b398dd7e4a89e626d9945",
+      "modified": false
+    },
+    "internal/glfw/x11_window_linbsd.go": {
+      "upstream_sha256": "3e5b2c65d6d40a4b105373aebe187a4a2746bd582b22f86465d0972bfea4d13e",
+      "retained_sha256": "3e5b2c65d6d40a4b105373aebe187a4a2746bd582b22f86465d0972bfea4d13e",
+      "modified": false
+    },
+    "internal/glfw/xkb_unicode_linbsd.go": {
+      "upstream_sha256": "942cab24a8e6dcd4e56e839c7888aa02ae07ba1b4868e20b1cb364098c21ca4c",
+      "retained_sha256": "942cab24a8e6dcd4e56e839c7888aa02ae07ba1b4868e20b1cb364098c21ca4c",
+      "modified": false
+    },
+    "internal/glfw/xlibcheck_linbsd.go": {
+      "upstream_sha256": "6087ab339467d5b6b28a0e6d4aab6e2220407bcec37d2e016d1283a34f9bd013",
+      "retained_sha256": "6087ab339467d5b6b28a0e6d4aab6e2220407bcec37d2e016d1283a34f9bd013",
+      "modified": false
+    },
+    "internal/graphics/bytes.go": {
+      "upstream_sha256": "2ec4fd91be03d65ac528cbeb4c8a9f404d80a403e0bd0cf637b74ad55e7f60dc",
+      "retained_sha256": "7bac6d3395b9f0c79efc495b71c084d610cdecf34661ddd4caadb88216c85704",
+      "modified": true
+    },
+    "internal/graphics/math.go": {
+      "upstream_sha256": "bebb2d835d1780d40762d47bc8c4bec128b66550cbdb89f62d65a6e51d01dd05",
+      "retained_sha256": "d4bdf117eef9033a1cba4bc71b82de18f45cdc2bbd786eeb651074e71c139f0d",
+      "modified": true
+    },
+    "internal/graphics/shader.go": {
+      "upstream_sha256": "7edded0133e4f78df63dbdae9ef43105a7ba03143eafd5d264ed6d693a704918",
+      "retained_sha256": "7edded0133e4f78df63dbdae9ef43105a7ba03143eafd5d264ed6d693a704918",
+      "modified": false
+    },
+    "internal/graphics/vertex.go": {
+      "upstream_sha256": "148636213214a368a42f5b058b20ffe0e1d82f67d8a7e7071375187ac7e0e652",
+      "retained_sha256": "148636213214a368a42f5b058b20ffe0e1d82f67d8a7e7071375187ac7e0e652",
+      "modified": false
+    },
+    "internal/graphicscommand/command.go": {
+      "upstream_sha256": "3927fb6c68385f44e426fc1b0bd61502bd4044adeae625387381254b88a4621c",
+      "retained_sha256": "1e0c5b67b9bbd5c74b47e315ef93ec91532405221867d0a374ada2195eabc9f7",
+      "modified": true
+    },
+    "internal/graphicscommand/commandqueue.go": {
+      "upstream_sha256": "002488eca2a5d7a9ab7fefd0a38694e0ef12980bbe25e305b3505cad34329165",
+      "retained_sha256": "e9823e026f80ffaa753250c17a851da917de370734c2c518130948cf8c7591e0",
+      "modified": true
+    },
+    "internal/graphicscommand/doc.go": {
+      "upstream_sha256": "3501edeeb3a20d29d301d9a32d6eb9c290db965195dc33e32cf73b317589a8db",
+      "retained_sha256": "3501edeeb3a20d29d301d9a32d6eb9c290db965195dc33e32cf73b317589a8db",
+      "modified": false
+    },
+    "internal/graphicscommand/image.go": {
+      "upstream_sha256": "cea44bb60cc2a81e3fb99e5c9ebd798864bae97164f9761b1641365660e2837c",
+      "retained_sha256": "278b68f9679cbae7dddb8632a49f46fac04aa293e7481776166362c20023ead2",
+      "modified": true
+    },
+    "internal/graphicscommand/image_js.go": {
+      "upstream_sha256": "cc4b98f57f47ce6ae95cf42ee43337067834ce9f6810437b8a7af4ff69873359",
+      "retained_sha256": "cc4b98f57f47ce6ae95cf42ee43337067834ce9f6810437b8a7af4ff69873359",
+      "modified": false
+    },
+    "internal/graphicscommand/image_notjs.go": {
+      "upstream_sha256": "9b335b5b2a952d5963037537931311326324afb09ea5b5697f698b7543e69a07",
+      "retained_sha256": "9b335b5b2a952d5963037537931311326324afb09ea5b5697f698b7543e69a07",
+      "modified": false
+    },
+    "internal/graphicscommand/shader.go": {
+      "upstream_sha256": "dc9cc6c506b2fef88c37b5d958ab10ccc2f11a083689d89fe416ef90508aaa7d",
+      "retained_sha256": "b474608854d1eabb51f179c6bcbe905809932fa2e296b7a8df1f221ecabd8aa8",
+      "modified": true
+    },
+    "internal/graphicscommand/thread.go": {
+      "upstream_sha256": "a3ba276942f78e0c30ce526563d934be24781b98594be3c5add0460e54ceee9f",
+      "retained_sha256": "37289096ded711ea3fc79e481729bdf93426926cb105c1a62bff3d85e14c8876",
+      "modified": true
+    },
+    "internal/graphicsdriver/blend.go": {
+      "upstream_sha256": "cdcd49a8018798e59965cd1d2c9aff3c97d882bb8dd952a92e37effaa6569540",
+      "retained_sha256": "cdcd49a8018798e59965cd1d2c9aff3c97d882bb8dd952a92e37effaa6569540",
+      "modified": false
+    },
+    "internal/graphicsdriver/directx/api_32bit_windows.go": {
+      "upstream_sha256": "136437fb8beaee6f20a34a79c2ef0d24037497d4733f254d88ba6b809b59a862",
+      "retained_sha256": "136437fb8beaee6f20a34a79c2ef0d24037497d4733f254d88ba6b809b59a862",
+      "modified": false
+    },
+    "internal/graphicsdriver/directx/api_64bit_windows.go": {
+      "upstream_sha256": "0e58892b78880ee37a70944e475cc4a040272388382ae46717ec275db9d65217",
+      "retained_sha256": "0e58892b78880ee37a70944e475cc4a040272388382ae46717ec275db9d65217",
+      "modified": false
+    },
+    "internal/graphicsdriver/directx/api_microsoftgdk_windows.go": {
+      "upstream_sha256": "c95d898a1c7188a33968641d68135ca1bb02eb8841d66e5a61b4528ecf7ebbc9",
+      "retained_sha256": "c95d898a1c7188a33968641d68135ca1bb02eb8841d66e5a61b4528ecf7ebbc9",
+      "modified": false
+    },
+    "internal/graphicsdriver/directx/api_notmicrosoftgdk_windows.go": {
+      "upstream_sha256": "e0987c62efd2ab849433aabc986e059f5b0d9cf0ad3629f53e78b032cb4bbd9d",
+      "retained_sha256": "e0987c62efd2ab849433aabc986e059f5b0d9cf0ad3629f53e78b032cb4bbd9d",
+      "modified": false
+    },
+    "internal/graphicsdriver/directx/api_windows.go": {
+      "upstream_sha256": "62fa7197619035a2d54f483bf4be838e522fb0d5f5bc28a86557805b6da24c6c",
+      "retained_sha256": "62fa7197619035a2d54f483bf4be838e522fb0d5f5bc28a86557805b6da24c6c",
+      "modified": false
+    },
+    "internal/graphicsdriver/directx/d3d11_windows.go": {
+      "upstream_sha256": "38be02eb33aac07242ce7ac126363444ab214cec8142d8741e3fd772a75cf174",
+      "retained_sha256": "38be02eb33aac07242ce7ac126363444ab214cec8142d8741e3fd772a75cf174",
+      "modified": false
+    },
+    "internal/graphicsdriver/directx/d3d12_windows.go": {
+      "upstream_sha256": "f70af14ade484a460a22ec7643bc09b78d1d08ea0362f62c23fdc5fdafd740d0",
+      "retained_sha256": "f70af14ade484a460a22ec7643bc09b78d1d08ea0362f62c23fdc5fdafd740d0",
+      "modified": false
+    },
+    "internal/graphicsdriver/directx/d3d_windows.go": {
+      "upstream_sha256": "7149deed534ec8cf18bf51d3efd4fdcaf893b76f6d7a48244663226a0907fda2",
+      "retained_sha256": "7149deed534ec8cf18bf51d3efd4fdcaf893b76f6d7a48244663226a0907fda2",
+      "modified": false
+    },
+    "internal/graphicsdriver/directx/dcomp_windows.go": {
+      "upstream_sha256": "f822be90df9bbb984f718f3b119e9c849956f155f7962de248625e08470162f2",
+      "retained_sha256": "f822be90df9bbb984f718f3b119e9c849956f155f7962de248625e08470162f2",
+      "modified": false
+    },
+    "internal/graphicsdriver/directx/dred12_windows.go": {
+      "upstream_sha256": "53b19e479d05b04114fd5214d10faf30adfd7ea1b3a55f50ff1d4128231eddb8",
+      "retained_sha256": "53b19e479d05b04114fd5214d10faf30adfd7ea1b3a55f50ff1d4128231eddb8",
+      "modified": false
+    },
+    "internal/graphicsdriver/directx/dxgi_windows.go": {
+      "upstream_sha256": "e6d8cf3298440715068961e6f68cf723dbfa072a5933473dfcf9e7c5f30acc4f",
+      "retained_sha256": "e6d8cf3298440715068961e6f68cf723dbfa072a5933473dfcf9e7c5f30acc4f",
+      "modified": false
+    },
+    "internal/graphicsdriver/directx/graphics11_windows.go": {
+      "upstream_sha256": "380c9894599b587f265a4f45850acadc1255d226402e6eda70deabc70f43db38",
+      "retained_sha256": "380c9894599b587f265a4f45850acadc1255d226402e6eda70deabc70f43db38",
+      "modified": false
+    },
+    "internal/graphicsdriver/directx/graphics12_windows.go": {
+      "upstream_sha256": "16c57c943dc0db35d382d9f609e4f2bd9bd67ce14b9ffe009feb43f25b37ab09",
+      "retained_sha256": "16c57c943dc0db35d382d9f609e4f2bd9bd67ce14b9ffe009feb43f25b37ab09",
+      "modified": false
+    },
+    "internal/graphicsdriver/directx/graphics_windows.go": {
+      "upstream_sha256": "fe8603874c8d6a0dcd6163421d6583a3d2036fd2b219605e0eb25debe2b4c8a7",
+      "retained_sha256": "fe8603874c8d6a0dcd6163421d6583a3d2036fd2b219605e0eb25debe2b4c8a7",
+      "modified": false
+    },
+    "internal/graphicsdriver/directx/image11_windows.go": {
+      "upstream_sha256": "17abf06f041ff5c656efb6960dde680e0af2d5701a5df586310ef1feb209e26c",
+      "retained_sha256": "17abf06f041ff5c656efb6960dde680e0af2d5701a5df586310ef1feb209e26c",
+      "modified": false
+    },
+    "internal/graphicsdriver/directx/image12_windows.go": {
+      "upstream_sha256": "1d98897afff17bd60844a24d5bcd03aef04cfbc6d42962efb18b1f443fc1653c",
+      "retained_sha256": "1d98897afff17bd60844a24d5bcd03aef04cfbc6d42962efb18b1f443fc1653c",
+      "modified": false
+    },
+    "internal/graphicsdriver/directx/pipeline12_windows.go": {
+      "upstream_sha256": "eef1f196357f221f8637d42e07df1856447d7afa7bb8afde5eadcbf77ba786ce",
+      "retained_sha256": "eef1f196357f221f8637d42e07df1856447d7afa7bb8afde5eadcbf77ba786ce",
+      "modified": false
+    },
+    "internal/graphicsdriver/directx/shader11_windows.go": {
+      "upstream_sha256": "986a3956def817218ef5dd7682a0c433697d8ce8cc00ee7426e5fd9a4fcca43b",
+      "retained_sha256": "986a3956def817218ef5dd7682a0c433697d8ce8cc00ee7426e5fd9a4fcca43b",
+      "modified": false
+    },
+    "internal/graphicsdriver/directx/shader12_windows.go": {
+      "upstream_sha256": "b9e2b3595654019951bf5dd7ebb8228c290eafc984b27b45b84c3197f1d0a461",
+      "retained_sha256": "b9e2b3595654019951bf5dd7ebb8228c290eafc984b27b45b84c3197f1d0a461",
+      "modified": false
+    },
+    "internal/graphicsdriver/directx/shader_windows.go": {
+      "upstream_sha256": "bad7e16fb7faea855d81045658c46427849bc90df271f6bb0a1bdd2d102d43ac",
+      "retained_sha256": "bad7e16fb7faea855d81045658c46427849bc90df271f6bb0a1bdd2d102d43ac",
+      "modified": false
+    },
+    "internal/graphicsdriver/graphics.go": {
+      "upstream_sha256": "aad38b6ccc3e1c37f0514bdda75867436cd8b198d32daf5e6fb9a6777347b46d",
+      "retained_sha256": "aad38b6ccc3e1c37f0514bdda75867436cd8b198d32daf5e6fb9a6777347b46d",
+      "modified": false
+    },
+    "internal/graphicsdriver/metal/ca/ca_darwin.go": {
+      "upstream_sha256": "ae890e8ebc4c78986418c175bf27d79f1fc0eaa251e272f5485498b74ea052ad",
+      "retained_sha256": "ae890e8ebc4c78986418c175bf27d79f1fc0eaa251e272f5485498b74ea052ad",
+      "modified": false
+    },
+    "internal/graphicsdriver/metal/displaylink_macos.go": {
+      "upstream_sha256": "decd7655c37607af1dffb6ab5191128cc87177f93bf0e49459c121e4abf3dc6d",
+      "retained_sha256": "decd7655c37607af1dffb6ab5191128cc87177f93bf0e49459c121e4abf3dc6d",
+      "modified": false
+    },
+    "internal/graphicsdriver/metal/graphics_darwin.go": {
+      "upstream_sha256": "a675afe5bbdffb686b94e64aca74dcebc26166a32c5bcd7e84caaa7fee1d1336",
+      "retained_sha256": "a675afe5bbdffb686b94e64aca74dcebc26166a32c5bcd7e84caaa7fee1d1336",
+      "modified": false
+    },
+    "internal/graphicsdriver/metal/mtl/dispatch_darwin.go": {
+      "upstream_sha256": "f3b0dd03d889a8ab3fdbcf6e90ac8afa380a803901ddca2757f332d055f78d03",
+      "retained_sha256": "f3b0dd03d889a8ab3fdbcf6e90ac8afa380a803901ddca2757f332d055f78d03",
+      "modified": false
+    },
+    "internal/graphicsdriver/metal/mtl/mtl_darwin.go": {
+      "upstream_sha256": "339317e0f4ae79f224c24eb8ef144eee493dbd4915f2501b34f8ef7f524179ce",
+      "retained_sha256": "339317e0f4ae79f224c24eb8ef144eee493dbd4915f2501b34f8ef7f524179ce",
+      "modified": false
+    },
+    "internal/graphicsdriver/metal/README.md": {
+      "upstream_sha256": "16f871f007f4027eba5275967ec0587bbf9a002ab42a033f8c629d91f8f2b94d",
+      "retained_sha256": "16f871f007f4027eba5275967ec0587bbf9a002ab42a033f8c629d91f8f2b94d",
+      "modified": false
+    },
+    "internal/graphicsdriver/metal/shader_darwin.go": {
+      "upstream_sha256": "849b5aaaaa893664b8c064ec537a98ab17c96e2c405fe91c2a7419b376f2db0c",
+      "retained_sha256": "849b5aaaaa893664b8c064ec537a98ab17c96e2c405fe91c2a7419b376f2db0c",
+      "modified": false
+    },
+    "internal/graphicsdriver/metal/shader_ios.go": {
+      "upstream_sha256": "c1c4529d52afc076f74e005f808cba4da0b7b76e5a87baefa13f39fe56c73ca9",
+      "retained_sha256": "c1c4529d52afc076f74e005f808cba4da0b7b76e5a87baefa13f39fe56c73ca9",
+      "modified": false
+    },
+    "internal/graphicsdriver/metal/shader_macos.go": {
+      "upstream_sha256": "3101559c165e76afdaaaf98f6420c7d1f835f1d0600a7d2c081111e18c4d6a6a",
+      "retained_sha256": "3101559c165e76afdaaaf98f6420c7d1f835f1d0600a7d2c081111e18c4d6a6a",
+      "modified": false
+    },
+    "internal/graphicsdriver/metal/view_darwin.go": {
+      "upstream_sha256": "4a27131e412d2fb7e1642376588e847dd8f54611b11bf9efc4a7496da3c8144b",
+      "retained_sha256": "4a27131e412d2fb7e1642376588e847dd8f54611b11bf9efc4a7496da3c8144b",
+      "modified": false
+    },
+    "internal/graphicsdriver/metal/view_ios.go": {
+      "upstream_sha256": "bc8290189234c4b37029e7cdae95f9c851efbad6df4237ce1c0abec3f03eec99",
+      "retained_sha256": "bc8290189234c4b37029e7cdae95f9c851efbad6df4237ce1c0abec3f03eec99",
+      "modified": false
+    },
+    "internal/graphicsdriver/metal/view_macos.go": {
+      "upstream_sha256": "bae004f97f8dc72184b18bd7a75593bbe1d3e9162420ebc14e8ea7c8e46164ff",
+      "retained_sha256": "bae004f97f8dc72184b18bd7a75593bbe1d3e9162420ebc14e8ea7c8e46164ff",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/context.go": {
+      "upstream_sha256": "9745ea85ecd102a88a5e21cff7e7b2a276c81f8d56952bf0fa02f475af4abcb4",
+      "retained_sha256": "9745ea85ecd102a88a5e21cff7e7b2a276c81f8d56952bf0fa02f475af4abcb4",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/egl_nintendosdk.go": {
+      "upstream_sha256": "0e2a1a91db5da1ceaae04ffe18b5ec5b2fb47c740faac252faf0077f44272643",
+      "retained_sha256": "0e2a1a91db5da1ceaae04ffe18b5ec5b2fb47c740faac252faf0077f44272643",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/gl/buf_js.go": {
+      "upstream_sha256": "09ccd8923e867b8b03c7013149b303036154a1800e2ce0963e245261705f5b5c",
+      "retained_sha256": "09ccd8923e867b8b03c7013149b303036154a1800e2ce0963e245261705f5b5c",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/gl/const.go": {
+      "upstream_sha256": "43cc9d2f6b11b0de09a9b224c9ff825cd41bb5146d7e61777cd1fa73a73dd343",
+      "retained_sha256": "43cc9d2f6b11b0de09a9b224c9ff825cd41bb5146d7e61777cd1fa73a73dd343",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/gl/debug.go": {
+      "upstream_sha256": "b62327665d74b6bc8009f933243a1d779f8c0c1abe3d549a498615a4cd9c8bc0",
+      "retained_sha256": "b62327665d74b6bc8009f933243a1d779f8c0c1abe3d549a498615a4cd9c8bc0",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/gl/default_cgo.go": {
+      "upstream_sha256": "eca8ee09064a19da43e2af49e979bbdeadc912e89a437b5d0da2975a35e75409",
+      "retained_sha256": "eca8ee09064a19da43e2af49e979bbdeadc912e89a437b5d0da2975a35e75409",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/gl/default_js.go": {
+      "upstream_sha256": "bdea3b71c1ed7c329f497e0acfbd2d65281d4d1253e98e1cb2683a0ce6c62c49",
+      "retained_sha256": "bdea3b71c1ed7c329f497e0acfbd2d65281d4d1253e98e1cb2683a0ce6c62c49",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/gl/default_purego.go": {
+      "upstream_sha256": "e248725ff64029024376ff048a0e906087e3d385ef565bf9eab44e8ba5ed3c57",
+      "retained_sha256": "e248725ff64029024376ff048a0e906087e3d385ef565bf9eab44e8ba5ed3c57",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/gl/gen.go": {
+      "upstream_sha256": "9d726d73b30625422456a70558a74ab319a19b41a213cf57fc7e8dd5db2122bd",
+      "retained_sha256": "9d726d73b30625422456a70558a74ab319a19b41a213cf57fc7e8dd5db2122bd",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/gl/interface.go": {
+      "upstream_sha256": "830809f2ddbe5e3de1ed7fa8d6f625c4b127b457e6f4af791dae8a77e710d36a",
+      "retained_sha256": "830809f2ddbe5e3de1ed7fa8d6f625c4b127b457e6f4af791dae8a77e710d36a",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/gl/procaddr.go": {
+      "upstream_sha256": "eb32549ae5eed2bfb017e729c6f4019770215f24d209646ed33b43f21a293e17",
+      "retained_sha256": "eb32549ae5eed2bfb017e729c6f4019770215f24d209646ed33b43f21a293e17",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/gl/procaddr_darwin.go": {
+      "upstream_sha256": "4d3212190dc238c9147d48cd86a0732a375e656645ed6fab138ae003acfc3e67",
+      "retained_sha256": "4d3212190dc238c9147d48cd86a0732a375e656645ed6fab138ae003acfc3e67",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/gl/procaddr_linbsd.go": {
+      "upstream_sha256": "ba3f1fcbfee3b642f81d4454c95f7ec42b7a4ee8ccb7415d7799d233cbe4c39c",
+      "retained_sha256": "ba3f1fcbfee3b642f81d4454c95f7ec42b7a4ee8ccb7415d7799d233cbe4c39c",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/gl/procaddr_nintendosdk.go": {
+      "upstream_sha256": "50bc34947c6dc055b9f9d8d23da49f29347819d42ba23a6222f960c23a744ee1",
+      "retained_sha256": "50bc34947c6dc055b9f9d8d23da49f29347819d42ba23a6222f960c23a744ee1",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/gl/procaddr_windows.go": {
+      "upstream_sha256": "9dbf99431034f92d896b73f5b1c40230c40511a810e32f2df272c154b39eed88",
+      "retained_sha256": "9dbf99431034f92d896b73f5b1c40230c40511a810e32f2df272c154b39eed88",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/gl/README.md": {
+      "upstream_sha256": "3dcdc2ad9b319c427251798f8b0929b76e3249b79227e9de1d9856a6fbaf20f4",
+      "retained_sha256": "3dcdc2ad9b319c427251798f8b0929b76e3249b79227e9de1d9856a6fbaf20f4",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/gl/slice_js.go": {
+      "upstream_sha256": "f7b6c2ad808e1d305082d2ca4d96a5570e240bff60dfa10600b5195f7ce04681",
+      "retained_sha256": "f7b6c2ad808e1d305082d2ca4d96a5570e240bff60dfa10600b5195f7ce04681",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/graphics.go": {
+      "upstream_sha256": "18109972e02745988890eeb15b1053cfaff564c35c781e6b12c138f312532abf",
+      "retained_sha256": "e4fcb4fe0c52e7103b3892ae5822850b6a474cf7a67cf9bec761bb90cac9b140",
+      "modified": true
+    },
+    "internal/graphicsdriver/opengl/graphics_debug.go": {
+      "upstream_sha256": "6aa353d4e9d9e9e1017f62e8dfec6e4ee75411cc20e348ea7efbc93c13a22c51",
+      "retained_sha256": "6aa353d4e9d9e9e1017f62e8dfec6e4ee75411cc20e348ea7efbc93c13a22c51",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/graphics_js.go": {
+      "upstream_sha256": "be727e6efbb0e6a8b20edbc5e74fc9ea67b39508c60c9cd85ad7db0f21d9c031",
+      "retained_sha256": "be727e6efbb0e6a8b20edbc5e74fc9ea67b39508c60c9cd85ad7db0f21d9c031",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/graphics_linbsd.go": {
+      "upstream_sha256": "7ecad531c7f6bbdc70d0b58503fd884b913dca49941633cb15a56c3432f411f1",
+      "retained_sha256": "7ecad531c7f6bbdc70d0b58503fd884b913dca49941633cb15a56c3432f411f1",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/graphics_macos.go": {
+      "upstream_sha256": "400926020ca8ff02abe91f3220212eadc315ecaa6ebcb14f75cd4c0d7cd0b4d8",
+      "retained_sha256": "400926020ca8ff02abe91f3220212eadc315ecaa6ebcb14f75cd4c0d7cd0b4d8",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/graphics_mobile.go": {
+      "upstream_sha256": "ee1289307ab3111264ff1c06f29834716bba0719d3f5a3fdaa9c507d354f47a3",
+      "retained_sha256": "ee1289307ab3111264ff1c06f29834716bba0719d3f5a3fdaa9c507d354f47a3",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/graphics_nintendosdk.go": {
+      "upstream_sha256": "d9fb140d48b1ef912083a91cfb82a5c0f08727414f8fe6de33e106f7f20bea46",
+      "retained_sha256": "d9fb140d48b1ef912083a91cfb82a5c0f08727414f8fe6de33e106f7f20bea46",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/graphics_notdebug.go": {
+      "upstream_sha256": "ebee46cfcb6f8ef94c83659f1490b27a989192ec89b30e307eebbb0c08bb1d9c",
+      "retained_sha256": "ebee46cfcb6f8ef94c83659f1490b27a989192ec89b30e307eebbb0c08bb1d9c",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/graphics_windows.go": {
+      "upstream_sha256": "9d9c2ac39409dbcb0e76758f3f1ab7978892d0e827147ede6363be23b1a023d8",
+      "retained_sha256": "9d9c2ac39409dbcb0e76758f3f1ab7978892d0e827147ede6363be23b1a023d8",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/image.go": {
+      "upstream_sha256": "bd2e22670d6cddafadcbc022f53ba64f0f806b238f60c0b9566da6f01e84c5fa",
+      "retained_sha256": "bd2e22670d6cddafadcbc022f53ba64f0f806b238f60c0b9566da6f01e84c5fa",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/locationcache.go": {
+      "upstream_sha256": "aaf3e14869aa709d632601eed1e086c1efc2f2cf3bc94871729696105efe1f61",
+      "retained_sha256": "aaf3e14869aa709d632601eed1e086c1efc2f2cf3bc94871729696105efe1f61",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/program.go": {
+      "upstream_sha256": "c0a145b36674323450a13ac287442d0d1bd7802147670187aa54c3a8aaf1558a",
+      "retained_sha256": "c0a145b36674323450a13ac287442d0d1bd7802147670187aa54c3a8aaf1558a",
+      "modified": false
+    },
+    "internal/graphicsdriver/opengl/shader.go": {
+      "upstream_sha256": "22504cf80cf02ec897c71ea2451582a6f8c1be277f45b4ee155101eeff248fdf",
+      "retained_sha256": "22504cf80cf02ec897c71ea2451582a6f8c1be277f45b4ee155101eeff248fdf",
+      "modified": false
+    },
+    "internal/graphicsdriver/playstation5/graphics_playstation5.cpp": {
+      "upstream_sha256": "2b3fa71dd4c78f5140141d1a6df30e18a3ce464a6d678650f11b8738876275b2",
+      "retained_sha256": "2b3fa71dd4c78f5140141d1a6df30e18a3ce464a6d678650f11b8738876275b2",
+      "modified": false
+    },
+    "internal/graphicsdriver/playstation5/graphics_playstation5.go": {
+      "upstream_sha256": "4523c083ddbfc8857de8cf602f69b12de9c0d767dafd8bba03aae777e4f5adc4",
+      "retained_sha256": "4523c083ddbfc8857de8cf602f69b12de9c0d767dafd8bba03aae777e4f5adc4",
+      "modified": false
+    },
+    "internal/graphicsdriver/playstation5/graphics_playstation5.h": {
+      "upstream_sha256": "a9ef65c2633826f9764c6542bcfc5c1f83c6669ee55c773d33f6e8d54d5fd866",
+      "retained_sha256": "a9ef65c2633826f9764c6542bcfc5c1f83c6669ee55c773d33f6e8d54d5fd866",
+      "modified": false
+    },
+    "internal/graphicsdriver/remote/remote.go": {
+      "upstream_sha256": "7c6c8aceb39d23676987e8d44577ceee96afe0ebd3f228f05cf254c57d27f729",
+      "retained_sha256": "7c6c8aceb39d23676987e8d44577ceee96afe0ebd3f228f05cf254c57d27f729",
+      "modified": false
+    },
+    "internal/hook/hook.go": {
+      "upstream_sha256": "6c9fbca9e43fd6a222e56d8b320af983e663a86122706f61562f29b799ee3cc6",
+      "retained_sha256": "6c9fbca9e43fd6a222e56d8b320af983e663a86122706f61562f29b799ee3cc6",
+      "modified": false
+    },
+    "internal/inputstate/inputstate.go": {
+      "upstream_sha256": "1aedcc74d30bbd101db4fe0b852fab0215a220153c803baae06ec9e3a203dabc",
+      "retained_sha256": "1aedcc74d30bbd101db4fe0b852fab0215a220153c803baae06ec9e3a203dabc",
+      "modified": false
+    },
+    "internal/legacyshader/convert.go": {
+      "upstream_sha256": "ba0edd363441e00f173f50b91293d3bbe09b41abc82724bae6b47a118e68bc11",
+      "retained_sha256": "ba0edd363441e00f173f50b91293d3bbe09b41abc82724bae6b47a118e68bc11",
+      "modified": false
+    },
+    "internal/legacyshader/deprecated.go": {
+      "upstream_sha256": "385a2d053c24464b7a83a17003e1977520c496f627ff9c66d2519fd24d725ec6",
+      "retained_sha256": "385a2d053c24464b7a83a17003e1977520c496f627ff9c66d2519fd24d725ec6",
+      "modified": false
+    },
+    "internal/legacyshader/legacyshader.go": {
+      "upstream_sha256": "c7fd4caa2671f0cd4a59f158438cfa1dcb19d5cea4d58b356895b7619a2a7878",
+      "retained_sha256": "c7fd4caa2671f0cd4a59f158438cfa1dcb19d5cea4d58b356895b7619a2a7878",
+      "modified": false
+    },
+    "internal/mathutil/mathutil.go": {
+      "upstream_sha256": "9d04c1ae321a3d48723b5280f15d6008cb0ec58bb1427dcaac3ed187e26eda49",
+      "retained_sha256": "9d04c1ae321a3d48723b5280f15d6008cb0ec58bb1427dcaac3ed187e26eda49",
+      "modified": false
+    },
+    "internal/microsoftgdk/microsoftgdk_windows.go": {
+      "upstream_sha256": "ece60de2b2b663593cf553823a6c08f81a3ace0b57174840a455334d4830dcf6",
+      "retained_sha256": "ece60de2b2b663593cf553823a6c08f81a3ace0b57174840a455334d4830dcf6",
+      "modified": false
+    },
+    "internal/microsoftgdk/notmicrosoftgdk.go": {
+      "upstream_sha256": "e7ac9972ecca654359220fa9b9058d53ee4e936d7d8554b06536676485ee59e2",
+      "retained_sha256": "e7ac9972ecca654359220fa9b9058d53ee4e936d7d8554b06536676485ee59e2",
+      "modified": false
+    },
+    "internal/mipmap/mipmap.go": {
+      "upstream_sha256": "ffd52ab90917fcc8d641f7eb81a57f8f66c5c74346149a55abcbd485aca5ef59",
+      "retained_sha256": "4e31214855814d67407e223c46414fe8479a8eaa7c94d3406ae1af69f94ab163",
+      "modified": true
+    },
+    "internal/objcutil/super_darwin.go": {
+      "upstream_sha256": "f0ef48bc01699b430a9715016141f46ebfd575e2bf62de4aba3902356a59fa33",
+      "retained_sha256": "f0ef48bc01699b430a9715016141f46ebfd575e2bf62de4aba3902356a59fa33",
+      "modified": false
+    },
+    "internal/packing/packing.go": {
+      "upstream_sha256": "9c487d05ba7aa2740c8fa118df9028cc2182c1eca390d931205e7a237e5555ee",
+      "retained_sha256": "64f62fccdf66560100468d14797a03ad75ee270deacd111a001a5ac262d94cb9",
+      "modified": true
+    },
+    "internal/png/.errcheck_excludes": {
+      "upstream_sha256": "b5903e21f18960200cc4e69d830fa65e85d1fbe3102aa13af3b2d46f439df6ed",
+      "retained_sha256": "b5903e21f18960200cc4e69d830fa65e85d1fbe3102aa13af3b2d46f439df6ed",
+      "modified": false
+    },
+    "internal/png/gen.go": {
+      "upstream_sha256": "26be316f8ab97feaf530319d524c76f93154635de5700d48d8ce5533261f476c",
+      "retained_sha256": "26be316f8ab97feaf530319d524c76f93154635de5700d48d8ce5533261f476c",
+      "modified": false
+    },
+    "internal/png/generate.go": {
+      "upstream_sha256": "130fb887e042fcd986307b50645ad9f0db1983ad92faf9d6fc3a544eb2f2e1d4",
+      "retained_sha256": "130fb887e042fcd986307b50645ad9f0db1983ad92faf9d6fc3a544eb2f2e1d4",
+      "modified": false
+    },
+    "internal/png/stdlibpaeth.go": {
+      "upstream_sha256": "f6b8d7c3e14e544827fb673a77d65489bea6492b0a5823e084a000fe4a982ed4",
+      "retained_sha256": "f6b8d7c3e14e544827fb673a77d65489bea6492b0a5823e084a000fe4a982ed4",
+      "modified": false
+    },
+    "internal/png/stdlibreader.go": {
+      "upstream_sha256": "334229fa55916bde2a1a7c4d84aa266bef8613151df47d7cfd318c692ffc9743",
+      "retained_sha256": "334229fa55916bde2a1a7c4d84aa266bef8613151df47d7cfd318c692ffc9743",
+      "modified": false
+    },
+    "internal/png/stdlibwriter.go": {
+      "upstream_sha256": "45db32fc0ce9b711260802fac18b26506f3909d2dc193a2adde022100835d1c6",
+      "retained_sha256": "45db32fc0ce9b711260802fac18b26506f3909d2dc193a2adde022100835d1c6",
+      "modified": false
+    },
+    "internal/shader/expr.go": {
+      "upstream_sha256": "d709aeff7ae028eb5a0f54cdba06705d4fc11ad8596e2bf93c04ab00bd8c19f0",
+      "retained_sha256": "d709aeff7ae028eb5a0f54cdba06705d4fc11ad8596e2bf93c04ab00bd8c19f0",
+      "modified": false
+    },
+    "internal/shader/shader.go": {
+      "upstream_sha256": "1da0c3049ae2b4c9520d06623c96a2c5fbc4e6e0015b233a65dfbc2a3957148f",
+      "retained_sha256": "1da0c3049ae2b4c9520d06623c96a2c5fbc4e6e0015b233a65dfbc2a3957148f",
+      "modified": false
+    },
+    "internal/shader/stmt.go": {
+      "upstream_sha256": "e0d960e74be3f3fed3e4a1124307e9109c856159434c5701e6d7a89958c48f5e",
+      "retained_sha256": "e0d960e74be3f3fed3e4a1124307e9109c856159434c5701e6d7a89958c48f5e",
+      "modified": false
+    },
+    "internal/shader/type.go": {
+      "upstream_sha256": "8a4650541bfd11c4ad22fb04f19f0c956024c9d7532d787f81e8614b20faec82",
+      "retained_sha256": "8a4650541bfd11c4ad22fb04f19f0c956024c9d7532d787f81e8614b20faec82",
+      "modified": false
+    },
+    "internal/shadercollector/main.go": {
+      "upstream_sha256": "92edf4274ca2e436c03812b11e57aef014ea9259474de0d5dd2813074ea984f2",
+      "retained_sha256": "92edf4274ca2e436c03812b11e57aef014ea9259474de0d5dd2813074ea984f2",
+      "modified": false
+    },
+    "internal/shaderir/check.go": {
+      "upstream_sha256": "a5530a1af5a28c1ba135cb50f99f1058270e8fd3bb61730a3954d9fc22f30aaa",
+      "retained_sha256": "a5530a1af5a28c1ba135cb50f99f1058270e8fd3bb61730a3954d9fc22f30aaa",
+      "modified": false
+    },
+    "internal/shaderir/glsl/glsl.go": {
+      "upstream_sha256": "5a43a0f1cc7042b4945783f5d332446ea9cddcd25d750b543aaeb3fe5c3d7928",
+      "retained_sha256": "5a43a0f1cc7042b4945783f5d332446ea9cddcd25d750b543aaeb3fe5c3d7928",
+      "modified": false
+    },
+    "internal/shaderir/glsl/type.go": {
+      "upstream_sha256": "1b6491f4599894482fb95f5cb8f821d3ca59d64c4888b705ff8e29204cf60eba",
+      "retained_sha256": "1b6491f4599894482fb95f5cb8f821d3ca59d64c4888b705ff8e29204cf60eba",
+      "modified": false
+    },
+    "internal/shaderir/hlsl/hlsl.go": {
+      "upstream_sha256": "67c026b94abb3bc531c638ce6f850afcd3d121920c7b487c69f145af072548ba",
+      "retained_sha256": "67c026b94abb3bc531c638ce6f850afcd3d121920c7b487c69f145af072548ba",
+      "modified": false
+    },
+    "internal/shaderir/hlsl/type.go": {
+      "upstream_sha256": "c6c7ec184d6fe9d0d6693aed70955259a0f5daee2e007b3ac4d136a11e76ce54",
+      "retained_sha256": "c6c7ec184d6fe9d0d6693aed70955259a0f5daee2e007b3ac4d136a11e76ce54",
+      "modified": false
+    },
+    "internal/shaderir/hlsl/uniform.go": {
+      "upstream_sha256": "f3d5fd4ad93c2173cd0dd15a18a05effdf6cd44aa7c92989dd809b642f7173c4",
+      "retained_sha256": "f3d5fd4ad93c2173cd0dd15a18a05effdf6cd44aa7c92989dd809b642f7173c4",
+      "modified": false
+    },
+    "internal/shaderir/msl/msl.go": {
+      "upstream_sha256": "fdd25d027bb3c82f44d0e85d4671112fa1d965d62aac20797d4f6876d8ca87a6",
+      "retained_sha256": "fdd25d027bb3c82f44d0e85d4671112fa1d965d62aac20797d4f6876d8ca87a6",
+      "modified": false
+    },
+    "internal/shaderir/msl/type.go": {
+      "upstream_sha256": "9dcee1247fca5aa61bc35ad4b23e25acf3fad3c4a4f567cfce1daf38c03bea3b",
+      "retained_sha256": "9dcee1247fca5aa61bc35ad4b23e25acf3fad3c4a4f567cfce1daf38c03bea3b",
+      "modified": false
+    },
+    "internal/shaderir/program.go": {
+      "upstream_sha256": "f84c1b2db95e564047a7a081b9255c6bc771e044dd9a5e9e9f63333eac280b0a",
+      "retained_sha256": "0c2de2e611d302c0149f51f512cef43789df33e4ae57052c1e923a4fbe518ae8",
+      "modified": true
+    },
+    "internal/shaderir/pssl/pssl.go": {
+      "upstream_sha256": "010865e13d21b0f0aff8846bc7ea205f5714d85011867a8c5f1fba9470c1e341",
+      "retained_sha256": "010865e13d21b0f0aff8846bc7ea205f5714d85011867a8c5f1fba9470c1e341",
+      "modified": false
+    },
+    "internal/shaderir/type.go": {
+      "upstream_sha256": "6cd5878f45e0eb01374b98a90fe36bb6c711bb4320c8f5d928f73b563b0e1f1b",
+      "retained_sha256": "6cd5878f45e0eb01374b98a90fe36bb6c711bb4320c8f5d928f73b563b0e1f1b",
+      "modified": false
+    },
+    "internal/shaderprecomp/shaderprecomp.go": {
+      "upstream_sha256": "e82f9d2f435d7858ad98274822ec464892c833ea8c0d2e04c5f1b9481420bf49",
+      "retained_sha256": "e82f9d2f435d7858ad98274822ec464892c833ea8c0d2e04c5f1b9481420bf49",
+      "modified": false
+    },
+    "internal/testing/shader.go": {
+      "upstream_sha256": "0b953eaa32de832d0e1b86bf6bfc11f9b0ecb69b84c939f94a4bc2e1bb6937f1",
+      "retained_sha256": "0b953eaa32de832d0e1b86bf6bfc11f9b0ecb69b84c939f94a4bc2e1bb6937f1",
+      "modified": false
+    },
+    "internal/testing/testing.go": {
+      "upstream_sha256": "b59830b9664c26d7221f95a08695af7fb185f607a6dfbc6ab42b1a5329474937",
+      "retained_sha256": "b59830b9664c26d7221f95a08695af7fb185f607a6dfbc6ab42b1a5329474937",
+      "modified": false
+    },
+    "internal/thread/thread.go": {
+      "upstream_sha256": "c4c8cc267764546102576d48f75456da3e84f9c32fadfc1a2537cf8e3d83c555",
+      "retained_sha256": "c4c8cc267764546102576d48f75456da3e84f9c32fadfc1a2537cf8e3d83c555",
+      "modified": false
+    },
+    "internal/ui/api_darwin.go": {
+      "upstream_sha256": "e3499930a41cf00f9be9c7d8e6c07784591e9d3123e3512ed59d68354561286f",
+      "retained_sha256": "e3499930a41cf00f9be9c7d8e6c07784591e9d3123e3512ed59d68354561286f",
+      "modified": false
+    },
+    "internal/ui/api_linbsd.go": {
+      "upstream_sha256": "32461ceae95bea7a2907a7f1ffa96ffdc9258dbfa0ca9a02f2f7d35c7befd888",
+      "retained_sha256": "32461ceae95bea7a2907a7f1ffa96ffdc9258dbfa0ca9a02f2f7d35c7befd888",
+      "modified": false
+    },
+    "internal/ui/api_windows.go": {
+      "upstream_sha256": "c4ba5ad3dc7d625647e28800ea2d1597ddd7751b03c2443041c2211fb0a0170c",
+      "retained_sha256": "c4ba5ad3dc7d625647e28800ea2d1597ddd7751b03c2443041c2211fb0a0170c",
+      "modified": false
+    },
+    "internal/ui/context.go": {
+      "upstream_sha256": "7102f92f867f47b8ecdd28c47fc842be496086e5b9422fa611d98e1682223d0f",
+      "retained_sha256": "7102f92f867f47b8ecdd28c47fc842be496086e5b9422fa611d98e1682223d0f",
+      "modified": false
+    },
+    "internal/ui/graphics.go": {
+      "upstream_sha256": "f8209326b0d617f63e7dbc50364e659110fce5736fa790ca087ceea3f5cfcfe9",
+      "retained_sha256": "2cea06a3528a2ebfb8c0a54921a1fef28e89842bb5ba4d4f0a9e02e2ecf57adb",
+      "modified": true
+    },
+    "internal/ui/image.go": {
+      "upstream_sha256": "bf752218b278c4cc9d8ad694c8eccbc2d35d2167310afa11964ba33c482a3ae5",
+      "retained_sha256": "9315420417a71609121a90ab9e304d258307e425106eb448107c3084a3f06ad3",
+      "modified": true
+    },
+    "internal/ui/init_nintendosdk.cpp": {
+      "upstream_sha256": "6080260fc85c6cf32393c6be392f9442f39ef2cf7a5cfc505a0e96f8dd7f24b2",
+      "retained_sha256": "6080260fc85c6cf32393c6be392f9442f39ef2cf7a5cfc505a0e96f8dd7f24b2",
+      "modified": false
+    },
+    "internal/ui/init_nintendosdk.h": {
+      "upstream_sha256": "96aa9905a942ca37b2f1b4c0f7585c7ac4eadcb3d49ecf73c7ab22b5e2fd24df",
+      "retained_sha256": "96aa9905a942ca37b2f1b4c0f7585c7ac4eadcb3d49ecf73c7ab22b5e2fd24df",
+      "modified": false
+    },
+    "internal/ui/input.go": {
+      "upstream_sha256": "87a358f889dc51cf53d5b7e73a0d1bd1b778db87901d036f2f75906534a64774",
+      "retained_sha256": "87a358f889dc51cf53d5b7e73a0d1bd1b778db87901d036f2f75906534a64774",
+      "modified": false
+    },
+    "internal/ui/input_glfw.go": {
+      "upstream_sha256": "2975fec087b519dd7b13219ad85254f42238e8fdb52a5aae4c0df25725fc1de3",
+      "retained_sha256": "2975fec087b519dd7b13219ad85254f42238e8fdb52a5aae4c0df25725fc1de3",
+      "modified": false
+    },
+    "internal/ui/input_js.go": {
+      "upstream_sha256": "d7942da6856cbdaf1e9b4c57ec2af96bf6f141d8a2390e45afbea52412bdbae3",
+      "retained_sha256": "d7942da6856cbdaf1e9b4c57ec2af96bf6f141d8a2390e45afbea52412bdbae3",
+      "modified": false
+    },
+    "internal/ui/input_mobile.go": {
+      "upstream_sha256": "ece4a6c4b544746841801c93d0c26062d8a80b6e3368413e9625e308a8a3c891",
+      "retained_sha256": "ece4a6c4b544746841801c93d0c26062d8a80b6e3368413e9625e308a8a3c891",
+      "modified": false
+    },
+    "internal/ui/input_nintendosdk.cpp": {
+      "upstream_sha256": "4a6aab11cd412669bd37f2d15ea4a0e8d69bb31a38938b7292d6be3c9b7d9095",
+      "retained_sha256": "4a6aab11cd412669bd37f2d15ea4a0e8d69bb31a38938b7292d6be3c9b7d9095",
+      "modified": false
+    },
+    "internal/ui/input_nintendosdk.go": {
+      "upstream_sha256": "7a04a642097f6732204f14cd11102d34dd450ca8a3f4e4617decedf3694fcd21",
+      "retained_sha256": "7a04a642097f6732204f14cd11102d34dd450ca8a3f4e4617decedf3694fcd21",
+      "modified": false
+    },
+    "internal/ui/input_nintendosdk.h": {
+      "upstream_sha256": "dcabac87a04b8d42be0b285997c62c62d90832780afcc297b88791ffd9734622",
+      "retained_sha256": "dcabac87a04b8d42be0b285997c62c62d90832780afcc297b88791ffd9734622",
+      "modified": false
+    },
+    "internal/ui/input_playstation5.go": {
+      "upstream_sha256": "a1ab8c44f6e5d3589616ec0b64a8ba5dcdfa53bbfad9a794fc5ff3ced99215fa",
+      "retained_sha256": "a1ab8c44f6e5d3589616ec0b64a8ba5dcdfa53bbfad9a794fc5ff3ced99215fa",
+      "modified": false
+    },
+    "internal/ui/keys.go": {
+      "upstream_sha256": "433df001cd826d47a5c2e5dfffb142642e1eefc4d3f4a0fb0948f86db2421cb6",
+      "retained_sha256": "433df001cd826d47a5c2e5dfffb142642e1eefc4d3f4a0fb0948f86db2421cb6",
+      "modified": false
+    },
+    "internal/ui/keys_glfw.go": {
+      "upstream_sha256": "0949b6f6cef27f0a245245757430df7b0c9f430b08af83ac928848c1a3378a52",
+      "retained_sha256": "0949b6f6cef27f0a245245757430df7b0c9f430b08af83ac928848c1a3378a52",
+      "modified": false
+    },
+    "internal/ui/keys_js.go": {
+      "upstream_sha256": "1d35bb5a07302cd29a1ab2498f0f43b657a8360fa920dd685b9f957c00476159",
+      "retained_sha256": "1d35bb5a07302cd29a1ab2498f0f43b657a8360fa920dd685b9f957c00476159",
+      "modified": false
+    },
+    "internal/ui/monitor_glfw.go": {
+      "upstream_sha256": "341b468fce4d66273eda23def876b7c1ec602153929689da1286408aae610d59",
+      "retained_sha256": "341b468fce4d66273eda23def876b7c1ec602153929689da1286408aae610d59",
+      "modified": false
+    },
+    "internal/ui/notprofile_nintendosdk.go": {
+      "upstream_sha256": "eb118b6404147074404cc66af450480ab8a491229d3415e47be593755b4e2f22",
+      "retained_sha256": "eb118b6404147074404cc66af450480ab8a491229d3415e47be593755b4e2f22",
+      "modified": false
+    },
+    "internal/ui/profile_nintendosdk.go": {
+      "upstream_sha256": "5857d446c559ea7776a744566eb90a83681d0b30cdc0a3d406ccf43e9d1d79e5",
+      "retained_sha256": "5857d446c559ea7776a744566eb90a83681d0b30cdc0a3d406ccf43e9d1d79e5",
+      "modified": false
+    },
+    "internal/ui/run_notsinglethread.go": {
+      "upstream_sha256": "f26c2020a1b3ca2f63f8e07518f13cb96fbbda0cbdf4b337b07f8f94b5279182",
+      "retained_sha256": "f26c2020a1b3ca2f63f8e07518f13cb96fbbda0cbdf4b337b07f8f94b5279182",
+      "modified": false
+    },
+    "internal/ui/run_singlethread.go": {
+      "upstream_sha256": "62937a060567736e7d3f870d5d533de07184a105d94196b8d0ae474881d95caa",
+      "retained_sha256": "62937a060567736e7d3f870d5d533de07184a105d94196b8d0ae474881d95caa",
+      "modified": false
+    },
+    "internal/ui/screensizeinfullscreen_js.go": {
+      "upstream_sha256": "dc94193e353860f72cd374c068532d06cb1a406d477b956045f7b013bf381103",
+      "retained_sha256": "dc94193e353860f72cd374c068532d06cb1a406d477b956045f7b013bf381103",
+      "modified": false
+    },
+    "internal/ui/screensizeinfullscreen_notjs.go": {
+      "upstream_sha256": "920cfe4c6ff97cb3b4e5ce8359a92021acca4f330b7775e952a5038911583292",
+      "retained_sha256": "920cfe4c6ff97cb3b4e5ce8359a92021acca4f330b7775e952a5038911583292",
+      "modified": false
+    },
+    "internal/ui/shader.go": {
+      "upstream_sha256": "7dea2831b00139613c51e9a23f56a38d4eeb406ff390cc13282b97bdfca03078",
+      "retained_sha256": "32f9122f133e801bb0d574d943223d0ff7fa4409673ec977d5bb3e43cb927f1e",
+      "modified": true
+    },
+    "internal/ui/textinput_android.go": {
+      "upstream_sha256": "39cb10c2ed8172c2ffe165e905c7d1a1fbbf46efa5443916514c1858bce1325a",
+      "retained_sha256": "39cb10c2ed8172c2ffe165e905c7d1a1fbbf46efa5443916514c1858bce1325a",
+      "modified": false
+    },
+    "internal/ui/textinput_ios.go": {
+      "upstream_sha256": "b2ed781ccdf94547b2eb81999a8d54ba5f12ff3d90defaba367f87f2032b35b2",
+      "retained_sha256": "b2ed781ccdf94547b2eb81999a8d54ba5f12ff3d90defaba367f87f2032b35b2",
+      "modified": false
+    },
+    "internal/ui/textinput_linbsd.go": {
+      "upstream_sha256": "b48a3a5d15116f78d716b19278cdb26330a82d783386834770c4511e34ce4fd6",
+      "retained_sha256": "b48a3a5d15116f78d716b19278cdb26330a82d783386834770c4511e34ce4fd6",
+      "modified": false
+    },
+    "internal/ui/ui.go": {
+      "upstream_sha256": "0f77dad1e8b1c4b48936babea5ba29cffe5008cf12afbe2d469679258209c428",
+      "retained_sha256": "0f77dad1e8b1c4b48936babea5ba29cffe5008cf12afbe2d469679258209c428",
+      "modified": false
+    },
+    "internal/ui/ui_android.go": {
+      "upstream_sha256": "7c916c0ce80987a2601fb398cb020443b4899df3673c21d0d383a622dc068218",
+      "retained_sha256": "7c916c0ce80987a2601fb398cb020443b4899df3673c21d0d383a622dc068218",
+      "modified": false
+    },
+    "internal/ui/ui_darwin.go": {
+      "upstream_sha256": "8a5edba70efb5a5d07092198b6aefeec4e912bd1d309e2dff14c55f7c662f656",
+      "retained_sha256": "8a5edba70efb5a5d07092198b6aefeec4e912bd1d309e2dff14c55f7c662f656",
+      "modified": false
+    },
+    "internal/ui/ui_desktop.go": {
+      "upstream_sha256": "70bcd6f449c08c6a7bd8699c890e4d4e324f49767a52e4296eaa67eac9a52ebe",
+      "retained_sha256": "70bcd6f449c08c6a7bd8699c890e4d4e324f49767a52e4296eaa67eac9a52ebe",
+      "modified": false
+    },
+    "internal/ui/ui_fbdev.go": {
+      "upstream_sha256": "dcce4117af351b87a167667a7d06ed2d54bf2625d139a6ee4446d0172a10fed5",
+      "retained_sha256": "dcce4117af351b87a167667a7d06ed2d54bf2625d139a6ee4446d0172a10fed5",
+      "modified": false
+    },
+    "internal/ui/ui_glfw.go": {
+      "upstream_sha256": "6d2e906b12082e2bf84ecdf26e003c6c5b77148a0f47c32c346fbf82d14f2640",
+      "retained_sha256": "bb1473633b45967851429d5d73589d1f62756212e2e75ada823e94b5633dfcaa",
+      "modified": true
+    },
+    "internal/ui/ui_ios.go": {
+      "upstream_sha256": "877b718f5ec7610266aea391fc67c3811d695912168efac2e51115e70e2fd8b8",
+      "retained_sha256": "877b718f5ec7610266aea391fc67c3811d695912168efac2e51115e70e2fd8b8",
+      "modified": false
+    },
+    "internal/ui/ui_js.go": {
+      "upstream_sha256": "0d6a88da4b07b850171e608d19365abdc093f841488899874b5435576af5a2f8",
+      "retained_sha256": "0d6a88da4b07b850171e608d19365abdc093f841488899874b5435576af5a2f8",
+      "modified": false
+    },
+    "internal/ui/ui_linbsd.go": {
+      "upstream_sha256": "2eb5dd103ce453daea23ea5ec8fd1491774f17a0f5a4334a182186420be54769",
+      "retained_sha256": "2eb5dd103ce453daea23ea5ec8fd1491774f17a0f5a4334a182186420be54769",
+      "modified": false
+    },
+    "internal/ui/ui_mobile.go": {
+      "upstream_sha256": "325f85526aaf9f052c33d62032669545b5e50799ce088062ad7bcbe2755fe265",
+      "retained_sha256": "325f85526aaf9f052c33d62032669545b5e50799ce088062ad7bcbe2755fe265",
+      "modified": false
+    },
+    "internal/ui/ui_nintendosdk.go": {
+      "upstream_sha256": "49e3195849aa5c20ab61966d6a6949b2e779d7ee84ba5efcf155dde83a8d7559",
+      "retained_sha256": "49e3195849aa5c20ab61966d6a6949b2e779d7ee84ba5efcf155dde83a8d7559",
+      "modified": false
+    },
+    "internal/ui/ui_notfbdev.go": {
+      "upstream_sha256": "82bd6d0693a95cc732269e536e1a30fd2f3caee386d4ec44d88e4b373d409a79",
+      "retained_sha256": "82bd6d0693a95cc732269e536e1a30fd2f3caee386d4ec44d88e4b373d409a79",
+      "modified": false
+    },
+    "internal/ui/ui_notvmguest.go": {
+      "upstream_sha256": "6ff400f56b9fc63e486033107cf49afc826d1019b4faae792c1806eb23d9341c",
+      "retained_sha256": "6ff400f56b9fc63e486033107cf49afc826d1019b4faae792c1806eb23d9341c",
+      "modified": false
+    },
+    "internal/ui/ui_other.go": {
+      "upstream_sha256": "8486c78b64c23c9d8a7da6396bec2385d2b740cb589b6044ea28070f5401fe62",
+      "retained_sha256": "8486c78b64c23c9d8a7da6396bec2385d2b740cb589b6044ea28070f5401fe62",
+      "modified": false
+    },
+    "internal/ui/ui_playstation5.go": {
+      "upstream_sha256": "0212382708b792344ae1ed70d244a9edc811a04d643379c4be8f48e47711fecb",
+      "retained_sha256": "0212382708b792344ae1ed70d244a9edc811a04d643379c4be8f48e47711fecb",
+      "modified": false
+    },
+    "internal/ui/ui_vmguest.go": {
+      "upstream_sha256": "aa8e56b96b32b591ef5c7621170e9eccdc4996170f569631090355d7dcb3bcd8",
+      "retained_sha256": "aa8e56b96b32b591ef5c7621170e9eccdc4996170f569631090355d7dcb3bcd8",
+      "modified": false
+    },
+    "internal/ui/ui_vmguest_desktop.go": {
+      "upstream_sha256": "0da5cd2a16fa6481983aac32b8b8902ee8cfd54e54b85c7f67e4ff1c2c20f568",
+      "retained_sha256": "0da5cd2a16fa6481983aac32b8b8902ee8cfd54e54b85c7f67e4ff1c2c20f568",
+      "modified": false
+    },
+    "internal/ui/ui_vmguest_notwindows.go": {
+      "upstream_sha256": "03c59d15614b6950b52e401b39203b322d7d2bb489e6cbc67f451c04e3cac29e",
+      "retained_sha256": "03c59d15614b6950b52e401b39203b322d7d2bb489e6cbc67f451c04e3cac29e",
+      "modified": false
+    },
+    "internal/ui/ui_vmguest_windows.go": {
+      "upstream_sha256": "a85c372e6fc4113836de58b5576503e6ef8945e3c522df272be0ddc5bde655b8",
+      "retained_sha256": "a85c372e6fc4113836de58b5576503e6ef8945e3c522df272be0ddc5bde655b8",
+      "modified": false
+    },
+    "internal/ui/ui_windows.go": {
+      "upstream_sha256": "7a39aeac4a3a879498ce44414f4cd1881cd47a4bd306235280cef226ae517686",
+      "retained_sha256": "7a39aeac4a3a879498ce44414f4cd1881cd47a4bd306235280cef226ae517686",
+      "modified": false
+    },
+    "internal/ui/virtualkeyboard.go": {
+      "upstream_sha256": "470dc1d1674ecec3d0ee56ce1c6778dd465a5c4cb5efaaf5df748e8e295c41c2",
+      "retained_sha256": "470dc1d1674ecec3d0ee56ce1c6778dd465a5c4cb5efaaf5df748e8e295c41c2",
+      "modified": false
+    },
+    "internal/ui/window.go": {
+      "upstream_sha256": "a22902dcf32bd1f755eb60008dea5bf87a00fe2e92e98ae71b7351c8cbf044e8",
+      "retained_sha256": "a22902dcf32bd1f755eb60008dea5bf87a00fe2e92e98ae71b7351c8cbf044e8",
+      "modified": false
+    },
+    "internal/ui/window_desktop.go": {
+      "upstream_sha256": "65150237084959a693102eb5f22b9f15a33a604d18b7cfd7b21b05c805901fa6",
+      "retained_sha256": "65150237084959a693102eb5f22b9f15a33a604d18b7cfd7b21b05c805901fa6",
+      "modified": false
+    },
+    "internal/ui/window_glfw.go": {
+      "upstream_sha256": "8ea948c31386a7018e95b078ff459ad6d55f497c75ced1b2a530d7009b662271",
+      "retained_sha256": "8ea948c31386a7018e95b078ff459ad6d55f497c75ced1b2a530d7009b662271",
+      "modified": false
+    },
+    "internal/vettools/imageimportcheck.go": {
+      "upstream_sha256": "2a706cad3aa07024a0f87638535cefa90c5e259e772a2e0db2216184f67007b7",
+      "retained_sha256": "2a706cad3aa07024a0f87638535cefa90c5e259e772a2e0db2216184f67007b7",
+      "modified": false
+    },
+    "internal/vettools/main.go": {
+      "upstream_sha256": "c45587d262f2061570c33d549a1df34ec0d8bda752528d454a4584fd3380ddda",
+      "retained_sha256": "c45587d262f2061570c33d549a1df34ec0d8bda752528d454a4584fd3380ddda",
+      "modified": false
+    },
+    "internal/vibrate/vibrate.go": {
+      "upstream_sha256": "0b1d97ab5d9c31f26df04575b143f857286b4949a4951598ec63d3b2319edb8b",
+      "retained_sha256": "0b1d97ab5d9c31f26df04575b143f857286b4949a4951598ec63d3b2319edb8b",
+      "modified": false
+    },
+    "internal/vibrate/vibrate_android.go": {
+      "upstream_sha256": "6129221618c29b4b4649d929d782886447f8fa5f2d9821fe72bfa0c8056c3850",
+      "retained_sha256": "6129221618c29b4b4649d929d782886447f8fa5f2d9821fe72bfa0c8056c3850",
+      "modified": false
+    },
+    "internal/vibrate/vibrate_ios.go": {
+      "upstream_sha256": "b9b721d21b07e93d517fa9c41a5d0d69ed57fb54e909a95377d5bb5997e7b2e8",
+      "retained_sha256": "b9b721d21b07e93d517fa9c41a5d0d69ed57fb54e909a95377d5bb5997e7b2e8",
+      "modified": false
+    },
+    "internal/vibrate/vibrate_js.go": {
+      "upstream_sha256": "163206928571b44439d2c88816f2247c4b792f654a909311f3c9ec0a7e0316f6",
+      "retained_sha256": "163206928571b44439d2c88816f2247c4b792f654a909311f3c9ec0a7e0316f6",
+      "modified": false
+    },
+    "internal/vibrate/vibrate_null.go": {
+      "upstream_sha256": "33abbd32a1cb5ae2285e142422f3cc06f4dcfd444023a62422121fc379aef349",
+      "retained_sha256": "33abbd32a1cb5ae2285e142422f3cc06f4dcfd444023a62422121fc379aef349",
+      "modified": false
+    },
+    "internal/vmguest/vmguest.go": {
+      "upstream_sha256": "7da531ef7c0bc7f81ac04333a3bbf013f707e47189cb06665d77d7bc32fc6abe",
+      "retained_sha256": "7da531ef7c0bc7f81ac04333a3bbf013f707e47189cb06665d77d7bc32fc6abe",
+      "modified": false
+    },
+    "internal/vmprotocol/graphicscommand.go": {
+      "upstream_sha256": "76eeb2865ea7f57d8bf0656c0aed9f36a8e74f20dfb39607314adbb1418deb87",
+      "retained_sha256": "76eeb2865ea7f57d8bf0656c0aed9f36a8e74f20dfb39607314adbb1418deb87",
+      "modified": false
+    },
+    "internal/vmprotocol/vmprotocol.go": {
+      "upstream_sha256": "d221b503dbc18b0784de09fe33e84c68f175dc2a068eb829c24214f77e18c189",
+      "retained_sha256": "d221b503dbc18b0784de09fe33e84c68f175dc2a068eb829c24214f77e18c189",
+      "modified": false
+    },
+    "internal/windowsystem/windowsystem_desktop.go": {
+      "upstream_sha256": "33b49d842c490217ca8f9b2efac3ba1d3d09a132f08a9df0ed9364b8660969bc",
+      "retained_sha256": "33b49d842c490217ca8f9b2efac3ba1d3d09a132f08a9df0ed9364b8660969bc",
+      "modified": false
+    },
+    "internal/windowsystem/windowsystem_other.go": {
+      "upstream_sha256": "7f99c9e755e301a4ec9aa22ffa61095b0eacd0795fbe4dbd9d14755f10027677",
+      "retained_sha256": "7f99c9e755e301a4ec9aa22ffa61095b0eacd0795fbe4dbd9d14755f10027677",
+      "modified": false
+    },
+    "internal/winver/api_windows.go": {
+      "upstream_sha256": "6a0348c655e87eefe19e22e8218bcc2d28ecb4bfddce76cd24b735f39dcaef04",
+      "retained_sha256": "6a0348c655e87eefe19e22e8218bcc2d28ecb4bfddce76cd24b735f39dcaef04",
+      "modified": false
+    },
+    "internal/winver/winver_windows.go": {
+      "upstream_sha256": "9be89dedd15f1c1033ab58787344a9e26dd1613708c9bd6392b5cd550bf83a94",
+      "retained_sha256": "9be89dedd15f1c1033ab58787344a9e26dd1613708c9bd6392b5cd550bf83a94",
+      "modified": false
+    },
+    "keys.go": {
+      "upstream_sha256": "5945a86726bc22f9a66584ec3b3bf72d5d99af20d218248fbb994c12997f3b18",
+      "retained_sha256": "5945a86726bc22f9a66584ec3b3bf72d5d99af20d218248fbb994c12997f3b18",
+      "modified": false
+    },
+    "LICENSE": {
+      "upstream_sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "retained_sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "modified": false
+    },
+    "mobile/ebitenmobileview/input.go": {
+      "upstream_sha256": "f0a668002c2b0a0d2de53e08468fcc5b5fc24923c46311233dce6dba1313f4f5",
+      "retained_sha256": "f0a668002c2b0a0d2de53e08468fcc5b5fc24923c46311233dce6dba1313f4f5",
+      "modified": false
+    },
+    "mobile/ebitenmobileview/input_android.go": {
+      "upstream_sha256": "8e9fa196d700afa819038a477e581b38e07779ee00e5549195124bb69a47c5dd",
+      "retained_sha256": "8e9fa196d700afa819038a477e581b38e07779ee00e5549195124bb69a47c5dd",
+      "modified": false
+    },
+    "mobile/ebitenmobileview/input_ios.go": {
+      "upstream_sha256": "cc20bd7aef8dc56315f203052b4810940e15bd61b38487564645d62a3a909ec1",
+      "retained_sha256": "cc20bd7aef8dc56315f203052b4810940e15bd61b38487564645d62a3a909ec1",
+      "modified": false
+    },
+    "mobile/ebitenmobileview/keys_android.go": {
+      "upstream_sha256": "7dd720dea31dc626fe10f969148bbf89e3af98e32320d1798efd7374ca401265",
+      "retained_sha256": "7dd720dea31dc626fe10f969148bbf89e3af98e32320d1798efd7374ca401265",
+      "modified": false
+    },
+    "mobile/ebitenmobileview/keys_ios.go": {
+      "upstream_sha256": "5b8bfb5aeab7c57aefa71c687c2a1125b152bdc95c273c82df6e2c7eef83f4a2",
+      "retained_sha256": "5b8bfb5aeab7c57aefa71c687c2a1125b152bdc95c273c82df6e2c7eef83f4a2",
+      "modified": false
+    },
+    "mobile/ebitenmobileview/mobile.go": {
+      "upstream_sha256": "76ddb7a65f87389984b2b47ec6b72db3ca85134dd7cf449c09c3a67131216eca",
+      "retained_sha256": "76ddb7a65f87389984b2b47ec6b72db3ca85134dd7cf449c09c3a67131216eca",
+      "modified": false
+    },
+    "mobile/ebitenmobileview/surface_android.go": {
+      "upstream_sha256": "7b04a45bee40478b15120b81bc56ff17df87c5c8325102b57cf6fbac7bb14c6c",
+      "retained_sha256": "7b04a45bee40478b15120b81bc56ff17df87c5c8325102b57cf6fbac7bb14c6c",
+      "modified": false
+    },
+    "mobile/ebitenmobileview/textinput_android.go": {
+      "upstream_sha256": "ea9a4eee28a7dae330044e800fd58335ea817dcd68609f369f52c47ff15a07c1",
+      "retained_sha256": "ea9a4eee28a7dae330044e800fd58335ea817dcd68609f369f52c47ff15a07c1",
+      "modified": false
+    },
+    "mobile/ebitenmobileview/view_ios.go": {
+      "upstream_sha256": "666f9bde42a069094f3873519c0f704658e83ee4e93d5655d6d633473210e681",
+      "retained_sha256": "666f9bde42a069094f3873519c0f704658e83ee4e93d5655d6d633473210e681",
+      "modified": false
+    },
+    "mobile/impl_mobile.go": {
+      "upstream_sha256": "42834050789831db53c4d1b4113a614758b836e13eedd5a054da2fd4c6ce37de",
+      "retained_sha256": "42834050789831db53c4d1b4113a614758b836e13eedd5a054da2fd4c6ce37de",
+      "modified": false
+    },
+    "mobile/impl_notmobile.go": {
+      "upstream_sha256": "eb90146f9e09c9164c29f37b8bf1a3169d6ea25f27ee1cfdb556345a905b79b7",
+      "retained_sha256": "eb90146f9e09c9164c29f37b8bf1a3169d6ea25f27ee1cfdb556345a905b79b7",
+      "modified": false
+    },
+    "mobile/jvm_android.go": {
+      "upstream_sha256": "ff7298d0705eead6c1b60df03ca023743139cae8317ed58b1f2d61d0ddf7959a",
+      "retained_sha256": "ff7298d0705eead6c1b60df03ca023743139cae8317ed58b1f2d61d0ddf7959a",
+      "modified": false
+    },
+    "mobile/mobile.go": {
+      "upstream_sha256": "998b28bcd8a66d272e01fa68ee0950f248087a632320c23c462123490014557f",
+      "retained_sha256": "998b28bcd8a66d272e01fa68ee0950f248087a632320c23c462123490014557f",
+      "modified": false
+    },
+    "monitor.go": {
+      "upstream_sha256": "e594fa12e671001ba3797082647f5d5133c0e9918aa71f8b2b3e18238516c28e",
+      "retained_sha256": "e594fa12e671001ba3797082647f5d5133c0e9918aa71f8b2b3e18238516c28e",
+      "modified": false
+    },
+    "mousebuttons.go": {
+      "upstream_sha256": "f8b1a71388629e4974a99090a091a8537bfbeed7eb36dc7abbff1ffae26bde90",
+      "retained_sha256": "f8b1a71388629e4974a99090a091a8537bfbeed7eb36dc7abbff1ffae26bde90",
+      "modified": false
+    },
+    "NOTICE.md": {
+      "upstream_sha256": "aae814a807147fe39380dafc7e1458868ef2ec5cd570007ee80f6e1a0ac2c5e8",
+      "retained_sha256": "aae814a807147fe39380dafc7e1458868ef2ec5cd570007ee80f6e1a0ac2c5e8",
+      "modified": false
+    },
+    "playstation5/doc_playstation5.go": {
+      "upstream_sha256": "13b8881e2ee181d83b3ddabec7140cde2ea4b5e585c1408e5ce00c87b28943cc",
+      "retained_sha256": "13b8881e2ee181d83b3ddabec7140cde2ea4b5e585c1408e5ce00c87b28943cc",
+      "modified": false
+    },
+    "README.md": {
+      "upstream_sha256": "8aad2152be31be1c95451bc4b321abd2f6a8156885f05559679b023f80343928",
+      "retained_sha256": "8aad2152be31be1c95451bc4b321abd2f6a8156885f05559679b023f80343928",
+      "modified": false
+    },
+    "run.go": {
+      "upstream_sha256": "4184edfd90b0519892aa975f818b624370311f3c15ace1a5bff427f5725c98b3",
+      "retained_sha256": "4184edfd90b0519892aa975f818b624370311f3c15ace1a5bff427f5725c98b3",
+      "modified": false
+    },
+    "run_mobile.go": {
+      "upstream_sha256": "3137afba2b5260ac16eb6033b2d7d343bed239967b1b8e8e6882721fb9492a1a",
+      "retained_sha256": "3137afba2b5260ac16eb6033b2d7d343bed239967b1b8e8e6882721fb9492a1a",
+      "modified": false
+    },
+    "shader.go": {
+      "upstream_sha256": "923b41574be8f2bdb24118d72bb0558fb8d2e53adf9edf9332eb00aac692c3ad",
+      "retained_sha256": "923b41574be8f2bdb24118d72bb0558fb8d2e53adf9edf9332eb00aac692c3ad",
+      "modified": false
+    },
+    "stencilbuffer.go": {
+      "upstream_sha256": "61e2c46531ee1c6e8610e5880bd126436e4500b4359d410c75e9bd24a1df7387",
+      "retained_sha256": "61e2c46531ee1c6e8610e5880bd126436e4500b4359d410c75e9bd24a1df7387",
+      "modified": false
+    },
+    "text/cache.go": {
+      "upstream_sha256": "c764fb7db0e4b78ecc5c55c6a0d62b6ec61d33ff6f2a760e918ffd4155378aba",
+      "retained_sha256": "c764fb7db0e4b78ecc5c55c6a0d62b6ec61d33ff6f2a760e918ffd4155378aba",
+      "modified": false
+    },
+    "text/text.go": {
+      "upstream_sha256": "f076210927f589fe1c9cf51275d13d035df8f7ae84f76d0455397b6a98b80e94",
+      "retained_sha256": "f076210927f589fe1c9cf51275d13d035df8f7ae84f76d0455397b6a98b80e94",
+      "modified": false
+    },
+    "text/v2/cache.go": {
+      "upstream_sha256": "42e5cd7bdb0c971cb2a665e88437913cddf02f1b30143709be3f652d3b4ca824",
+      "retained_sha256": "42e5cd7bdb0c971cb2a665e88437913cddf02f1b30143709be3f652d3b4ca824",
+      "modified": false
+    },
+    "text/v2/gotext.go": {
+      "upstream_sha256": "8c5b0168b6fc4cfbca5ff5aa1a3f88fe02c94f364de57f1bf73a72b2bfc45bc5",
+      "retained_sha256": "8c5b0168b6fc4cfbca5ff5aa1a3f88fe02c94f364de57f1bf73a72b2bfc45bc5",
+      "modified": false
+    },
+    "text/v2/gotextcolrv0.go": {
+      "upstream_sha256": "e53259c5e5dda0678175432fcb6960eb6bc26e39458e21cef429124290e0891f",
+      "retained_sha256": "e53259c5e5dda0678175432fcb6960eb6bc26e39458e21cef429124290e0891f",
+      "modified": false
+    },
+    "text/v2/gotextfacesource.go": {
+      "upstream_sha256": "c15a92500181a37eda545ca01aa09320c01b2ed177edd17d5556a20f34402101",
+      "retained_sha256": "c15a92500181a37eda545ca01aa09320c01b2ed177edd17d5556a20f34402101",
+      "modified": false
+    },
+    "text/v2/gotextseg.go": {
+      "upstream_sha256": "0bdf2e84fd9bdbcfd6a7ea9c4072c3fbe18bf6293de46c739e41b8a3d6ed7bd5",
+      "retained_sha256": "0bdf2e84fd9bdbcfd6a7ea9c4072c3fbe18bf6293de46c739e41b8a3d6ed7bd5",
+      "modified": false
+    },
+    "text/v2/gotextsvg.go": {
+      "upstream_sha256": "93b1cce9074cc3bd29627a341c4d5973227a8aa7c408efd93cc8a65ddc4f2896",
+      "retained_sha256": "93b1cce9074cc3bd29627a341c4d5973227a8aa7c408efd93cc8a65ddc4f2896",
+      "modified": false
+    },
+    "text/v2/gotextsvgdoc.go": {
+      "upstream_sha256": "94d815f415833df1c1c6211831a059cd52acc32f2bee690b1e742f5048228bfe",
+      "retained_sha256": "94d815f415833df1c1c6211831a059cd52acc32f2bee690b1e742f5048228bfe",
+      "modified": false
+    },
+    "text/v2/gox.go": {
+      "upstream_sha256": "c1086ecf792a90ce79093464e6cf6bb2d0c9cd6d21ca3b22d3d19b86633a90e3",
+      "retained_sha256": "c1086ecf792a90ce79093464e6cf6bb2d0c9cd6d21ca3b22d3d19b86633a90e3",
+      "modified": false
+    },
+    "text/v2/goxcache.go": {
+      "upstream_sha256": "07823f7e41a8057adf7a0512a18cc179757a7487e2411f9217ab72b49c90b45a",
+      "retained_sha256": "07823f7e41a8057adf7a0512a18cc179757a7487e2411f9217ab72b49c90b45a",
+      "modified": false
+    },
+    "text/v2/internal/chunk/aterm.go": {
+      "upstream_sha256": "dd978070d015cc893fdb9356393b6e7ae9564fb0b6be5ac960f1ab4f35d26bf3",
+      "retained_sha256": "dd978070d015cc893fdb9356393b6e7ae9564fb0b6be5ac960f1ab4f35d26bf3",
+      "modified": false
+    },
+    "text/v2/internal/chunk/chunk.go": {
+      "upstream_sha256": "597910780b8adcef1585ecec953210420bed765e3d573e2a4c11b30889e9098d",
+      "retained_sha256": "597910780b8adcef1585ecec953210420bed765e3d573e2a4c11b30889e9098d",
+      "modified": false
+    },
+    "text/v2/internal/chunk/gen.go": {
+      "upstream_sha256": "92630d18d4df56f789482ace1532f748b853728a044ab631fea213d9171317ff",
+      "retained_sha256": "92630d18d4df56f789482ace1532f748b853728a044ab631fea213d9171317ff",
+      "modified": false
+    },
+    "text/v2/internal/chunk/generate.go": {
+      "upstream_sha256": "e392a29890193fde1a38f277befae680b18d5307c397006ea8567cecd3821d58",
+      "retained_sha256": "e392a29890193fde1a38f277befae680b18d5307c397006ea8567cecd3821d58",
+      "modified": false
+    },
+    "text/v2/internal/chunk/sterm.go": {
+      "upstream_sha256": "4dec39b0715899f85f777ed5732ca6041c6c93e023c171852d789cbb2f82adbe",
+      "retained_sha256": "4dec39b0715899f85f777ed5732ca6041c6c93e023c171852d789cbb2f82adbe",
+      "modified": false
+    },
+    "text/v2/internal/oksvg/definitions.go": {
+      "upstream_sha256": "e6634f18d627d413a48b98a4978d1baefc95df47195a6108029162120df4364c",
+      "retained_sha256": "e6634f18d627d413a48b98a4978d1baefc95df47195a6108029162120df4364c",
+      "modified": false
+    },
+    "text/v2/internal/oksvg/draw.go": {
+      "upstream_sha256": "967745c3108e0164e6e51eeac6a6ed10c525935e023384965ae6a6f3ea3f4060",
+      "retained_sha256": "967745c3108e0164e6e51eeac6a6ed10c525935e023384965ae6a6f3ea3f4060",
+      "modified": false
+    },
+    "text/v2/internal/oksvg/icon_cursor.go": {
+      "upstream_sha256": "896c64fe73865dc23d8f3ad9ded1be62b99c4c8079a347ffe997c54f9c209351",
+      "retained_sha256": "896c64fe73865dc23d8f3ad9ded1be62b99c4c8079a347ffe997c54f9c209351",
+      "modified": false
+    },
+    "text/v2/internal/oksvg/path_cursor.go": {
+      "upstream_sha256": "f7e92e6fdbc9b5f988698791e26ebf00e3a444cfa0a145abd33e8efe9f625c9b",
+      "retained_sha256": "f7e92e6fdbc9b5f988698791e26ebf00e3a444cfa0a145abd33e8efe9f625c9b",
+      "modified": false
+    },
+    "text/v2/internal/oksvg/path_style.go": {
+      "upstream_sha256": "fdbc14fc065cd55c08e7179bd969aff7199891f518766ab048461349f810c7a3",
+      "retained_sha256": "fdbc14fc065cd55c08e7179bd969aff7199891f518766ab048461349f810c7a3",
+      "modified": false
+    },
+    "text/v2/internal/oksvg/public.go": {
+      "upstream_sha256": "d99b5f6c6e560df27d5144d13e344a50f96d7eaa559b5bf7ecc9bc44d855f670",
+      "retained_sha256": "d99b5f6c6e560df27d5144d13e344a50f96d7eaa559b5bf7ecc9bc44d855f670",
+      "modified": false
+    },
+    "text/v2/internal/oksvg/README.md": {
+      "upstream_sha256": "bb5d8f1f06df4f3507260a025e41937c1cd1a891a112a1d15fd68e2702262f2e",
+      "retained_sha256": "bb5d8f1f06df4f3507260a025e41937c1cd1a891a112a1d15fd68e2702262f2e",
+      "modified": false
+    },
+    "text/v2/internal/oksvg/svg_icon.go": {
+      "upstream_sha256": "a30b91d48993b89919191545cc51b2981d5b6005eda0380be50f707f73bf6dfa",
+      "retained_sha256": "a30b91d48993b89919191545cc51b2981d5b6005eda0380be50f707f73bf6dfa",
+      "modified": false
+    },
+    "text/v2/internal/oksvg/svg_path.go": {
+      "upstream_sha256": "e372db80f3282e25e216c492e5dcb2a2fb589b0b9e113e46b26af732189147ff",
+      "retained_sha256": "e372db80f3282e25e216c492e5dcb2a2fb589b0b9e113e46b26af732189147ff",
+      "modified": false
+    },
+    "text/v2/internal/oksvg/utils.go": {
+      "upstream_sha256": "d047c1617321e165e7da8d405de4cf535e13ea282e558aa142101f7dc88c12e9",
+      "retained_sha256": "d047c1617321e165e7da8d405de4cf535e13ea282e558aa142101f7dc88c12e9",
+      "modified": false
+    },
+    "text/v2/internal/textutil/text.go": {
+      "upstream_sha256": "77b1a60d3f3d9cf93639ddf0979e03caaddb4cd1e965b4a7cf0e718d85254fe6",
+      "retained_sha256": "77b1a60d3f3d9cf93639ddf0979e03caaddb4cd1e965b4a7cf0e718d85254fe6",
+      "modified": false
+    },
+    "text/v2/internal/textutil/unicoderange.go": {
+      "upstream_sha256": "ba81b2a96ecd951330c54931291bfb1ea6f7afc0139843181de8d8a71b25ebb6",
+      "retained_sha256": "ba81b2a96ecd951330c54931291bfb1ea6f7afc0139843181de8d8a71b25ebb6",
+      "modified": false
+    },
+    "text/v2/layout.go": {
+      "upstream_sha256": "b941932b89f980d05195bea3c313df66dab6bd1d5aa5a61f199828ecdc90e6d3",
+      "retained_sha256": "b941932b89f980d05195bea3c313df66dab6bd1d5aa5a61f199828ecdc90e6d3",
+      "modified": false
+    },
+    "text/v2/limited.go": {
+      "upstream_sha256": "28f3f09d044a8da3863229733301d1aa115c55889ef3f64ba4be84ecb10dfde8",
+      "retained_sha256": "28f3f09d044a8da3863229733301d1aa115c55889ef3f64ba4be84ecb10dfde8",
+      "modified": false
+    },
+    "text/v2/metadata.go": {
+      "upstream_sha256": "8a2fc6738a5e7053eeca2e05cc3884bf1f98915e818f13d1ec9f87e9fc4e0792",
+      "retained_sha256": "8a2fc6738a5e7053eeca2e05cc3884bf1f98915e818f13d1ec9f87e9fc4e0792",
+      "modified": false
+    },
+    "text/v2/multi.go": {
+      "upstream_sha256": "eb7102dea96fcce5f963355aed221038993a897733314690b7d12ab5fbb3792d",
+      "retained_sha256": "eb7102dea96fcce5f963355aed221038993a897733314690b7d12ab5fbb3792d",
+      "modified": false
+    },
+    "text/v2/rgbapool.go": {
+      "upstream_sha256": "0deb25f68cf174141f4f98aa4aba2357ee727e587fb350cdda5a2ee17f5e33a5",
+      "retained_sha256": "0deb25f68cf174141f4f98aa4aba2357ee727e587fb350cdda5a2ee17f5e33a5",
+      "modified": false
+    },
+    "text/v2/text.go": {
+      "upstream_sha256": "8344ed9a054d1f1cb723317f3a98d2ade5ef9edc0489a85d2634668ca9d3da00",
+      "retained_sha256": "8344ed9a054d1f1cb723317f3a98d2ade5ef9edc0489a85d2634668ca9d3da00",
+      "modified": false
+    },
+    "vector/atlas.go": {
+      "upstream_sha256": "97e4d03b4964c40fcc9dc6d39a1e5f721cc92680c6c32976683e170804c72f70",
+      "retained_sha256": "97e4d03b4964c40fcc9dc6d39a1e5f721cc92680c6c32976683e170804c72f70",
+      "modified": false
+    },
+    "vector/fill.go": {
+      "upstream_sha256": "4c0d590764f92d23b417dfe869b106c0aeaef0c40fb34046d52320eab5baee0c",
+      "retained_sha256": "0f69f9914ca31cbb42341e9a8dd7df567cfb33ae87518f4e4aedf67be2e4a659",
+      "modified": true
+    },
+    "vector/path.go": {
+      "upstream_sha256": "fbf191ef8ecdcc08c67093a3d85e665d4cf7cac47d585e982140556a99f0a174",
+      "retained_sha256": "a2530c1f1ac193d24b34d69ad41cb01c1792cf5038701842044c0caf28b3ead0",
+      "modified": true
+    },
+    "vector/pathlegacy.go": {
+      "upstream_sha256": "e523ac5cab8bc4528d571f2b9fef6c1f82949629226e0506dbfd2d985898465e",
+      "retained_sha256": "e523ac5cab8bc4528d571f2b9fef6c1f82949629226e0506dbfd2d985898465e",
+      "modified": false
+    },
+    "vector/stencilshader.go": {
+      "upstream_sha256": "254d7eddd8516c68289831262fb59a52cd92a2571cf664ea6da9ccb3d835a641",
+      "retained_sha256": "254d7eddd8516c68289831262fb59a52cd92a2571cf664ea6da9ccb3d835a641",
+      "modified": false
+    },
+    "vector/stroke.go": {
+      "upstream_sha256": "bc2664db36a12294a2667628768a0125be97630f98e721bf425a7851b21bce9f",
+      "retained_sha256": "bc2664db36a12294a2667628768a0125be97630f98e721bf425a7851b21bce9f",
+      "modified": false
+    },
+    "vector/util.go": {
+      "upstream_sha256": "0945d2d051cef8a9adb8be0823fd0dd49f48abb29b14a4e10ff0465fabebb922",
+      "retained_sha256": "0945d2d051cef8a9adb8be0823fd0dd49f48abb29b14a4e10ff0465fabebb922",
+      "modified": false
+    },
+    "vibrate.go": {
+      "upstream_sha256": "e69c5efed7d596630e64aad8f8e66d3cdfd24c0aab3d74e7fd9ba1da823cb500",
+      "retained_sha256": "e69c5efed7d596630e64aad8f8e66d3cdfd24c0aab3d74e7fd9ba1da823cb500",
+      "modified": false
+    },
+    "window.go": {
+      "upstream_sha256": "ce045bd1fdc476b30bfb85c336d88984e109548b671d8fe9f02e28895001064d",
+      "retained_sha256": "ce045bd1fdc476b30bfb85c336d88984e109548b671d8fe9f02e28895001064d",
+      "modified": false
+    }
+  },
+  "local_files": {
+    "cmd/kagespirv/main.go": {
+      "sha256": "f2c33ba50c461eb85a4d0bcbae1a55952a8fddfba22cddae48a345cfb78c4de1",
+      "purpose": "Rain build-time Kage to SPIR-V compilation and uniform layout"
+    },
+    "internal/gamepaddb/rain_deferred_windows_test.go": {
+      "sha256": "19aa40e4444020a2052d87ec80a50d75b682cda92c4ede6282c9d5fed3212c76",
+      "purpose": "Windows deferred database equivalence, first-reader, override, error atomicity and concurrent first-use tests"
+    },
+    "internal/glfw/rain_client_frame_windows.go": {
+      "sha256": "3145c486727a8b63e2bffedcf5acd7d60b379ef7f87c4c69fd1ea2a89a5f42ad",
+      "purpose": "Rain borderless native transition sizing and work-area regression checks"
+    },
+    "internal/glfw/rain_client_frame_windows_test.go": {
+      "sha256": "24e9745047ee1679da24e595bff598e7e2fbfe668cd1f7b50e777cab08353805",
+      "purpose": "Rain borderless native transition sizing and work-area regression checks"
+    },
+    "internal/graphics/compact_texture_test.go": {
+      "sha256": "28f9989ff1c9a3e8057f1168c745e70b1c8ddd26dbd67695673d7fe7e02f3cab",
+      "purpose": "Rain-local compact texture boundary and unchanged projection policy tests"
+    },
+    "internal/graphics/rain_bytes_pool_test.go": {
+      "sha256": "19a4d489cb3fd7d467d4cb92eada0cde644acb443014515d2831a2726b55e87b",
+      "purpose": "Rain-local native Vulkan, presentation, ABI or lifecycle regression test"
+    },
+    "internal/graphics/rain_transfer_size_test.go": {
+      "sha256": "a334614418d422e47102027f0b54548a6c0e0b805e978a04338f3aa7d8db25da",
+      "purpose": "Rain-local native Vulkan, presentation, ABI or lifecycle regression test"
+    },
+    "internal/graphicscommand/rain_geometry_test.go": {
+      "sha256": "d0debfa61189cccdd72359f70d5f0d68a6d7676b35d09e55067dd6e83dafbd06",
+      "purpose": "Rain-local native Vulkan, presentation, ABI or lifecycle regression test"
+    },
+    "internal/graphicscommand/rain_pool_test.go": {
+      "sha256": "beb805331b15ffe415de548c43c304cff050410a72042dea767a8b79de775d73",
+      "purpose": "Completed command releases stale image, shader, vertex and uniform references without mutating shared contents or reusable numeric regions"
+    },
+    "internal/graphicscommand/rain_shader_failure_test.go": {
+      "sha256": "0cb4b9b543aa9ac8f8c046b1429a4a928c608fa06078c78b0153b0b6fb35e610",
+      "purpose": "Rain-local native Vulkan, presentation, ABI or lifecycle regression test"
+    },
+    "internal/graphicscommand/rain_shutdown_test.go": {
+      "sha256": "03548c1a2cb2445bc18e2d9187da751addae8280934e33a468498f7080012c54",
+      "purpose": "Rain-local native Vulkan, presentation, ABI or lifecycle regression test"
+    },
+    "internal/graphicsdriver/directx/vulkan_presenter_windows_amd64.go": {
+      "sha256": "1e2756c768794c4d85a85b51e3dff4890046d79ac7ce32a902df39dce19a181f",
+      "purpose": "Rain shared GPU texture transport to the premultiplied DirectComposition presenter"
+    },
+    "internal/graphicsdriver/directx/vulkan_presenter_windows_amd64_test.go": {
+      "sha256": "b90d3f702353221d748ac1d7d6f9c4eca9211ef9712fa110ffb1d0357be72192",
+      "purpose": "Rain-local native Vulkan, presentation, ABI or lifecycle regression test"
+    },
+    "internal/graphicsdriver/vulkan/abi_windows_amd64_test.go": {
+      "sha256": "6fd693c5903234bccd34e2a81018f195b8804d6419b2950dba6922e6ed25eab1",
+      "purpose": "Rain-local native Vulkan, presentation, ABI or lifecycle regression test"
+    },
+    "internal/graphicsdriver/vulkan/canvas_windows_amd64_test.go": {
+      "sha256": "000e82c929c28d70d955f7873d767ae9883c2e20bbf3aacca480ec4f7f79d7be",
+      "purpose": "Rain-local native Vulkan, presentation, ABI or lifecycle regression test"
+    },
+    "internal/graphicsdriver/vulkan/composition_windows_amd64.go": {
+      "sha256": "9bb9886408c05ef84a280da116f355ee33f7ff01af807420432c5256be2258ed",
+      "purpose": "Rain native Windows amd64 Vulkan GPU driver, CGO disabled"
+    },
+    "internal/graphicsdriver/vulkan/composition_windows_amd64_test.go": {
+      "sha256": "8cdec333b1a0e5a5343c0a312f4621469f5ef800af8b281cebe461af916dd6c6",
+      "purpose": "Rain-local native Vulkan, presentation, ABI or lifecycle regression test"
+    },
+    "internal/graphicsdriver/vulkan/descriptors_windows_amd64_test.go": {
+      "sha256": "9ad3e96b327568e00c38f672f667470e4995257d50bd2e1cb7120a27fbb11d07",
+      "purpose": "Rain-local native Vulkan, presentation, ABI or lifecycle regression test"
+    },
+    "internal/graphicsdriver/vulkan/device_windows_amd64.go": {
+      "sha256": "c852cc409b6fbc2930315a8bf15177ad6e001de4ab20f35f372b51d0f9c12bf7",
+      "purpose": "Rain native Windows amd64 Vulkan GPU driver, CGO disabled"
+    },
+    "internal/graphicsdriver/vulkan/draw_windows_amd64.go": {
+      "sha256": "cb59de6a9a5f6127d1a064577921ae9712a8c3a064123bf80b7b11a8909b5fa5",
+      "purpose": "Rain native Windows amd64 Vulkan GPU driver, CGO disabled"
+    },
+    "internal/graphicsdriver/vulkan/graphics_windows_amd64.go": {
+      "sha256": "07b680b68370bc0f0f5332628d24db23f075884076b9d0ab2e63863201860b88",
+      "purpose": "Rain native Windows amd64 Vulkan GPU driver, CGO disabled"
+    },
+    "internal/graphicsdriver/vulkan/idle_windows_amd64_test.go": {
+      "sha256": "ac19b6a50f2a1f05266fee3dbca31f96e11768e84000973dd86dc03d14b08adf",
+      "purpose": "Rain-local native Vulkan, presentation, ABI or lifecycle regression test"
+    },
+    "internal/graphicsdriver/vulkan/layered_windows_amd64.go": {
+      "sha256": "18d0e18403cb5f27b67e2457c48a567d3382f947d5fd22dc488b243cfde7184f",
+      "purpose": "Rain native Windows amd64 Vulkan GPU driver, CGO disabled"
+    },
+    "internal/graphicsdriver/vulkan/pointer_windows_amd64_test.go": {
+      "sha256": "ff5a6e1f59fb7d85ab2e54423b5701d3c23e575ad066108ab3b1aa1460df008c",
+      "purpose": "Rain-local native Vulkan, presentation, ABI or lifecycle regression test"
+    },
+    "internal/graphicsdriver/vulkan/presentation_windows_amd64.go": {
+      "sha256": "a23e930c250c1eda89eb3842ce7f183eb5e1498b2ae0e0996eb51d5353803098",
+      "purpose": "Rain native Windows amd64 Vulkan GPU driver, CGO disabled"
+    },
+    "internal/graphicsdriver/vulkan/render_pass_windows_amd64_test.go": {
+      "sha256": "18d77b0839068323a3ebc9be16634e5084789ed8008724e3377d4e3c68237cae",
+      "purpose": "Rain-local native Vulkan, presentation, ABI or lifecycle regression test"
+    },
+    "internal/graphicsdriver/vulkan/scalar_windows_amd64_test.go": {
+      "sha256": "0ad8fb535b2aa9a9fe85aa19ce4b57c3ca96323ab62e6bf5e2d064648f01182a",
+      "purpose": "Rain-local native Vulkan, presentation, ABI or lifecycle regression test"
+    },
+    "internal/graphicsdriver/vulkan/shader_windows_amd64.go": {
+      "sha256": "2c4462dbcb9e2fb90fe62d69f5244c0c4de7adf2c30f3cfeeb7f3ee3a8b3abe3",
+      "purpose": "Rain native Windows amd64 Vulkan GPU driver, CGO disabled"
+    },
+    "internal/graphicsdriver/vulkan/state_windows_amd64_test.go": {
+      "sha256": "956360efb4f6f4098409cbab8f3f62c4d14f471c2cae6bd3a6c156da89c10ef0",
+      "purpose": "Rain-local native Vulkan, presentation, ABI or lifecycle regression test"
+    },
+    "internal/graphicsdriver/vulkan/timing_windows_amd64.go": {
+      "sha256": "aaf99d5a830e6a74916186dea8ec3c63586087f993d1749dffd2f136ca7d46ca",
+      "purpose": "Rain native Windows amd64 Vulkan GPU driver, CGO disabled"
+    },
+    "internal/graphicsdriver/vulkan/timing_windows_amd64_test.go": {
+      "sha256": "7878c7be2e5200fc52285284856dc80e23bc6b46e07aab88b3521a92f0023ca4",
+      "purpose": "Rain-local native Vulkan, presentation, ABI or lifecycle regression test"
+    },
+    "internal/graphicsdriver/vulkan/triangle_windows_amd64.go": {
+      "sha256": "d83c1baffab6f3ffb73065dcbb54b311e59930fcfef208a6bc1086f781ce93cf",
+      "purpose": "Rain native Windows amd64 Vulkan GPU driver, CGO disabled"
+    },
+    "internal/graphicsdriver/vulkan/upload_windows_amd64.go": {
+      "sha256": "b2d70b08edc7452828357802c15f6ada9089ba3700abe99a89d9b11c8562b0af",
+      "purpose": "Rain native Windows amd64 Vulkan GPU driver, CGO disabled"
+    },
+    "internal/graphicsdriver/vulkan/upload_windows_amd64_test.go": {
+      "sha256": "09ce1a3db3cd0b4fe47af45ad25f5fa54a1bfc5ed9085defc1a46b30df920363",
+      "purpose": "Rain-local native Vulkan, presentation, ABI or lifecycle regression test"
+    },
+    "internal/packing/packing_test.go": {
+      "sha256": "bba6122c7438b8b94890f47c3d1490a9864381413bff7b9f0ecc01911d8ae690",
+      "purpose": "Rain-local native Vulkan, presentation, ABI or lifecycle regression test"
+    },
+    "internal/shaderir/rain_reflection_test.go": {
+      "sha256": "6ce8395aaa7eb2de59a3ed8cfbfd1bc2c8ca484abfc1094b619ed170121eaaef",
+      "purpose": "Rain-local native Vulkan, presentation, ABI or lifecycle regression test"
+    },
+    "internal/shaderir/spirv/source.go": {
+      "sha256": "b76c1b2367684c7b092fecca10598544aa60339b27449976fe826cf396be9edd",
+      "purpose": "Rain build-time Kage to SPIR-V compilation and uniform layout"
+    },
+    "internal/shaderir/spirv/uniforms.go": {
+      "sha256": "a0fbd5744fddc75821ae76fd819f08f039dc8c598b5369aa3421dfd89aafb793",
+      "purpose": "Rain build-time Kage to SPIR-V compilation and uniform layout"
+    },
+    "internal/shaderir/spirv/uniforms_test.go": {
+      "sha256": "a819c1e2faee7ce32ee13b61842e36ea12e706bf0f1a8c2b61242598b1b6d0b5",
+      "purpose": "Rain-local native Vulkan, presentation, ABI or lifecycle regression test"
+    },
+    "internal/ui/rain_uniform_test.go": {
+      "sha256": "771fa42bee0668ff4c5c4d932d6c158d55eebdd117ec9843aa682ba9400945ff",
+      "purpose": "Rain-local native Vulkan, presentation, ABI or lifecycle regression test"
+    },
+    "internal/ui/ui_vulkan_windows_amd64.go": {
+      "sha256": "faca3d3787a67237c93d72d7c897689d62606d8eac860e21d5290e9e7bed664d",
+      "purpose": "Rain native Vulkan registration and Windows UI integration"
+    },
+    "rain_pixels_test.go": {
+      "sha256": "b998f1c0336bab832d6bc56aec463da404fd6971b5b4a0e329af69a2fd1eee37",
+      "purpose": "Rain-local native Vulkan, presentation, ABI or lifecycle regression test"
+    },
+    "vector/rain_stencil_test.go": {
+      "sha256": "bb3076a5b73105b703a4576f314e09905575de1450a8609361f7cdb9ff9029d3",
+      "purpose": "Rain-local native Vulkan, presentation, ABI or lifecycle regression test"
+    },
+    "vulkan_windows_amd64.go": {
+      "sha256": "dce0aacad4d1d27c1a08bffa8cd7b5530d7de8b8297322657a58e4173b7c9dcd",
+      "purpose": "Rain native Vulkan registration and Windows UI integration"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+//kage:unit pixels
+package main
+var Size vec2
+var Tint vec4
+func Fragment(dst vec4,src vec2,color vec4) vec4 {
+ p:=src-imageSrc0Origin()
+ x:=p.x/Size.x
+ edge:=clamp(x/.14,0,1)*clamp((1-x)/.14,0,1)
+ fill:=imageSrc0At(src).a*mix(.26,0,p.y/Size.y)*edge
+ line:=imageSrc1At(src).a*clamp(x/.12,0,1)
+ a:=clamp(fill+line,0,1)*Tint.a
+ return vec4(Tint.rgb*a,a)
+}

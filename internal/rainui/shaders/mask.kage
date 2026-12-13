@@ -1,0 +1,21 @@
+//kage:unit pixels
+package main
+var Size, MaterialSpan vec2
+var TextMask, Radius, Opacity, RingWidth float
+func material(p vec2)vec4{
+ q:=p-.5;i:=floor(q)+.5;f:=fract(q)
+ low:=imageSrc0Origin()+.5;high:=imageSrc0Origin()+imageSrc0Size()-.5
+ return mix(mix(imageSrc0At(clamp(i,low,high)),imageSrc0At(clamp(i+vec2(1,0),low,high)),f.x),mix(imageSrc0At(clamp(i+vec2(0,1),low,high)),imageSrc0At(clamp(i+1,low,high)),f.x),f.y)
+}
+func Fragment(position vec4,texCoord vec2,color vec4)vec4{
+ p:=texCoord-imageSrc0Origin()
+ uv:=p/Size
+ c:=material(imageSrc0Origin()+(.5+(uv-.5)*MaterialSpan)*imageSrc0Size())
+ alpha:=1.0
+ if TextMask>0{alpha=imageSrc1AtFromSrc0Pos(texCoord).a}else{
+  d:=length(max(abs(p-Size*.5)-Size*.5+Radius,0))-Radius
+  alpha=1-smoothstep(-.5,.5,d)
+  if TextMask<0{alpha*=smoothstep(-RingWidth-.5,-RingWidth+.5,d)}
+ }
+ return c*alpha*Opacity
+}

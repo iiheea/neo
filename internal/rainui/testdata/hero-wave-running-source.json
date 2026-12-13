@@ -1,0 +1,1788 @@
+{
+  "cases": [
+    {
+      "width": 1913,
+      "dpr": 1,
+      "source": "neo/src/Neo.App/Assets/HtmlShell",
+      "hashes": {
+        "index.html": "a416018c5b3a7323641f9f8b92a68988162a9cd67d3482325dd55315f05b91a2",
+        "css/liquid-glass.css": "dd5dae8d9bcf54492fca717141926901d0b1a7ec4d631d9ca2cf27ec4afc77c6",
+        "css/liquid-native.css": "f4f1cbfa64f5d3bfcc35fb86ac1ca695d02b6c3bbb4f1f4d3214141f41b57f86"
+      },
+      "version": {
+        "protocolVersion": "1.3",
+        "product": "Edg/156.0.4314.58",
+        "revision": "@7806b68d20d1c1273d5b07b4f4de18e8f5852581",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0",
+        "jsVersion": "15.6.12.10"
+      },
+      "capture": "artifacts\\wave-running-cycle-1913-1\\reference.json",
+      "captureSHA256": "a148aa8ce733b5f913aa647ed7640df2e73e27769f4d03cf30821105790b456f",
+      "phases": [
+        {
+          "name": "idle",
+          "timeline": 1960.9,
+          "waves": [
+            {
+              "classes": "hero-wave wave-back",
+              "opacity": "0.48",
+              "transform": "matrix(1, 0, 0, 1, 0, -4)",
+              "animations": [
+                {
+                  "time": 0,
+                  "state": "paused",
+                  "rate": 1
+                }
+              ]
+            },
+            {
+              "classes": "hero-wave wave-front",
+              "opacity": "0.48",
+              "transform": "matrix(1, 0, 0, 1, -6, 4)",
+              "animations": [
+                {
+                  "time": 0,
+                  "state": "paused",
+                  "rate": 1
+                }
+              ]
+            }
+          ],
+          "frameCount": 8,
+          "paintKeys": [
+            [
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 659
+                },
+                "front": false,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    576,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  551,
+                  220
+                ]
+              },
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 659
+                },
+                "front": true,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    256,
+                    0,
+                    448,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  256,
+                  0,
+                  423,
+                  220
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "name": "running",
+          "timeline": 4410.9,
+          "waves": [
+            {
+              "classes": "hero-wave wave-back",
+              "opacity": "1",
+              "transform": "matrix(1, 0, 0, 1.01294, -6.03833, -0.118219)",
+              "animations": [
+                {
+                  "time": 1724.987000209838,
+                  "state": "running",
+                  "rate": 1
+                }
+              ]
+            },
+            {
+              "classes": "hero-wave wave-front",
+              "opacity": "1",
+              "transform": "matrix(1, 0, 0, 0.980206, 5.87668, -2.59816)",
+              "animations": [
+                {
+                  "time": 1724.987000209838,
+                  "state": "running",
+                  "rate": 1
+                }
+              ]
+            }
+          ],
+          "frameCount": 26,
+          "paintKeys": [
+            [
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 659
+                },
+                "front": false,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    576,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  551,
+                  220
+                ]
+              },
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 659
+                },
+                "front": true,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    256,
+                    0,
+                    448,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  256,
+                  0,
+                  423,
+                  220
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "name": "cycle",
+          "timeline": 22748.3,
+          "waves": [
+            {
+              "classes": "hero-wave wave-back",
+              "opacity": "1",
+              "transform": "matrix(1, 0, 0, 1.01723, -8.38028, 2.95647)",
+              "animations": [
+                {
+                  "time": 20062.387000209837,
+                  "state": "running",
+                  "rate": 1
+                }
+              ]
+            },
+            {
+              "classes": "hero-wave wave-front",
+              "opacity": "1",
+              "transform": "matrix(1, 0, 0, 0.970789, 11.7371, -5.85541)",
+              "animations": [
+                {
+                  "time": 20062.387000209837,
+                  "state": "running",
+                  "rate": 1
+                }
+              ]
+            }
+          ],
+          "frameCount": 22,
+          "paintKeys": [
+            [
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 659
+                },
+                "front": false,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    576,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  551,
+                  220
+                ]
+              },
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 659
+                },
+                "front": true,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    256,
+                    0,
+                    448,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  256,
+                  0,
+                  423,
+                  220
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "name": "paused",
+          "timeline": 25306.7,
+          "waves": [
+            {
+              "classes": "hero-wave wave-back",
+              "opacity": "0.48",
+              "transform": "matrix(1, 0, 0, 0.980626, 7.72451, -2.89982)",
+              "animations": [
+                {
+                  "time": 22199.987000209836,
+                  "state": "paused",
+                  "rate": 1
+                }
+              ]
+            },
+            {
+              "classes": "hero-wave wave-front",
+              "opacity": "0.48",
+              "transform": "matrix(1, 0, 0, 0.992559, -1.53545, 1.51969)",
+              "animations": [
+                {
+                  "time": 22199.987000209836,
+                  "state": "paused",
+                  "rate": 1
+                }
+              ]
+            }
+          ],
+          "frameCount": 14,
+          "paintKeys": [
+            [
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 659
+                },
+                "front": false,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    576,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  551,
+                  220
+                ]
+              },
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 659
+                },
+                "front": true,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    256,
+                    0,
+                    448,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  256,
+                  0,
+                  423,
+                  220
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "name": "resumed",
+          "timeline": 27948.4,
+          "waves": [
+            {
+              "classes": "hero-wave wave-back",
+              "opacity": "1",
+              "transform": "matrix(1, 0, 0, 0.985019, 5.79183, -2.19703)",
+              "animations": [
+                {
+                  "time": 23329.149000126123,
+                  "state": "running",
+                  "rate": 1
+                }
+              ]
+            },
+            {
+              "classes": "hero-wave wave-front",
+              "opacity": "1",
+              "transform": "matrix(1, 0, 0, 0.999885, -5.9312, 3.96178)",
+              "animations": [
+                {
+                  "time": 23329.149000126123,
+                  "state": "running",
+                  "rate": 1
+                }
+              ]
+            }
+          ],
+          "frameCount": 26,
+          "paintKeys": [
+            [
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 659
+                },
+                "front": false,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    576,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  551,
+                  220
+                ]
+              },
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 659
+                },
+                "front": true,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    256,
+                    0,
+                    448,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  256,
+                  0,
+                  423,
+                  220
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "dpr": 1,
+      "source": "neo/src/Neo.App/Assets/HtmlShell",
+      "hashes": {
+        "index.html": "a416018c5b3a7323641f9f8b92a68988162a9cd67d3482325dd55315f05b91a2",
+        "css/liquid-glass.css": "dd5dae8d9bcf54492fca717141926901d0b1a7ec4d631d9ca2cf27ec4afc77c6",
+        "css/liquid-native.css": "f4f1cbfa64f5d3bfcc35fb86ac1ca695d02b6c3bbb4f1f4d3214141f41b57f86"
+      },
+      "version": {
+        "protocolVersion": "1.3",
+        "product": "Edg/156.0.4314.58",
+        "revision": "@7806b68d20d1c1273d5b07b4f4de18e8f5852581",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0",
+        "jsVersion": "15.6.12.10"
+      },
+      "capture": "artifacts\\wave-running-cycle-1280-1\\reference.json",
+      "captureSHA256": "6692411f845380e98339bbe0bcbed34216343c69cbf25d3114f3f4b245761719",
+      "phases": [
+        {
+          "name": "idle",
+          "timeline": 1513.1,
+          "waves": [
+            {
+              "classes": "hero-wave wave-back",
+              "opacity": "0.48",
+              "transform": "matrix(1, 0, 0, 1, 0, -4)",
+              "animations": [
+                {
+                  "time": 0,
+                  "state": "paused",
+                  "rate": 1
+                }
+              ]
+            },
+            {
+              "classes": "hero-wave wave-front",
+              "opacity": "0.48",
+              "transform": "matrix(1, 0, 0, 1, -6, 4)",
+              "animations": [
+                {
+                  "time": 0,
+                  "state": "paused",
+                  "rate": 1
+                }
+              ]
+            }
+          ],
+          "frameCount": 9,
+          "paintKeys": [
+            [
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 405
+                },
+                "front": false,
+                "raster": [
+                  1,
+                  1
+                ],
+                "tiles": [
+                  [
+                    0,
+                    0,
+                    448,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  0,
+                  0,
+                  405,
+                  213
+                ]
+              },
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 405
+                },
+                "front": true,
+                "raster": [
+                  1,
+                  1
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    320,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  277,
+                  213
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "name": "running",
+          "timeline": 4163.1,
+          "waves": [
+            {
+              "classes": "hero-wave wave-back",
+              "opacity": "1",
+              "transform": "matrix(1, 0, 0, 1.01294, -6.03824, -0.118276)",
+              "animations": [
+                {
+                  "time": 1724.973000115156,
+                  "state": "running",
+                  "rate": 1
+                }
+              ]
+            },
+            {
+              "classes": "hero-wave wave-front",
+              "opacity": "1",
+              "transform": "matrix(1, 0, 0, 0.980206, 5.87654, -2.59808)",
+              "animations": [
+                {
+                  "time": 1724.973000115156,
+                  "state": "running",
+                  "rate": 1
+                }
+              ]
+            }
+          ],
+          "frameCount": 26,
+          "paintKeys": [
+            [
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 405
+                },
+                "front": false,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    320,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  290,
+                  220
+                ]
+              },
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 405
+                },
+                "front": true,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    320,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  290,
+                  220
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "name": "cycle",
+          "timeline": 23234,
+          "waves": [
+            {
+              "classes": "hero-wave wave-back",
+              "opacity": "1",
+              "transform": "matrix(1, 0, 0, 1.00109, -1.28074, 0.374814)",
+              "animations": [
+                {
+                  "time": 20795.873000115156,
+                  "state": "running",
+                  "rate": 1
+                }
+              ]
+            },
+            {
+              "classes": "hero-wave wave-front",
+              "opacity": "1",
+              "transform": "matrix(1, 0, 0, 0.971775, 10.935, -5.40836)",
+              "animations": [
+                {
+                  "time": 20795.873000115156,
+                  "state": "running",
+                  "rate": 1
+                }
+              ]
+            }
+          ],
+          "frameCount": 26,
+          "paintKeys": [
+            [
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 405
+                },
+                "front": false,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    320,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  290,
+                  220
+                ]
+              },
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 405
+                },
+                "front": true,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    320,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  290,
+                  220
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "name": "paused",
+          "timeline": 26367.3,
+          "waves": [
+            {
+              "classes": "hero-wave wave-back",
+              "opacity": "0.48",
+              "transform": "matrix(1, 0, 0, 0.987687, 4.61777, -1.7701)",
+              "animations": [
+                {
+                  "time": 23520.773000115158,
+                  "state": "paused",
+                  "rate": 1
+                }
+              ]
+            },
+            {
+              "classes": "hero-wave wave-front",
+              "opacity": "0.48",
+              "transform": "matrix(1, 0, 0, 0.999273, -5.56385, 3.7577)",
+              "animations": [
+                {
+                  "time": 23520.773000115158,
+                  "state": "paused",
+                  "rate": 1
+                }
+              ]
+            }
+          ],
+          "frameCount": 13,
+          "paintKeys": [
+            [
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 405
+                },
+                "front": false,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    320,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  290,
+                  220
+                ]
+              },
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 405
+                },
+                "front": true,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    320,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  290,
+                  220
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "name": "resumed",
+          "timeline": 28834,
+          "waves": [
+            {
+              "classes": "hero-wave wave-back",
+              "opacity": "1",
+              "transform": "matrix(1, 0, 0, 1.01124, -5.74356, 1.99766)",
+              "animations": [
+                {
+                  "time": 24649.963000090418,
+                  "state": "running",
+                  "rate": 1
+                }
+              ]
+            },
+            {
+              "classes": "hero-wave wave-front",
+              "opacity": "1",
+              "transform": "matrix(1, 0, 0, 0.985001, 2.99961, -0.999781)",
+              "animations": [
+                {
+                  "time": 24649.963000090418,
+                  "state": "running",
+                  "rate": 1
+                }
+              ]
+            }
+          ],
+          "frameCount": 26,
+          "paintKeys": [
+            [
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 405
+                },
+                "front": false,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    320,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  290,
+                  220
+                ]
+              },
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 405
+                },
+                "front": true,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    320,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  290,
+                  220
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1160,
+      "dpr": 1,
+      "source": "neo/src/Neo.App/Assets/HtmlShell",
+      "hashes": {
+        "index.html": "a416018c5b3a7323641f9f8b92a68988162a9cd67d3482325dd55315f05b91a2",
+        "css/liquid-glass.css": "dd5dae8d9bcf54492fca717141926901d0b1a7ec4d631d9ca2cf27ec4afc77c6",
+        "css/liquid-native.css": "f4f1cbfa64f5d3bfcc35fb86ac1ca695d02b6c3bbb4f1f4d3214141f41b57f86"
+      },
+      "version": {
+        "protocolVersion": "1.3",
+        "product": "Edg/156.0.4314.58",
+        "revision": "@7806b68d20d1c1273d5b07b4f4de18e8f5852581",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0",
+        "jsVersion": "15.6.12.10"
+      },
+      "capture": "artifacts\\wave-running-cycle-1160-1\\reference.json",
+      "captureSHA256": "d0502012352685650d761f8cfd1f3b663773a68fe4fa058c7ee1d76c5907f0d4",
+      "phases": [
+        {
+          "name": "idle",
+          "timeline": 1940.9,
+          "waves": [
+            {
+              "classes": "hero-wave wave-back",
+              "opacity": "0.48",
+              "transform": "matrix(1, 0, 0, 1, 0, -4)",
+              "animations": [
+                {
+                  "time": 0,
+                  "state": "paused",
+                  "rate": 1
+                }
+              ]
+            },
+            {
+              "classes": "hero-wave wave-front",
+              "opacity": "0.48",
+              "transform": "matrix(1, 0, 0, 1, -6, 4)",
+              "animations": [
+                {
+                  "time": 0,
+                  "state": "paused",
+                  "rate": 1
+                }
+              ]
+            }
+          ],
+          "frameCount": 10,
+          "paintKeys": [
+            [
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 733
+                },
+                "front": false,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    640,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  627,
+                  220
+                ]
+              },
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 733
+                },
+                "front": true,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    256,
+                    0,
+                    512,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  256,
+                  0,
+                  499,
+                  220
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "name": "running",
+          "timeline": 4657.6,
+          "waves": [
+            {
+              "classes": "hero-wave wave-back",
+              "opacity": "1",
+              "transform": "matrix(1, 0, 0, 1.01271, -5.93272, -0.186108)",
+              "animations": [
+                {
+                  "time": 1708.3549997419123,
+                  "state": "running",
+                  "rate": 1
+                }
+              ]
+            },
+            {
+              "classes": "hero-wave wave-front",
+              "opacity": "1",
+              "transform": "matrix(1, 0, 0, 0.980484, 5.70984, -2.50547)",
+              "animations": [
+                {
+                  "time": 1708.3549997419123,
+                  "state": "running",
+                  "rate": 1
+                }
+              ]
+            }
+          ],
+          "frameCount": 21,
+          "paintKeys": [
+            [
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 733
+                },
+                "front": false,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    640,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  627,
+                  220
+                ]
+              },
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 733
+                },
+                "front": true,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    256,
+                    0,
+                    512,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  256,
+                  0,
+                  499,
+                  220
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "name": "cycle",
+          "timeline": 22995.1,
+          "waves": [
+            {
+              "classes": "hero-wave wave-back",
+              "opacity": "1",
+              "transform": "matrix(1, 0, 0, 1.01755, -8.5203, 3.00738)",
+              "animations": [
+                {
+                  "time": 20045.854999741914,
+                  "state": "running",
+                  "rate": 1
+                }
+              ]
+            },
+            {
+              "classes": "hero-wave wave-front",
+              "opacity": "1",
+              "transform": "matrix(1, 0, 0, 0.970904, 11.6986, -5.8342)",
+              "animations": [
+                {
+                  "time": 20045.854999741914,
+                  "state": "running",
+                  "rate": 1
+                }
+              ]
+            }
+          ],
+          "frameCount": 26,
+          "paintKeys": [
+            [
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 733
+                },
+                "front": false,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    640,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  627,
+                  220
+                ]
+              },
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 733
+                },
+                "front": true,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    256,
+                    0,
+                    512,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  256,
+                  0,
+                  499,
+                  220
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "name": "paused",
+          "timeline": 25678.5,
+          "waves": [
+            {
+              "classes": "hero-wave wave-back",
+              "opacity": "0.48",
+              "transform": "matrix(1, 0, 0, 0.980242, 7.89369, -2.96134)",
+              "animations": [
+                {
+                  "time": 22312.454999741913,
+                  "state": "paused",
+                  "rate": 1
+                }
+              ]
+            },
+            {
+              "classes": "hero-wave wave-front",
+              "opacity": "0.48",
+              "transform": "matrix(1, 0, 0, 0.994146, -2.48758, 2.04865)",
+              "animations": [
+                {
+                  "time": 22312.454999741913,
+                  "state": "paused",
+                  "rate": 1
+                }
+              ]
+            }
+          ],
+          "frameCount": 13,
+          "paintKeys": [
+            [
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 733
+                },
+                "front": false,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    640,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  627,
+                  220
+                ]
+              },
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 733
+                },
+                "front": true,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    256,
+                    0,
+                    512,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  256,
+                  0,
+                  499,
+                  220
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "name": "resumed",
+          "timeline": 28220.1,
+          "waves": [
+            {
+              "classes": "hero-wave wave-back",
+              "opacity": "1",
+              "transform": "matrix(1, 0, 0, 0.986516, 5.13274, -1.95736)",
+              "animations": [
+                {
+                  "time": 23441.625999569147,
+                  "state": "running",
+                  "rate": 1
+                }
+              ]
+            },
+            {
+              "classes": "hero-wave wave-front",
+              "opacity": "1",
+              "transform": "matrix(1, 0, 0, 0.999592, -5.7552, 3.864)",
+              "animations": [
+                {
+                  "time": 23441.625999569147,
+                  "state": "running",
+                  "rate": 1
+                }
+              ]
+            }
+          ],
+          "frameCount": 27,
+          "paintKeys": [
+            [
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 733
+                },
+                "front": false,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    640,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  627,
+                  220
+                ]
+              },
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 733
+                },
+                "front": true,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    256,
+                    0,
+                    512,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  256,
+                  0,
+                  499,
+                  220
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width": 900,
+      "dpr": 1,
+      "source": "neo/src/Neo.App/Assets/HtmlShell",
+      "hashes": {
+        "index.html": "a416018c5b3a7323641f9f8b92a68988162a9cd67d3482325dd55315f05b91a2",
+        "css/liquid-glass.css": "dd5dae8d9bcf54492fca717141926901d0b1a7ec4d631d9ca2cf27ec4afc77c6",
+        "css/liquid-native.css": "f4f1cbfa64f5d3bfcc35fb86ac1ca695d02b6c3bbb4f1f4d3214141f41b57f86"
+      },
+      "version": {
+        "protocolVersion": "1.3",
+        "product": "Edg/156.0.4314.58",
+        "revision": "@7806b68d20d1c1273d5b07b4f4de18e8f5852581",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0",
+        "jsVersion": "15.6.12.10"
+      },
+      "capture": "artifacts\\wave-running-cycle-900-1\\reference.json",
+      "captureSHA256": "992d4fe2686f749e400c2dd6b93939fda9e355be1efaece9d394961b4ac35547",
+      "phases": [
+        {
+          "name": "idle",
+          "timeline": 1907,
+          "waves": [
+            {
+              "classes": "hero-wave wave-back",
+              "opacity": "0.48",
+              "transform": "matrix(1, 0, 0, 1, 0, -4)",
+              "animations": [
+                {
+                  "time": 0,
+                  "state": "paused",
+                  "rate": 1
+                }
+              ]
+            },
+            {
+              "classes": "hero-wave wave-front",
+              "opacity": "0.48",
+              "transform": "matrix(1, 0, 0, 1, -6, 4)",
+              "animations": [
+                {
+                  "time": 0,
+                  "state": "paused",
+                  "rate": 1
+                }
+              ]
+            }
+          ],
+          "frameCount": 10,
+          "paintKeys": [
+            [
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 524
+                },
+                "front": false,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    448,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  412,
+                  220
+                ]
+              },
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 524
+                },
+                "front": true,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    448,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  412,
+                  220
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "name": "running",
+          "timeline": 4632,
+          "waves": [
+            {
+              "classes": "hero-wave wave-back",
+              "opacity": "1",
+              "transform": "matrix(1, 0, 0, 1.013, -6.06501, -0.101066)",
+              "animations": [
+                {
+                  "time": 1729.182000055909,
+                  "state": "running",
+                  "rate": 1
+                }
+              ]
+            },
+            {
+              "classes": "hero-wave wave-front",
+              "opacity": "1",
+              "transform": "matrix(1, 0, 0, 0.980136, 5.91854, -2.62141)",
+              "animations": [
+                {
+                  "time": 1729.182000055909,
+                  "state": "running",
+                  "rate": 1
+                }
+              ]
+            }
+          ],
+          "frameCount": 26,
+          "paintKeys": [
+            [
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 524
+                },
+                "front": false,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    448,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  412,
+                  220
+                ]
+              },
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 524
+                },
+                "front": true,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    448,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  412,
+                  220
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "name": "cycle",
+          "timeline": 23082,
+          "waves": [
+            {
+              "classes": "hero-wave wave-back",
+              "opacity": "1",
+              "transform": "matrix(1, 0, 0, 1.01489, -7.35204, 2.58256)",
+              "animations": [
+                {
+                  "time": 20179.18200005591,
+                  "state": "running",
+                  "rate": 1
+                }
+              ]
+            },
+            {
+              "classes": "hero-wave wave-front",
+              "opacity": "1",
+              "transform": "matrix(1, 0, 0, 0.9702, 11.9332, -5.96325)",
+              "animations": [
+                {
+                  "time": 20179.18200005591,
+                  "state": "running",
+                  "rate": 1
+                }
+              ]
+            }
+          ],
+          "frameCount": 24,
+          "paintKeys": [
+            [
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 524
+                },
+                "front": false,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    448,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  412,
+                  220
+                ]
+              },
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 524
+                },
+                "front": true,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    448,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  412,
+                  220
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "name": "paused",
+          "timeline": 25765.3,
+          "waves": [
+            {
+              "classes": "hero-wave wave-back",
+              "opacity": "0.48",
+              "transform": "matrix(1, 0, 0, 0.98003, 7.98674, -2.99518)",
+              "animations": [
+                {
+                  "time": 22433.282000055908,
+                  "state": "paused",
+                  "rate": 1
+                }
+              ]
+            },
+            {
+              "classes": "hero-wave wave-front",
+              "opacity": "0.48",
+              "transform": "matrix(1, 0, 0, 0.995655, -3.39281, 2.55156)",
+              "animations": [
+                {
+                  "time": 22433.282000055908,
+                  "state": "paused",
+                  "rate": 1
+                }
+              ]
+            }
+          ],
+          "frameCount": 14,
+          "paintKeys": [
+            [
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 524
+                },
+                "front": false,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    448,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  412,
+                  220
+                ]
+              },
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 524
+                },
+                "front": true,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    448,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  412,
+                  220
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "name": "resumed",
+          "timeline": 28452.8,
+          "waves": [
+            {
+              "classes": "hero-wave wave-back",
+              "opacity": "1",
+              "transform": "matrix(1, 0, 0, 0.988208, 4.38855, -1.68675)",
+              "animations": [
+                {
+                  "time": 23554.10300004631,
+                  "state": "running",
+                  "rate": 1
+                }
+              ]
+            },
+            {
+              "classes": "hero-wave wave-front",
+              "opacity": "1",
+              "transform": "matrix(1, 0, 0, 0.99911, -5.46617, 3.70343)",
+              "animations": [
+                {
+                  "time": 23554.10300004631,
+                  "state": "running",
+                  "rate": 1
+                }
+              ]
+            }
+          ],
+          "frameCount": 26,
+          "paintKeys": [
+            [
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 524
+                },
+                "front": false,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    448,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  412,
+                  220
+                ]
+              },
+              {
+                "bounds": {
+                  "height": 213,
+                  "width": 524
+                },
+                "front": true,
+                "raster": [
+                  1.029999971389771,
+                  1.029999971389771
+                ],
+                "tiles": [
+                  [
+                    128,
+                    0,
+                    448,
+                    256
+                  ]
+                ],
+                "tiling": [
+                  128,
+                  0,
+                  412,
+                  220
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

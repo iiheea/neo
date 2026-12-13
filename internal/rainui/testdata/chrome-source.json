@@ -1,0 +1,2220 @@
+{
+  "fullDOM": true,
+  "source": "neo/src/Neo.App/Assets/HtmlShell",
+  "hashes": {
+    "index.html": "a416018c5b3a7323641f9f8b92a68988162a9cd67d3482325dd55315f05b91a2",
+    "css/liquid-glass.css": "dd5dae8d9bcf54492fca717141926901d0b1a7ec4d631d9ca2cf27ec4afc77c6",
+    "css/liquid-native.css": "f4f1cbfa64f5d3bfcc35fb86ac1ca695d02b6c3bbb4f1f4d3214141f41b57f86",
+    "js/liquid-app.js": "132e3d3f1766380d3d3679e30718f663065114201b48e0ae77923d54e3aa9b2a"
+  },
+  "frames": [
+    {
+      "width": 1913,
+      "dpr": 1,
+      "measured": {
+        ".stage-header": {
+          "x": 225,
+          "y": 10,
+          "w": 1678,
+          "h": 38,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        ".page-crumb": {
+          "x": 227,
+          "y": 18,
+          "w": 33.328125,
+          "h": 22,
+          "fontSize": "17px",
+          "fontWeight": "700",
+          "letterSpacing": "-0.34px",
+          "lineHeight": "normal",
+          "baseline": 36
+        },
+        ".floating-glass-bar": {
+          "x": 1723,
+          "y": 11,
+          "w": 178,
+          "h": 36,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper": {
+          "x": 1729,
+          "y": 16,
+          "w": 61,
+          "h": 26,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper>svg": {
+          "x": 1739,
+          "y": 22.5,
+          "w": 13,
+          "h": 13,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#wallpaper-label": {
+          "x": 1757,
+          "y": 21.5,
+          "w": 23,
+          "h": 15,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal",
+          "baseline": 33.5
+        },
+        ".bar-sep": {
+          "x": 1796,
+          "y": 22,
+          "w": 1,
+          "h": 14,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min": {
+          "x": 1803,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min>svg": {
+          "x": 1811.5,
+          "y": 23.5,
+          "w": 11,
+          "h": 11,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max": {
+          "x": 1835,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max>svg": {
+          "x": 1844,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close": {
+          "x": 1867,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close>svg": {
+          "x": 1876,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        }
+      }
+    },
+    {
+      "width": 1913,
+      "dpr": 1.25,
+      "measured": {
+        ".stage-header": {
+          "x": 225,
+          "y": 10,
+          "w": 1678,
+          "h": 38,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        ".page-crumb": {
+          "x": 227,
+          "y": 18,
+          "w": 33.328125,
+          "h": 22,
+          "fontSize": "17px",
+          "fontWeight": "700",
+          "letterSpacing": "-0.34px",
+          "lineHeight": "normal",
+          "baseline": 36
+        },
+        ".floating-glass-bar": {
+          "x": 1723,
+          "y": 11,
+          "w": 178,
+          "h": 36,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper": {
+          "x": 1729,
+          "y": 16,
+          "w": 61,
+          "h": 26,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper>svg": {
+          "x": 1739,
+          "y": 22.5,
+          "w": 13,
+          "h": 13,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#wallpaper-label": {
+          "x": 1757,
+          "y": 21.5,
+          "w": 23,
+          "h": 15,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal",
+          "baseline": 33.5
+        },
+        ".bar-sep": {
+          "x": 1796,
+          "y": 22,
+          "w": 1,
+          "h": 14,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min": {
+          "x": 1803,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min>svg": {
+          "x": 1811.5,
+          "y": 23.5,
+          "w": 11,
+          "h": 11,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max": {
+          "x": 1835,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max>svg": {
+          "x": 1844,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close": {
+          "x": 1867,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close>svg": {
+          "x": 1876,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        }
+      }
+    },
+    {
+      "width": 1913,
+      "dpr": 1.5,
+      "measured": {
+        ".stage-header": {
+          "x": 225,
+          "y": 10,
+          "w": 1678,
+          "h": 38,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        ".page-crumb": {
+          "x": 227,
+          "y": 18,
+          "w": 33.328125,
+          "h": 22,
+          "fontSize": "17px",
+          "fontWeight": "700",
+          "letterSpacing": "-0.34px",
+          "lineHeight": "normal",
+          "baseline": 36
+        },
+        ".floating-glass-bar": {
+          "x": 1723,
+          "y": 11,
+          "w": 178,
+          "h": 36,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper": {
+          "x": 1729,
+          "y": 16,
+          "w": 61,
+          "h": 26,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper>svg": {
+          "x": 1739,
+          "y": 22.5,
+          "w": 13,
+          "h": 13,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#wallpaper-label": {
+          "x": 1757,
+          "y": 21.5,
+          "w": 23,
+          "h": 15,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal",
+          "baseline": 33.5
+        },
+        ".bar-sep": {
+          "x": 1796,
+          "y": 22,
+          "w": 1,
+          "h": 14,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min": {
+          "x": 1803,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min>svg": {
+          "x": 1811.5,
+          "y": 23.5,
+          "w": 11,
+          "h": 11,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max": {
+          "x": 1835,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max>svg": {
+          "x": 1844,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close": {
+          "x": 1867,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close>svg": {
+          "x": 1876,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        }
+      }
+    },
+    {
+      "width": 1913,
+      "dpr": 2,
+      "measured": {
+        ".stage-header": {
+          "x": 225,
+          "y": 10,
+          "w": 1678,
+          "h": 38,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        ".page-crumb": {
+          "x": 227,
+          "y": 18,
+          "w": 33.328125,
+          "h": 22,
+          "fontSize": "17px",
+          "fontWeight": "700",
+          "letterSpacing": "-0.34px",
+          "lineHeight": "normal",
+          "baseline": 36
+        },
+        ".floating-glass-bar": {
+          "x": 1723,
+          "y": 11,
+          "w": 178,
+          "h": 36,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper": {
+          "x": 1729,
+          "y": 16,
+          "w": 61,
+          "h": 26,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper>svg": {
+          "x": 1739,
+          "y": 22.5,
+          "w": 13,
+          "h": 13,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#wallpaper-label": {
+          "x": 1757,
+          "y": 21.5,
+          "w": 23,
+          "h": 15,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal",
+          "baseline": 33.5
+        },
+        ".bar-sep": {
+          "x": 1796,
+          "y": 22,
+          "w": 1,
+          "h": 14,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min": {
+          "x": 1803,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min>svg": {
+          "x": 1811.5,
+          "y": 23.5,
+          "w": 11,
+          "h": 11,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max": {
+          "x": 1835,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max>svg": {
+          "x": 1844,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close": {
+          "x": 1867,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close>svg": {
+          "x": 1876,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        }
+      }
+    },
+    {
+      "width": 1280,
+      "dpr": 1,
+      "measured": {
+        ".stage-header": {
+          "x": 225,
+          "y": 10,
+          "w": 1045,
+          "h": 38,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        ".page-crumb": {
+          "x": 227,
+          "y": 18,
+          "w": 33.328125,
+          "h": 22,
+          "fontSize": "17px",
+          "fontWeight": "700",
+          "letterSpacing": "-0.34px",
+          "lineHeight": "normal",
+          "baseline": 36
+        },
+        ".floating-glass-bar": {
+          "x": 1090,
+          "y": 11,
+          "w": 178,
+          "h": 36,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper": {
+          "x": 1096,
+          "y": 16,
+          "w": 61,
+          "h": 26,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper>svg": {
+          "x": 1106,
+          "y": 22.5,
+          "w": 13,
+          "h": 13,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#wallpaper-label": {
+          "x": 1124,
+          "y": 21.5,
+          "w": 23,
+          "h": 15,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal",
+          "baseline": 33.5
+        },
+        ".bar-sep": {
+          "x": 1163,
+          "y": 22,
+          "w": 1,
+          "h": 14,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min": {
+          "x": 1170,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min>svg": {
+          "x": 1178.5,
+          "y": 23.5,
+          "w": 11,
+          "h": 11,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max": {
+          "x": 1202,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max>svg": {
+          "x": 1211,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close": {
+          "x": 1234,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close>svg": {
+          "x": 1243,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        }
+      }
+    },
+    {
+      "width": 1280,
+      "dpr": 1.25,
+      "measured": {
+        ".stage-header": {
+          "x": 225,
+          "y": 10,
+          "w": 1045,
+          "h": 38,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        ".page-crumb": {
+          "x": 227,
+          "y": 18,
+          "w": 33.328125,
+          "h": 22,
+          "fontSize": "17px",
+          "fontWeight": "700",
+          "letterSpacing": "-0.34px",
+          "lineHeight": "normal",
+          "baseline": 36
+        },
+        ".floating-glass-bar": {
+          "x": 1090,
+          "y": 11,
+          "w": 178,
+          "h": 36,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper": {
+          "x": 1096,
+          "y": 16,
+          "w": 61,
+          "h": 26,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper>svg": {
+          "x": 1106,
+          "y": 22.5,
+          "w": 13,
+          "h": 13,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#wallpaper-label": {
+          "x": 1124,
+          "y": 21.5,
+          "w": 23,
+          "h": 15,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal",
+          "baseline": 33.5
+        },
+        ".bar-sep": {
+          "x": 1163,
+          "y": 22,
+          "w": 1,
+          "h": 14,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min": {
+          "x": 1170,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min>svg": {
+          "x": 1178.5,
+          "y": 23.5,
+          "w": 11,
+          "h": 11,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max": {
+          "x": 1202,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max>svg": {
+          "x": 1211,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close": {
+          "x": 1234,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close>svg": {
+          "x": 1243,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        }
+      }
+    },
+    {
+      "width": 1280,
+      "dpr": 1.5,
+      "measured": {
+        ".stage-header": {
+          "x": 225,
+          "y": 10,
+          "w": 1045,
+          "h": 38,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        ".page-crumb": {
+          "x": 227,
+          "y": 18,
+          "w": 33.328125,
+          "h": 22,
+          "fontSize": "17px",
+          "fontWeight": "700",
+          "letterSpacing": "-0.34px",
+          "lineHeight": "normal",
+          "baseline": 36
+        },
+        ".floating-glass-bar": {
+          "x": 1090,
+          "y": 11,
+          "w": 178,
+          "h": 36,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper": {
+          "x": 1096,
+          "y": 16,
+          "w": 61,
+          "h": 26,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper>svg": {
+          "x": 1106,
+          "y": 22.5,
+          "w": 13,
+          "h": 13,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#wallpaper-label": {
+          "x": 1124,
+          "y": 21.5,
+          "w": 23,
+          "h": 15,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal",
+          "baseline": 33.5
+        },
+        ".bar-sep": {
+          "x": 1163,
+          "y": 22,
+          "w": 1,
+          "h": 14,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min": {
+          "x": 1170,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min>svg": {
+          "x": 1178.5,
+          "y": 23.5,
+          "w": 11,
+          "h": 11,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max": {
+          "x": 1202,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max>svg": {
+          "x": 1211,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close": {
+          "x": 1234,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close>svg": {
+          "x": 1243,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        }
+      }
+    },
+    {
+      "width": 1280,
+      "dpr": 2,
+      "measured": {
+        ".stage-header": {
+          "x": 225,
+          "y": 10,
+          "w": 1045,
+          "h": 38,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        ".page-crumb": {
+          "x": 227,
+          "y": 18,
+          "w": 33.328125,
+          "h": 22,
+          "fontSize": "17px",
+          "fontWeight": "700",
+          "letterSpacing": "-0.34px",
+          "lineHeight": "normal",
+          "baseline": 36
+        },
+        ".floating-glass-bar": {
+          "x": 1090,
+          "y": 11,
+          "w": 178,
+          "h": 36,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper": {
+          "x": 1096,
+          "y": 16,
+          "w": 61,
+          "h": 26,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper>svg": {
+          "x": 1106,
+          "y": 22.5,
+          "w": 13,
+          "h": 13,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#wallpaper-label": {
+          "x": 1124,
+          "y": 21.5,
+          "w": 23,
+          "h": 15,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal",
+          "baseline": 33.5
+        },
+        ".bar-sep": {
+          "x": 1163,
+          "y": 22,
+          "w": 1,
+          "h": 14,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min": {
+          "x": 1170,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min>svg": {
+          "x": 1178.5,
+          "y": 23.5,
+          "w": 11,
+          "h": 11,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max": {
+          "x": 1202,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max>svg": {
+          "x": 1211,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close": {
+          "x": 1234,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close>svg": {
+          "x": 1243,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        }
+      }
+    },
+    {
+      "width": 1160,
+      "dpr": 1,
+      "measured": {
+        ".stage-header": {
+          "x": 225,
+          "y": 10,
+          "w": 925,
+          "h": 38,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        ".page-crumb": {
+          "x": 227,
+          "y": 18,
+          "w": 33.328125,
+          "h": 22,
+          "fontSize": "17px",
+          "fontWeight": "700",
+          "letterSpacing": "-0.34px",
+          "lineHeight": "normal",
+          "baseline": 36
+        },
+        ".floating-glass-bar": {
+          "x": 970,
+          "y": 11,
+          "w": 178,
+          "h": 36,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper": {
+          "x": 976,
+          "y": 16,
+          "w": 61,
+          "h": 26,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper>svg": {
+          "x": 986,
+          "y": 22.5,
+          "w": 13,
+          "h": 13,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#wallpaper-label": {
+          "x": 1004,
+          "y": 21.5,
+          "w": 23,
+          "h": 15,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal",
+          "baseline": 33.5
+        },
+        ".bar-sep": {
+          "x": 1043,
+          "y": 22,
+          "w": 1,
+          "h": 14,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min": {
+          "x": 1050,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min>svg": {
+          "x": 1058.5,
+          "y": 23.5,
+          "w": 11,
+          "h": 11,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max": {
+          "x": 1082,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max>svg": {
+          "x": 1091,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close": {
+          "x": 1114,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close>svg": {
+          "x": 1123,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        }
+      }
+    },
+    {
+      "width": 1160,
+      "dpr": 1.25,
+      "measured": {
+        ".stage-header": {
+          "x": 225,
+          "y": 10,
+          "w": 925,
+          "h": 38,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        ".page-crumb": {
+          "x": 227,
+          "y": 18,
+          "w": 33.328125,
+          "h": 22,
+          "fontSize": "17px",
+          "fontWeight": "700",
+          "letterSpacing": "-0.34px",
+          "lineHeight": "normal",
+          "baseline": 36
+        },
+        ".floating-glass-bar": {
+          "x": 970,
+          "y": 11,
+          "w": 178,
+          "h": 36,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper": {
+          "x": 976,
+          "y": 16,
+          "w": 61,
+          "h": 26,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper>svg": {
+          "x": 986,
+          "y": 22.5,
+          "w": 13,
+          "h": 13,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#wallpaper-label": {
+          "x": 1004,
+          "y": 21.5,
+          "w": 23,
+          "h": 15,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal",
+          "baseline": 33.5
+        },
+        ".bar-sep": {
+          "x": 1043,
+          "y": 22,
+          "w": 1,
+          "h": 14,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min": {
+          "x": 1050,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min>svg": {
+          "x": 1058.5,
+          "y": 23.5,
+          "w": 11,
+          "h": 11,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max": {
+          "x": 1082,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max>svg": {
+          "x": 1091,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close": {
+          "x": 1114,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close>svg": {
+          "x": 1123,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        }
+      }
+    },
+    {
+      "width": 1160,
+      "dpr": 1.5,
+      "measured": {
+        ".stage-header": {
+          "x": 225,
+          "y": 10,
+          "w": 925,
+          "h": 38,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        ".page-crumb": {
+          "x": 227,
+          "y": 18,
+          "w": 33.328125,
+          "h": 22,
+          "fontSize": "17px",
+          "fontWeight": "700",
+          "letterSpacing": "-0.34px",
+          "lineHeight": "normal",
+          "baseline": 36
+        },
+        ".floating-glass-bar": {
+          "x": 970,
+          "y": 11,
+          "w": 178,
+          "h": 36,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper": {
+          "x": 976,
+          "y": 16,
+          "w": 61,
+          "h": 26,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper>svg": {
+          "x": 986,
+          "y": 22.5,
+          "w": 13,
+          "h": 13,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#wallpaper-label": {
+          "x": 1004,
+          "y": 21.5,
+          "w": 23,
+          "h": 15,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal",
+          "baseline": 33.5
+        },
+        ".bar-sep": {
+          "x": 1043,
+          "y": 22,
+          "w": 1,
+          "h": 14,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min": {
+          "x": 1050,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min>svg": {
+          "x": 1058.5,
+          "y": 23.5,
+          "w": 11,
+          "h": 11,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max": {
+          "x": 1082,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max>svg": {
+          "x": 1091,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close": {
+          "x": 1114,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close>svg": {
+          "x": 1123,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        }
+      }
+    },
+    {
+      "width": 1160,
+      "dpr": 2,
+      "measured": {
+        ".stage-header": {
+          "x": 225,
+          "y": 10,
+          "w": 925,
+          "h": 38,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        ".page-crumb": {
+          "x": 227,
+          "y": 18,
+          "w": 33.328125,
+          "h": 22,
+          "fontSize": "17px",
+          "fontWeight": "700",
+          "letterSpacing": "-0.34px",
+          "lineHeight": "normal",
+          "baseline": 36
+        },
+        ".floating-glass-bar": {
+          "x": 970,
+          "y": 11,
+          "w": 178,
+          "h": 36,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper": {
+          "x": 976,
+          "y": 16,
+          "w": 61,
+          "h": 26,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper>svg": {
+          "x": 986,
+          "y": 22.5,
+          "w": 13,
+          "h": 13,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#wallpaper-label": {
+          "x": 1004,
+          "y": 21.5,
+          "w": 23,
+          "h": 15,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal",
+          "baseline": 33.5
+        },
+        ".bar-sep": {
+          "x": 1043,
+          "y": 22,
+          "w": 1,
+          "h": 14,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min": {
+          "x": 1050,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min>svg": {
+          "x": 1058.5,
+          "y": 23.5,
+          "w": 11,
+          "h": 11,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max": {
+          "x": 1082,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max>svg": {
+          "x": 1091,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close": {
+          "x": 1114,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close>svg": {
+          "x": 1123,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        }
+      }
+    },
+    {
+      "width": 900,
+      "dpr": 1,
+      "measured": {
+        ".stage-header": {
+          "x": 225,
+          "y": 10,
+          "w": 665,
+          "h": 38,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        ".page-crumb": {
+          "x": 227,
+          "y": 18,
+          "w": 33.328125,
+          "h": 22,
+          "fontSize": "17px",
+          "fontWeight": "700",
+          "letterSpacing": "-0.34px",
+          "lineHeight": "normal",
+          "baseline": 36
+        },
+        ".floating-glass-bar": {
+          "x": 710,
+          "y": 11,
+          "w": 178,
+          "h": 36,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper": {
+          "x": 716,
+          "y": 16,
+          "w": 61,
+          "h": 26,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper>svg": {
+          "x": 726,
+          "y": 22.5,
+          "w": 13,
+          "h": 13,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#wallpaper-label": {
+          "x": 744,
+          "y": 21.5,
+          "w": 23,
+          "h": 15,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal",
+          "baseline": 33.5
+        },
+        ".bar-sep": {
+          "x": 783,
+          "y": 22,
+          "w": 1,
+          "h": 14,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min": {
+          "x": 790,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min>svg": {
+          "x": 798.5,
+          "y": 23.5,
+          "w": 11,
+          "h": 11,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max": {
+          "x": 822,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max>svg": {
+          "x": 831,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close": {
+          "x": 854,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close>svg": {
+          "x": 863,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        }
+      }
+    },
+    {
+      "width": 900,
+      "dpr": 1.25,
+      "measured": {
+        ".stage-header": {
+          "x": 225,
+          "y": 10,
+          "w": 665,
+          "h": 38,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        ".page-crumb": {
+          "x": 227,
+          "y": 18,
+          "w": 33.328125,
+          "h": 22,
+          "fontSize": "17px",
+          "fontWeight": "700",
+          "letterSpacing": "-0.34px",
+          "lineHeight": "normal",
+          "baseline": 36
+        },
+        ".floating-glass-bar": {
+          "x": 710,
+          "y": 11,
+          "w": 178,
+          "h": 36,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper": {
+          "x": 716,
+          "y": 16,
+          "w": 61,
+          "h": 26,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper>svg": {
+          "x": 726,
+          "y": 22.5,
+          "w": 13,
+          "h": 13,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#wallpaper-label": {
+          "x": 744,
+          "y": 21.5,
+          "w": 23,
+          "h": 15,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal",
+          "baseline": 33.5
+        },
+        ".bar-sep": {
+          "x": 783,
+          "y": 22,
+          "w": 1,
+          "h": 14,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min": {
+          "x": 790,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min>svg": {
+          "x": 798.5,
+          "y": 23.5,
+          "w": 11,
+          "h": 11,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max": {
+          "x": 822,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max>svg": {
+          "x": 831,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close": {
+          "x": 854,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close>svg": {
+          "x": 863,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        }
+      }
+    },
+    {
+      "width": 900,
+      "dpr": 1.5,
+      "measured": {
+        ".stage-header": {
+          "x": 225,
+          "y": 10,
+          "w": 665,
+          "h": 38,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        ".page-crumb": {
+          "x": 227,
+          "y": 18,
+          "w": 33.328125,
+          "h": 22,
+          "fontSize": "17px",
+          "fontWeight": "700",
+          "letterSpacing": "-0.34px",
+          "lineHeight": "normal",
+          "baseline": 36
+        },
+        ".floating-glass-bar": {
+          "x": 710,
+          "y": 11,
+          "w": 178,
+          "h": 36,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper": {
+          "x": 716,
+          "y": 16,
+          "w": 61,
+          "h": 26,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper>svg": {
+          "x": 726,
+          "y": 22.5,
+          "w": 13,
+          "h": 13,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#wallpaper-label": {
+          "x": 744,
+          "y": 21.5,
+          "w": 23,
+          "h": 15,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal",
+          "baseline": 33.5
+        },
+        ".bar-sep": {
+          "x": 783,
+          "y": 22,
+          "w": 1,
+          "h": 14,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min": {
+          "x": 790,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min>svg": {
+          "x": 798.5,
+          "y": 23.5,
+          "w": 11,
+          "h": 11,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max": {
+          "x": 822,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max>svg": {
+          "x": 831,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close": {
+          "x": 854,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close>svg": {
+          "x": 863,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        }
+      }
+    },
+    {
+      "width": 900,
+      "dpr": 2,
+      "measured": {
+        ".stage-header": {
+          "x": 225,
+          "y": 10,
+          "w": 665,
+          "h": 38,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        ".page-crumb": {
+          "x": 227,
+          "y": 18,
+          "w": 33.328125,
+          "h": 22,
+          "fontSize": "17px",
+          "fontWeight": "700",
+          "letterSpacing": "-0.34px",
+          "lineHeight": "normal",
+          "baseline": 36
+        },
+        ".floating-glass-bar": {
+          "x": 710,
+          "y": 11,
+          "w": 178,
+          "h": 36,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper": {
+          "x": 716,
+          "y": 16,
+          "w": 61,
+          "h": 26,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#btn-wallpaper>svg": {
+          "x": 726,
+          "y": 22.5,
+          "w": 13,
+          "h": 13,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#wallpaper-label": {
+          "x": 744,
+          "y": 21.5,
+          "w": 23,
+          "h": 15,
+          "fontSize": "11.5px",
+          "fontWeight": "560",
+          "letterSpacing": "normal",
+          "lineHeight": "normal",
+          "baseline": 33.5
+        },
+        ".bar-sep": {
+          "x": 783,
+          "y": 22,
+          "w": 1,
+          "h": 14,
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min": {
+          "x": 790,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-min>svg": {
+          "x": 798.5,
+          "y": 23.5,
+          "w": 11,
+          "h": 11,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max": {
+          "x": 822,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-max>svg": {
+          "x": 831,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close": {
+          "x": 854,
+          "y": 17,
+          "w": 28,
+          "h": 24,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        },
+        "#win-close>svg": {
+          "x": 863,
+          "y": 24,
+          "w": 10,
+          "h": 10,
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "letterSpacing": "normal",
+          "lineHeight": "normal"
+        }
+      }
+    }
+  ]
+}

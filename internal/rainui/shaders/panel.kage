@@ -1,0 +1,34 @@
+//kage:unit pixels
+package main
+var Size, Origin vec2
+var Tint, Rim vec4
+var Radius, Blur, Wallpaper float
+var BackdropScale vec2
+var Adjust vec3
+func sampleBackdrop(p vec2)vec4{
+ q:=p-.5;i:=floor(q)+.5;f:=fract(q)
+ low:=imageSrc0Origin()+.5;high:=imageSrc0Origin()+imageSrc0Size()-.5
+ return mix(mix(imageSrc0At(clamp(i,low,high)),imageSrc0At(clamp(i+vec2(1,0),low,high)),f.x),mix(imageSrc0At(clamp(i+vec2(0,1),low,high)),imageSrc0At(clamp(i+1,low,high)),f.x),f.y)
+}
+func Fragment(position vec4,texCoord vec2,color vec4)vec4{
+ p:=texCoord-imageSrc0Origin()
+ q:=abs(p-Size*.5)-Size*.5+Radius
+ d:=length(max(q,0))+min(max(q.x,q.y),0)-Radius
+ mask:=1-smoothstep(-.5,.5,d)
+ border:=smoothstep(-1.5,-.4,d)*mask
+ col:=vec4(0)
+ if Wallpaper>0 {
+  scale:=BackdropScale;if scale.x<=0{scale=vec2(1)}
+  col=sampleBackdrop((Origin+p)*scale+imageSrc0Origin())
+  if Adjust.x>0&&col.a>0{
+   rgb:=col.rgb/col.a
+   rgb=mix(vec3(dot(rgb,vec3(.2126,.7152,.0722))),rgb,Adjust.x)
+   rgb=(rgb-.5)*Adjust.y+.5
+   col.rgb=clamp(rgb*Adjust.z,0,1)*col.a
+  }
+ }
+ col=vec4(Tint.rgb*Tint.a,Tint.a)+col*(1-Tint.a)
+ edge:=vec4(Rim.rgb*Rim.a,Rim.a)*border
+ col=edge+col*(1-edge.a)
+ return col*mask
+}

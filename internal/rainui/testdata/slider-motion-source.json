@@ -1,0 +1,1861 @@
+{
+  "vertical": {
+    "options": {
+      "stiffness": 420,
+      "damping": 30,
+      "mass": 0.65
+    },
+    "samples": [
+      {
+        "time": 0,
+        "done": false,
+        "value": 0
+      },
+      {
+        "time": 0.016666666666666666,
+        "done": false,
+        "value": 0.06956283037711986
+      },
+      {
+        "time": 0.03333333333333333,
+        "done": false,
+        "value": 0.2165843214374087
+      },
+      {
+        "time": 0.05,
+        "done": false,
+        "value": 0.3813597146131368
+      },
+      {
+        "time": 0.06666666666666667,
+        "done": false,
+        "value": 0.5340333513890767
+      },
+      {
+        "time": 0.08333333333333333,
+        "done": false,
+        "value": 0.6622640300431467
+      },
+      {
+        "time": 0.1,
+        "done": false,
+        "value": 0.7633487479958638
+      },
+      {
+        "time": 0.11666666666666667,
+        "done": false,
+        "value": 0.8393840188546535
+      },
+      {
+        "time": 0.13333333333333333,
+        "done": false,
+        "value": 0.8944316577424016
+      },
+      {
+        "time": 0.15,
+        "done": false,
+        "value": 0.9329630334203232
+      },
+      {
+        "time": 0.16666666666666666,
+        "done": false,
+        "value": 0.9590876556671146
+      },
+      {
+        "time": 0.18333333333333332,
+        "done": false,
+        "value": 0.9762403689092183
+      },
+      {
+        "time": 0.2,
+        "done": false,
+        "value": 0.9871196409202548
+      },
+      {
+        "time": 0.21666666666666667,
+        "done": false,
+        "value": 0.9937498146188724
+      },
+      {
+        "time": 0.23333333333333334,
+        "done": false,
+        "value": 0.9975931205534673
+      },
+      {
+        "time": 0.25,
+        "done": false,
+        "value": 0.9996709279639742
+      },
+      {
+        "time": 0.26666666666666666,
+        "done": false,
+        "value": 1.000674317951297
+      },
+      {
+        "time": 0.2833333333333333,
+        "done": false,
+        "value": 1.001056067406068
+      },
+      {
+        "time": 0.3,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.31666666666666665,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.3333333333333333,
+        "done": false,
+        "value": 1.0008132822609601
+      },
+      {
+        "time": 0.35,
+        "done": false,
+        "value": 1.0006318824289049
+      },
+      {
+        "time": 0.36666666666666664,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.38333333333333336,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.4,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.4166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.43333333333333335,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.45,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.4666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.48333333333333334,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.55,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5833333333333334,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.65,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6666666666666666,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.75,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8333333333333334,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.85,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9166666666666666,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.95,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 1,
+        "done": true,
+        "value": 1
+      }
+    ]
+  },
+  "horizontal": {
+    "options": {
+      "stiffness": 410,
+      "damping": 29,
+      "mass": 0.62
+    },
+    "samples": [
+      {
+        "time": 0,
+        "done": false,
+        "value": 0
+      },
+      {
+        "time": 0.016666666666666666,
+        "done": false,
+        "value": 0.0709545322759435
+      },
+      {
+        "time": 0.03333333333333333,
+        "done": false,
+        "value": 0.220228094651841
+      },
+      {
+        "time": 0.05,
+        "done": false,
+        "value": 0.3866629501679836
+      },
+      {
+        "time": 0.06666666666666667,
+        "done": false,
+        "value": 0.540055665446558
+      },
+      {
+        "time": 0.08333333333333333,
+        "done": false,
+        "value": 0.6681935799575232
+      },
+      {
+        "time": 0.1,
+        "done": false,
+        "value": 0.768649167432391
+      },
+      {
+        "time": 0.11666666666666667,
+        "done": false,
+        "value": 0.8437874117811905
+      },
+      {
+        "time": 0.13333333333333333,
+        "done": false,
+        "value": 0.8978739997620432
+      },
+      {
+        "time": 0.15,
+        "done": false,
+        "value": 0.9355103075216512
+      },
+      {
+        "time": 0.16666666666666666,
+        "done": false,
+        "value": 0.9608735013687005
+      },
+      {
+        "time": 0.18333333333333332,
+        "done": false,
+        "value": 0.9774213470633366
+      },
+      {
+        "time": 0.2,
+        "done": false,
+        "value": 0.987847226329559
+      },
+      {
+        "time": 0.21666666666666667,
+        "done": false,
+        "value": 0.9941555513330019
+      },
+      {
+        "time": 0.23333333333333334,
+        "done": false,
+        "value": 0.9977829183032411
+      },
+      {
+        "time": 0.25,
+        "done": false,
+        "value": 0.9997250144497732
+      },
+      {
+        "time": 0.26666666666666666,
+        "done": false,
+        "value": 1.0006502176365122
+      },
+      {
+        "time": 0.2833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.3,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.31666666666666665,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.3333333333333333,
+        "done": false,
+        "value": 1.0007444623081325
+      },
+      {
+        "time": 0.35,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.36666666666666664,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.38333333333333336,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.4,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.4166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.43333333333333335,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.45,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.4666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.48333333333333334,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.55,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5833333333333334,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.65,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6666666666666666,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.75,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8333333333333334,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.85,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9166666666666666,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.95,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 1,
+        "done": true,
+        "value": 1
+      }
+    ]
+  },
+  "scale": {
+    "verticalX": [
+      {
+        "time": 0,
+        "done": false,
+        "value": 1.03
+      },
+      {
+        "time": 0.016666666666666666,
+        "done": false,
+        "value": 1.0279131150886864
+      },
+      {
+        "time": 0.03333333333333333,
+        "done": false,
+        "value": 1.0235024703568778
+      },
+      {
+        "time": 0.05,
+        "done": false,
+        "value": 1.018559208561606
+      },
+      {
+        "time": 0.06666666666666667,
+        "done": false,
+        "value": 1.0139789994583277
+      },
+      {
+        "time": 0.08333333333333333,
+        "done": false,
+        "value": 1.0101320790987056
+      },
+      {
+        "time": 0.1,
+        "done": false,
+        "value": 1.0070995375601242
+      },
+      {
+        "time": 0.11666666666666667,
+        "done": false,
+        "value": 1.0048184794343604
+      },
+      {
+        "time": 0.13333333333333333,
+        "done": false,
+        "value": 1.003167050267728
+      },
+      {
+        "time": 0.15,
+        "done": false,
+        "value": 1.0020111089973902
+      },
+      {
+        "time": 0.16666666666666666,
+        "done": false,
+        "value": 1.0012273703299865
+      },
+      {
+        "time": 0.18333333333333332,
+        "done": false,
+        "value": 1.0007127889327234
+      },
+      {
+        "time": 0.2,
+        "done": false,
+        "value": 1.0003864107723923
+      },
+      {
+        "time": 0.21666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.23333333333333334,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.25,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.26666666666666666,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.2833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.3,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.31666666666666665,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.3333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.35,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.36666666666666664,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.38333333333333336,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.4,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.4166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.43333333333333335,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.45,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.4666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.48333333333333334,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.55,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5833333333333334,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.65,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6666666666666666,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.75,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8333333333333334,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.85,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9166666666666666,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.95,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 1,
+        "done": true,
+        "value": 1
+      }
+    ],
+    "verticalY": [
+      {
+        "time": 0,
+        "done": false,
+        "value": 0.92
+      },
+      {
+        "time": 0.016666666666666666,
+        "done": false,
+        "value": 0.9255650264301696
+      },
+      {
+        "time": 0.03333333333333333,
+        "done": false,
+        "value": 0.9373267457149927
+      },
+      {
+        "time": 0.05,
+        "done": false,
+        "value": 0.9505087771690509
+      },
+      {
+        "time": 0.06666666666666667,
+        "done": false,
+        "value": 0.9627226681111262
+      },
+      {
+        "time": 0.08333333333333333,
+        "done": false,
+        "value": 0.9729811224034517
+      },
+      {
+        "time": 0.1,
+        "done": false,
+        "value": 0.9810678998396691
+      },
+      {
+        "time": 0.11666666666666667,
+        "done": false,
+        "value": 0.9871507215083722
+      },
+      {
+        "time": 0.13333333333333333,
+        "done": false,
+        "value": 0.9915545326193922
+      },
+      {
+        "time": 0.15,
+        "done": false,
+        "value": 0.9946370426736258
+      },
+      {
+        "time": 0.16666666666666666,
+        "done": false,
+        "value": 0.9967270124533691
+      },
+      {
+        "time": 0.18333333333333332,
+        "done": false,
+        "value": 0.9980992295127374
+      },
+      {
+        "time": 0.2,
+        "done": false,
+        "value": 0.9989695712736204
+      },
+      {
+        "time": 0.21666666666666667,
+        "done": false,
+        "value": 0.9994999851695098
+      },
+      {
+        "time": 0.23333333333333334,
+        "done": false,
+        "value": 0.9998074496442774
+      },
+      {
+        "time": 0.25,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.26666666666666666,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.2833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.3,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.31666666666666665,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.3333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.35,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.36666666666666664,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.38333333333333336,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.4,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.4166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.43333333333333335,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.45,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.4666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.48333333333333334,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.55,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5833333333333334,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.65,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6666666666666666,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.75,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8333333333333334,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.85,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9166666666666666,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.95,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 1,
+        "done": true,
+        "value": 1
+      }
+    ],
+    "horizontalX": [
+      {
+        "time": 0,
+        "done": false,
+        "value": 0.94
+      },
+      {
+        "time": 0.016666666666666666,
+        "done": false,
+        "value": 0.9442572719365565
+      },
+      {
+        "time": 0.03333333333333333,
+        "done": false,
+        "value": 0.9532136856791105
+      },
+      {
+        "time": 0.05,
+        "done": false,
+        "value": 0.963199777010079
+      },
+      {
+        "time": 0.06666666666666667,
+        "done": false,
+        "value": 0.9724033399267935
+      },
+      {
+        "time": 0.08333333333333333,
+        "done": false,
+        "value": 0.9800916147974513
+      },
+      {
+        "time": 0.1,
+        "done": false,
+        "value": 0.9861189500459434
+      },
+      {
+        "time": 0.11666666666666667,
+        "done": false,
+        "value": 0.9906272447068715
+      },
+      {
+        "time": 0.13333333333333333,
+        "done": false,
+        "value": 0.9938724399857226
+      },
+      {
+        "time": 0.15,
+        "done": false,
+        "value": 0.996130618451299
+      },
+      {
+        "time": 0.16666666666666666,
+        "done": false,
+        "value": 0.997652410082122
+      },
+      {
+        "time": 0.18333333333333332,
+        "done": false,
+        "value": 0.9986452808238002
+      },
+      {
+        "time": 0.2,
+        "done": false,
+        "value": 0.9992708335797735
+      },
+      {
+        "time": 0.21666666666666667,
+        "done": false,
+        "value": 0.9996493330799802
+      },
+      {
+        "time": 0.23333333333333334,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.25,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.26666666666666666,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.2833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.3,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.31666666666666665,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.3333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.35,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.36666666666666664,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.38333333333333336,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.4,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.4166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.43333333333333335,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.45,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.4666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.48333333333333334,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.55,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5833333333333334,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.65,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6666666666666666,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.75,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8333333333333334,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.85,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9166666666666666,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.95,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 1,
+        "done": true,
+        "value": 1
+      }
+    ],
+    "horizontalY": [
+      {
+        "time": 0,
+        "done": false,
+        "value": 1.04
+      },
+      {
+        "time": 0.016666666666666666,
+        "done": false,
+        "value": 1.0371618187089622
+      },
+      {
+        "time": 0.03333333333333333,
+        "done": false,
+        "value": 1.0311908762139264
+      },
+      {
+        "time": 0.05,
+        "done": false,
+        "value": 1.0245334819932808
+      },
+      {
+        "time": 0.06666666666666667,
+        "done": false,
+        "value": 1.0183977733821377
+      },
+      {
+        "time": 0.08333333333333333,
+        "done": false,
+        "value": 1.0132722568016992
+      },
+      {
+        "time": 0.1,
+        "done": false,
+        "value": 1.0092540333027045
+      },
+      {
+        "time": 0.11666666666666667,
+        "done": false,
+        "value": 1.0062485035287523
+      },
+      {
+        "time": 0.13333333333333333,
+        "done": false,
+        "value": 1.0040850400095183
+      },
+      {
+        "time": 0.15,
+        "done": false,
+        "value": 1.002579587699134
+      },
+      {
+        "time": 0.16666666666666666,
+        "done": false,
+        "value": 1.001565059945252
+      },
+      {
+        "time": 0.18333333333333332,
+        "done": false,
+        "value": 1.0009031461174664
+      },
+      {
+        "time": 0.2,
+        "done": false,
+        "value": 1.0004861109468177
+      },
+      {
+        "time": 0.21666666666666667,
+        "done": false,
+        "value": 1.00023377794668
+      },
+      {
+        "time": 0.23333333333333334,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.25,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.26666666666666666,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.2833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.3,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.31666666666666665,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.3333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.35,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.36666666666666664,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.38333333333333336,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.4,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.4166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.43333333333333335,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.45,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.4666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.48333333333333334,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.55,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.5833333333333334,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.65,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6666666666666666,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.6833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.75,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.7833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8166666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8333333333333334,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.85,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.8833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9166666666666666,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9333333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.95,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9666666666666667,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 0.9833333333333333,
+        "done": true,
+        "value": 1
+      },
+      {
+        "time": 1,
+        "done": true,
+        "value": 1
+      }
+    ]
+  },
+  "page": 0.9613825478043178
+}

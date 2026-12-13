@@ -1,0 +1,134 @@
+[
+  {
+    "weight": 300,
+    "fonts": [
+      {
+        "familyName": "Cascadia Mono",
+        "postScriptName": "CascadiaMonoRoman-Light",
+        "isCustomFont": false,
+        "glyphCount": 14
+      }
+    ]
+  },
+  {
+    "weight": 350,
+    "fonts": [
+      {
+        "familyName": "Cascadia Mono",
+        "postScriptName": "CascadiaMonoRoman-SemiLight",
+        "isCustomFont": false,
+        "glyphCount": 14
+      }
+    ]
+  },
+  {
+    "weight": 400,
+    "fonts": [
+      {
+        "familyName": "Cascadia Mono",
+        "postScriptName": "CascadiaMonoRoman",
+        "isCustomFont": false,
+        "glyphCount": 14
+      }
+    ]
+  },
+  {
+    "weight": 450,
+    "fonts": [
+      {
+        "familyName": "Cascadia Mono",
+        "postScriptName": "CascadiaMonoRoman",
+        "isCustomFont": false,
+        "glyphCount": 14
+      }
+    ]
+  },
+  {
+    "weight": 500,
+    "fonts": [
+      {
+        "familyName": "Cascadia Mono",
+        "postScriptName": "CascadiaMonoRoman-SemiBold",
+        "isCustomFont": false,
+        "glyphCount": 14
+      }
+    ]
+  },
+  {
+    "weight": 550,
+    "fonts": [
+      {
+        "familyName": "Cascadia Mono",
+        "postScriptName": "CascadiaMonoRoman-SemiBold",
+        "isCustomFont": false,
+        "glyphCount": 14
+      }
+    ]
+  },
+  {
+    "weight": 600,
+    "fonts": [
+      {
+        "familyName": "Cascadia Mono",
+        "postScriptName": "CascadiaMonoRoman-SemiBold",
+        "isCustomFont": false,
+        "glyphCount": 14
+      }
+    ]
+  },
+  {
+    "weight": 620,
+    "fonts": [
+      {
+        "familyName": "Cascadia Mono",
+        "postScriptName": "CascadiaMonoRoman-SemiBold",
+        "isCustomFont": false,
+        "glyphCount": 14
+      }
+    ]
+  },
+  {
+    "weight": 649,
+    "fonts": [
+      {
+        "familyName": "Cascadia Mono",
+        "postScriptName": "CascadiaMonoRoman-SemiBold",
+        "isCustomFont": false,
+        "glyphCount": 14
+      }
+    ]
+  },
+  {
+    "weight": 650,
+    "fonts": [
+      {
+        "familyName": "Cascadia Mono",
+        "postScriptName": "CascadiaMonoRoman-Bold",
+        "isCustomFont": false,
+        "glyphCount": 14
+      }
+    ]
+  },
+  {
+    "weight": 660,
+    "fonts": [
+      {
+        "familyName": "Cascadia Mono",
+        "postScriptName": "CascadiaMonoRoman-Bold",
+        "isCustomFont": false,
+        "glyphCount": 14
+      }
+    ]
+  },
+  {
+    "weight": 700,
+    "fonts": [
+      {
+        "familyName": "Cascadia Mono",
+        "postScriptName": "CascadiaMonoRoman-Bold",
+        "isCustomFont": false,
+        "glyphCount": 14
+      }
+    ]
+  }
+]

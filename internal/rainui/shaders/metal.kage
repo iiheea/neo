@@ -1,0 +1,70 @@
+//kage:unit pixels
+// Native Kage adaptation of the full-fill liquidMetal shader used by metal-fx 2.0.11.
+// Copyright Paper Design, Inc. Apache-2.0. metal-fx: Copyright Jakub Antalik, MIT.
+// Adaptation: GLSL -> Kage; retains silver preset and material equations.
+package main
+var Time, Masked, Opacity, Radius, Repetition, Softness, Shift float
+var ColorTint vec4
+var Size vec2
+func permute(x vec3) vec3{return mod(((x*34)+1)*x,289)}
+func snoise(v vec2)float{
+ C:=vec4(.211324865405187,.366025403784439,-.577350269189626,.024390243902439)
+ i:=floor(v+dot(v,C.yy));x0:=v-i+dot(i,C.xx);i1:=vec2(0,1);if x0.x>x0.y{i1=vec2(1,0)}
+ x12:=x0.xyxy+C.xxzz;x12.xy-=i1;i=mod(i,289)
+ p:=permute(permute(i.y+vec3(0,i1.y,1))+i.x+vec3(0,i1.x,1))
+ m:=max(.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0);m=m*m;m=m*m
+ x:=2*fract(p*C.www)-1;h:=abs(x)-.5;ox:=floor(x+.5);a0:=x-ox
+ m*=1.79284291400159-.85373472095314*(a0*a0+h*h)
+ g:=vec3(a0.x*x0.x+h.x*x0.y,a0.y*x12.x+h.y*x12.y,a0.z*x12.z+h.z*x12.w)
+ return 130*dot(m,g)
+}
+func rotate(uv vec2,th float)vec2{return vec2(cos(th)*uv.x-sin(th)*uv.y,sin(th)*uv.x+cos(th)*uv.y)}
+func change(c1,c2,p float,w vec3,blur,bump,tint,tintAlpha float)float{
+ ch:=mix(c2,c1,smoothstep(0,2*blur,p));border:=w.x
+ ch=mix(ch,c2,smoothstep(border,border+2*blur,p));border=w.x+.4*(1-bump)*w.y
+ ch=mix(ch,c1,smoothstep(border,border+2*blur,p));border=w.x+.5*(1-bump)*w.y
+ ch=mix(ch,c2,smoothstep(border,border+2*blur,p));border=w.x+w.y
+ ch=mix(ch,c1,smoothstep(border,border+2*blur,p));gradient:=mix(c1,c2,smoothstep(0,1,(p-w.x-w.y)/w.z))
+ ch=mix(ch,gradient,smoothstep(border,border+.5*blur,p))
+ return mix(ch,1-min(1,(1-ch)/max(tint,.0001)),tintAlpha)
+}
+func Fragment(position vec4,texCoord vec2,color vec4)vec4{
+ local:=texCoord-imageSrc0Origin()
+ // The original engine uses one square shared material surface, then scales it
+ // to each label/pill. Preserve that square material coordinate system.
+ uv:=local/Size
+ rotated:=rotate(uv-.5,(-90+70)*3.141592653589793/180)+.5
+ edgeMask:=min(uv,1-uv);thickness:=vec2(.5)
+ maskX:=pow(smoothstep(0,thickness.x,edgeMask.x),.25);maskY:=pow(smoothstep(0,thickness.y,edgeMask.y),.25)
+ edge:=clamp(1-maskX*maskY,0,1)
+ sourceOpacity:=1-smoothstep(.9-2*fwidth(edge),.9,edge)
+ edge*=1.2
+ cycle:=Repetition*2;t:=.3*(Time+2.8)
+ diag:=rotated.x-rotated.y;diag2:=rotated.x+rotated.y
+ color2:=vec3(.1,.1,.1+.1*smoothstep(.7,1.3,diag2))
+ // metal-fx applies color burn AFTER stripe blending. Both silver and
+ // chromatic use this equation, with the original preset uniforms.
+ grad:=uv-.5;dist:=length(grad+vec2(0,.2*diag));grad=rotate(grad,(.25-.2*diag)*3.141592653589793)
+ direction:=grad.x;bump:=(1-pow(1.8*dist,1.2))*pow(uv.y,.3)
+ thin1:=.12/cycle*(1-.4*bump);thin2:=.07/cycle*(1+.4*bump);wide:=1-thin1-thin2
+ n:=snoise(uv-t);edge+=(1-edge)*.1*n
+ direction+=diag;direction-=2*n*diag*(smoothstep(0,1,edge)*(1-smoothstep(0,1,edge)))
+ // contour=.4: the .5..1.0 branches are exactly zero in the silver preset.
+ direction+=.2*pow(.4,4)*(1-smoothstep(0,1,edge))
+ bump*=clamp(pow(uv.y,.1),.3,1)
+ direction*=(.1+(1.1-edge)*bump);direction*=(.4+.6*(1-smoothstep(.5,1,edge)))
+ direction+=.18*smoothstep(.1,.2,uv.y)*(1-smoothstep(.2,.4,uv.y))
+ direction+=.03*smoothstep(.1,.2,1-uv.y)*(1-smoothstep(.2,.4,1-uv.y))
+ direction*=(.5+.5*pow(uv.y,2));direction=direction*cycle-t
+ dispersion:=clamp(1-bump,0,1)
+ dr:=dispersion+.03*bump*n+5*smoothstep(-.1,.2,uv.y)*(1-smoothstep(.1,.5,uv.y))*smoothstep(.4,.6,bump)*(1-smoothstep(.4,1,bump))-diag
+ db:=dispersion*1.3+smoothstep(0,.4,uv.y)*(1-smoothstep(.1,.8,uv.y))*smoothstep(.4,.6,bump)*(1-smoothstep(.4,.8,bump))-.2*edge
+ dr*=Shift/20;db*=Shift/20
+ w:=vec3(cycle*thin1,cycle*thin2,wide);w.y-=.02*smoothstep(0,1,edge+bump)
+ sr:=fract(direction+dr);sg:=fract(direction);sb:=fract(direction-db)
+ col:=vec3(change(.98,color2.r,sr,w,Softness/15+fwidth(sr),bump,ColorTint.r,ColorTint.a),change(.98,color2.g,sg,w,Softness/15+fwidth(sg),bump,ColorTint.g,ColorTint.a),change(1,color2.b,sb,w,Softness/15+fwidth(sb),bump,ColorTint.b,ColorTint.a))
+ col+=1.0/256*(fract(sin(dot(.014*local,vec2(12.9898,78.233)))*43758.5453123)-.5)
+ alpha:=Opacity*sourceOpacity
+ if Masked>0 {alpha*=imageSrc0At(texCoord).a}else{q:=abs(local-Size*.5)-Size*.5+Radius;d:=length(max(q,0))+min(max(q.x,q.y),0)-Radius;alpha*=1-smoothstep(-.5,.5,d)}
+ return vec4(clamp(col,0,1)*alpha,alpha)
+}

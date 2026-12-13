@@ -1,0 +1,6016 @@
+{
+  "fullDOM": true,
+  "hashes": {
+    "index.html": "a416018c5b3a7323641f9f8b92a68988162a9cd67d3482325dd55315f05b91a2",
+    "css/liquid-glass.css": "dd5dae8d9bcf54492fca717141926901d0b1a7ec4d631d9ca2cf27ec4afc77c6",
+    "css/liquid-native.css": "f4f1cbfa64f5d3bfcc35fb86ac1ca695d02b6c3bbb4f1f4d3214141f41b57f86",
+    "js/liquid-native.js": "874d8579eb6942c9b0edf434c49bad21affad8682d5f47b83d4656cc4a0fa733",
+    "js/liquid-app.js": "132e3d3f1766380d3d3679e30718f663065114201b48e0ae77923d54e3aa9b2a"
+  },
+  "frames": [
+    {
+      "width": 1280,
+      "height": 800,
+      "name": "wallpaper",
+      "layout": {
+        "#wallpaper-popover": [
+          {
+            "x": 988,
+            "y": 58,
+            "w": 274,
+            "h": 138,
+            "text": "\n        \n          背景与壁纸\n          液态色散折射\n        \n\n          背景暗度\n          \n          20%\n        \n        \n         ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "14px",
+            "gap": "normal"
+          }
+        ],
+        "#wallpaper-popover>div": [
+          {
+            "x": 988,
+            "y": 58,
+            "w": 274,
+            "h": 138,
+            "text": "",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          },
+          {
+            "x": 1002,
+            "y": 72,
+            "w": 246,
+            "h": 17,
+            "text": "\n          背景与壁纸\n          液态色散折射\n        ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          },
+          {
+            "x": 1002,
+            "y": 99,
+            "w": 246,
+            "h": 20,
+            "text": "\n          背景暗度\n          \n          20%\n        ",
+            "fontSize": "11.5px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          },
+          {
+            "x": 1002,
+            "y": 125,
+            "w": 246,
+            "h": 20,
+            "text": "\n          卡片遮光\n          \n          56%\n        ",
+            "fontSize": "11.5px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          },
+          {
+            "x": 1002,
+            "y": 155,
+            "w": 246,
+            "h": 27,
+            "text": "\n          导入本地图片...\n          移除壁纸\n        ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        ".wp-dim-row": [
+          {
+            "x": 1002,
+            "y": 99,
+            "w": 246,
+            "h": 20,
+            "text": "\n          背景暗度\n          \n          20%\n        ",
+            "fontSize": "11.5px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          },
+          {
+            "x": 1002,
+            "y": 125,
+            "w": 246,
+            "h": 20,
+            "text": "\n          卡片遮光\n          \n          56%\n        ",
+            "fontSize": "11.5px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        ".wp-dim-row input": [
+          {
+            "x": 1058,
+            "y": 101,
+            "w": 159.78125,
+            "h": 16,
+            "text": "",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          },
+          {
+            "x": 1058,
+            "y": 127,
+            "w": 159.78125,
+            "h": 16,
+            "text": "",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#btn-wp-upload": [
+          {
+            "x": 1002,
+            "y": 155,
+            "w": 172,
+            "h": 27,
+            "text": "导入本地图片...",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "6px"
+          }
+        ],
+        "#btn-wp-reset": [
+          {
+            "x": 1182,
+            "y": 155,
+            "w": 66,
+            "h": 27,
+            "text": "移除壁纸",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "6px"
+          }
+        ],
+        "#glass-modal": [
+          {
+            "x": 383.5,
+            "y": 356.7749938964844,
+            "w": 513,
+            "h": 90.25,
+            "text": "\n    \n      详情\n      关闭\n    \n    \n    \n  ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px 22px",
+            "gap": "14px"
+          }
+        ],
+        "#modal-title": [
+          {
+            "x": 404.3999938964844,
+            "y": 378.625,
+            "w": 30.399993896484375,
+            "h": 19.949981689453125,
+            "text": "详情",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-close": [
+          {
+            "x": 833.7999877929688,
+            "y": 375.7749938964844,
+            "w": 41.79998779296875,
+            "h": 25.649993896484375,
+            "text": "关闭",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "6px"
+          }
+        ],
+        "#modal-body": [],
+        "#modal-actions": [],
+        "#modal-actions .btn": [],
+        ".native-field": [],
+        ".native-field input": [],
+        ".native-field .btn": [],
+        ".native-input": [],
+        "#diag-drawer": [
+          {
+            "x": 1304.800048828125,
+            "y": 20,
+            "w": 560,
+            "h": 760,
+            "text": "\n    \n      服务连通性\n      \n        开始检测\n        收起\n      \n    \n\n    \n      \n        \n        当前节点\n        分流路径\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px",
+            "gap": "12px"
+          }
+        ],
+        "#diag-drawer>div": [
+          {
+            "x": 1324.800048828125,
+            "y": 40,
+            "w": 520,
+            "h": 27,
+            "text": "\n      服务连通性\n      \n        开始检测\n        收起\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 1324.800048828125,
+            "y": 79,
+            "w": 520,
+            "h": 34,
+            "text": "\n      \n        \n        当前节点\n        分流路径\n      \n      90%\n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 1324.800048828125,
+            "y": 125,
+            "w": 520,
+            "h": 635,
+            "text": "",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#diag-mode-tabs": [
+          {
+            "x": 1324.800048828125,
+            "y": 79,
+            "w": 144,
+            "h": 34,
+            "text": "\n        \n        当前节点\n        分流路径\n      ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "3px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-list-host": [
+          {
+            "x": 1324.800048828125,
+            "y": 125,
+            "w": 520,
+            "h": 635,
+            "text": "",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        ".backup-picker": [],
+        ".backup-toolbar": [],
+        ".backup-selection": [],
+        ".backup-selected": [],
+        "#backup-nodes": [],
+        ".backup-picker .node-card": [],
+        ".backup-picker .node-top": [],
+        ".backup-picker .node-bot": [],
+        ".backup-source": [],
+        "diagnosticRows": []
+      }
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "name": "subscription",
+      "layout": {
+        "#wallpaper-popover": [],
+        "#wallpaper-popover>div": [],
+        ".wp-dim-row": [],
+        ".wp-dim-row input": [],
+        "#btn-wp-upload": [],
+        "#btn-wp-reset": [],
+        "#glass-modal": [
+          {
+            "x": 370,
+            "y": 282.5,
+            "w": 540,
+            "h": 235,
+            "text": "\n    \n      添加订阅\n      关闭\n    \n    名称订阅地址或本地文件\n    保存\n  ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px 22px",
+            "gap": "14px"
+          }
+        ],
+        "#modal-title": [
+          {
+            "x": 392,
+            "y": 305.5,
+            "w": 64,
+            "h": 21,
+            "text": "添加订阅",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-close": [
+          {
+            "x": 844,
+            "y": 302.5,
+            "w": 44,
+            "h": 27,
+            "text": "关闭",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "6px"
+          }
+        ],
+        "#modal-body": [
+          {
+            "x": 392,
+            "y": 343.5,
+            "w": 496,
+            "h": 108,
+            "text": "名称订阅地址或本地文件",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-actions": [
+          {
+            "x": 392,
+            "y": 465.5,
+            "w": 496,
+            "h": 32,
+            "text": "保存",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#modal-actions .btn": [
+          {
+            "x": 836,
+            "y": 465.5,
+            "w": 52,
+            "h": 32,
+            "text": "保存",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          }
+        ],
+        ".native-field": [
+          {
+            "x": 392,
+            "y": 353.5,
+            "w": 486,
+            "h": 39,
+            "text": "名称",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "16px"
+          },
+          {
+            "x": 392,
+            "y": 402.5,
+            "w": 486,
+            "h": 39,
+            "text": "订阅地址或本地文件",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "16px"
+          }
+        ],
+        ".native-field input": [
+          {
+            "x": 434,
+            "y": 353.5,
+            "w": 444,
+            "h": 39,
+            "text": "",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "10px",
+            "gap": "normal"
+          },
+          {
+            "x": 525,
+            "y": 402.5,
+            "w": 353,
+            "h": 39,
+            "text": "",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "10px",
+            "gap": "normal"
+          }
+        ],
+        ".native-field .btn": [],
+        ".native-input": [],
+        "#diag-drawer": [
+          {
+            "x": 1304.800048828125,
+            "y": 20,
+            "w": 560,
+            "h": 760,
+            "text": "\n    \n      服务连通性\n      \n        开始检测\n        收起\n      \n    \n\n    \n      \n        \n        当前节点\n        分流路径\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px",
+            "gap": "12px"
+          }
+        ],
+        "#diag-drawer>div": [
+          {
+            "x": 1324.800048828125,
+            "y": 40,
+            "w": 520,
+            "h": 27,
+            "text": "\n      服务连通性\n      \n        开始检测\n        收起\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 1324.800048828125,
+            "y": 79,
+            "w": 520,
+            "h": 34,
+            "text": "\n      \n        \n        当前节点\n        分流路径\n      \n      90%\n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 1324.800048828125,
+            "y": 125,
+            "w": 520,
+            "h": 635,
+            "text": "",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#diag-mode-tabs": [
+          {
+            "x": 1324.800048828125,
+            "y": 79,
+            "w": 144,
+            "h": 34,
+            "text": "\n        \n        当前节点\n        分流路径\n      ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "3px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-list-host": [
+          {
+            "x": 1324.800048828125,
+            "y": 125,
+            "w": 520,
+            "h": 635,
+            "text": "",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        ".backup-picker": [],
+        ".backup-toolbar": [],
+        ".backup-selection": [],
+        ".backup-selected": [],
+        "#backup-nodes": [],
+        ".backup-picker .node-card": [],
+        ".backup-picker .node-top": [],
+        ".backup-picker .node-bot": [],
+        ".backup-source": [],
+        "diagnosticRows": []
+      }
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "name": "nodes",
+      "layout": {
+        "#wallpaper-popover": [],
+        "#wallpaper-popover>div": [],
+        ".wp-dim-row": [],
+        ".wp-dim-row input": [],
+        "#btn-wp-upload": [],
+        "#btn-wp-reset": [],
+        "#glass-modal": [
+          {
+            "x": 370,
+            "y": 264.5,
+            "w": 540,
+            "h": 271,
+            "text": "\n    \n      导入节点 / WARP\n      关闭\n    \n    \n    从文件导入注册 WARP导入\n  ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px 22px",
+            "gap": "14px"
+          }
+        ],
+        "#modal-title": [
+          {
+            "x": 392,
+            "y": 287.5,
+            "w": 126.90625,
+            "h": 21,
+            "text": "导入节点 / WARP",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-close": [
+          {
+            "x": 844,
+            "y": 284.5,
+            "w": 44,
+            "h": 27,
+            "text": "关闭",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "6px"
+          }
+        ],
+        "#modal-body": [
+          {
+            "x": 392,
+            "y": 325.5,
+            "w": 496,
+            "h": 144,
+            "text": "",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-actions": [
+          {
+            "x": 392,
+            "y": 483.5,
+            "w": 496,
+            "h": 32,
+            "text": "从文件导入注册 WARP导入",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#modal-actions .btn": [
+          {
+            "x": 643.03125,
+            "y": 483.5,
+            "w": 88,
+            "h": 32,
+            "text": "从文件导入",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          },
+          {
+            "x": 739.03125,
+            "y": 483.5,
+            "w": 88.96875,
+            "h": 32,
+            "text": "注册 WARP",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          },
+          {
+            "x": 836,
+            "y": 483.5,
+            "w": 52,
+            "h": 32,
+            "text": "导入",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          }
+        ],
+        ".native-field": [],
+        ".native-field input": [],
+        ".native-field .btn": [],
+        ".native-input": [
+          {
+            "x": 392,
+            "y": 325.5,
+            "w": 486,
+            "h": 141,
+            "text": "",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "10px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-drawer": [
+          {
+            "x": 1304.800048828125,
+            "y": 20,
+            "w": 560,
+            "h": 760,
+            "text": "\n    \n      服务连通性\n      \n        开始检测\n        收起\n      \n    \n\n    \n      \n        \n        当前节点\n        分流路径\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px",
+            "gap": "12px"
+          }
+        ],
+        "#diag-drawer>div": [
+          {
+            "x": 1324.800048828125,
+            "y": 40,
+            "w": 520,
+            "h": 27,
+            "text": "\n      服务连通性\n      \n        开始检测\n        收起\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 1324.800048828125,
+            "y": 79,
+            "w": 520,
+            "h": 34,
+            "text": "\n      \n        \n        当前节点\n        分流路径\n      \n      90%\n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 1324.800048828125,
+            "y": 125,
+            "w": 520,
+            "h": 635,
+            "text": "",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#diag-mode-tabs": [
+          {
+            "x": 1324.800048828125,
+            "y": 79,
+            "w": 144,
+            "h": 34,
+            "text": "\n        \n        当前节点\n        分流路径\n      ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "3px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-list-host": [
+          {
+            "x": 1324.800048828125,
+            "y": 125,
+            "w": 520,
+            "h": 635,
+            "text": "",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        ".backup-picker": [],
+        ".backup-toolbar": [],
+        ".backup-selection": [],
+        ".backup-selected": [],
+        "#backup-nodes": [],
+        ".backup-picker .node-card": [],
+        ".backup-picker .node-top": [],
+        ".backup-picker .node-bot": [],
+        ".backup-source": [],
+        "diagnosticRows": []
+      }
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "name": "backups",
+      "layout": {
+        "#wallpaper-popover": [],
+        "#wallpaper-popover>div": [],
+        ".wp-dim-row": [],
+        ".wp-dim-row input": [],
+        "#btn-wp-upload": [],
+        "#btn-wp-reset": [],
+        "#glass-modal": [
+          {
+            "x": 230,
+            "y": 226.203125,
+            "w": 820,
+            "h": 347.59375,
+            "text": "\n    \n      选择备用节点\n      关闭\n    \n    \n      按选择顺序切换，最多 5 个。可从不同订阅选择；保存空名单可关闭自动切换。\n      全部订阅\n      已选 0 / 5查看已选\n      没有",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px 22px",
+            "gap": "14px"
+          }
+        ],
+        "#modal-title": [
+          {
+            "x": 252,
+            "y": 249.203125,
+            "w": 96,
+            "h": 21,
+            "text": "选择备用节点",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-close": [
+          {
+            "x": 984,
+            "y": 246.203125,
+            "w": 44,
+            "h": 27,
+            "text": "关闭",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "6px"
+          }
+        ],
+        "#modal-body": [
+          {
+            "x": 252,
+            "y": 287.203125,
+            "w": 776,
+            "h": 220.59375,
+            "text": "\n      按选择顺序切换，最多 5 个。可从不同订阅选择；保存空名单可关闭自动切换。\n      全部订阅\n      已选 0 / 5查看已选\n      没有匹配节点；可以切换订阅或清空搜索。\n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-actions": [
+          {
+            "x": 252,
+            "y": 521.796875,
+            "w": 776,
+            "h": 32,
+            "text": "取消保存",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#modal-actions .btn": [
+          {
+            "x": 916,
+            "y": 521.796875,
+            "w": 52,
+            "h": 32,
+            "text": "取消",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          },
+          {
+            "x": 976,
+            "y": 521.796875,
+            "w": 52,
+            "h": 32,
+            "text": "保存",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          }
+        ],
+        ".native-field": [],
+        ".native-field input": [],
+        ".native-field .btn": [],
+        ".native-input": [
+          {
+            "x": 422,
+            "y": 316.796875,
+            "w": 596,
+            "h": 39,
+            "text": "",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "10px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-drawer": [
+          {
+            "x": 1304.800048828125,
+            "y": 20,
+            "w": 560,
+            "h": 760,
+            "text": "\n    \n      服务连通性\n      \n        开始检测\n        收起\n      \n    \n\n    \n      \n        \n        当前节点\n        分流路径\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px",
+            "gap": "12px"
+          }
+        ],
+        "#diag-drawer>div": [
+          {
+            "x": 1324.800048828125,
+            "y": 40,
+            "w": 520,
+            "h": 27,
+            "text": "\n      服务连通性\n      \n        开始检测\n        收起\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 1324.800048828125,
+            "y": 79,
+            "w": 520,
+            "h": 34,
+            "text": "\n      \n        \n        当前节点\n        分流路径\n      \n      90%\n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 1324.800048828125,
+            "y": 125,
+            "w": 520,
+            "h": 635,
+            "text": "",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#diag-mode-tabs": [
+          {
+            "x": 1324.800048828125,
+            "y": 79,
+            "w": 144,
+            "h": 34,
+            "text": "\n        \n        当前节点\n        分流路径\n      ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "3px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-list-host": [
+          {
+            "x": 1324.800048828125,
+            "y": 125,
+            "w": 520,
+            "h": 635,
+            "text": "",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        ".backup-picker": [
+          {
+            "x": 252,
+            "y": 287.203125,
+            "w": 766,
+            "h": 220.59375,
+            "text": "\n      按选择顺序切换，最多 5 个。可从不同订阅选择；保存空名单可关闭自动切换。\n      全部订阅\n      已选 0 / 5查看已选\n      没有匹配节点；可以切换订阅或清空搜索。\n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "12px"
+          }
+        ],
+        ".backup-toolbar": [
+          {
+            "x": 252,
+            "y": 316.796875,
+            "w": 766,
+            "h": 39,
+            "text": "全部订阅",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          }
+        ],
+        ".backup-selection": [
+          {
+            "x": 252,
+            "y": 367.796875,
+            "w": 766,
+            "h": 27,
+            "text": "已选 0 / 5查看已选",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          }
+        ],
+        ".backup-selected": [],
+        "#backup-nodes": [
+          {
+            "x": 252,
+            "y": 406.796875,
+            "w": 766,
+            "h": 87,
+            "text": "没有匹配节点；可以切换订阅或清空搜索。",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          }
+        ],
+        ".backup-picker .node-card": [],
+        ".backup-picker .node-top": [],
+        ".backup-picker .node-bot": [],
+        ".backup-source": [],
+        "diagnosticRows": []
+      }
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "name": "coreMap",
+      "layout": {
+        "#wallpaper-popover": [],
+        "#wallpaper-popover>div": [],
+        ".wp-dim-row": [],
+        ".wp-dim-row input": [],
+        "#btn-wp-upload": [],
+        "#btn-wp-reset": [],
+        "#glass-modal": [
+          {
+            "x": 370,
+            "y": 202,
+            "w": 540,
+            "h": 396,
+            "text": "\n    \n      协议指定内核\n      关闭\n    \n    VLESS自动VMess自动Trojan自动Shadowsocks自动Hysteria2自动TUIC自动WireGuard自动\n    保存映射\n  ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px 22px",
+            "gap": "14px"
+          }
+        ],
+        "#modal-title": [
+          {
+            "x": 392,
+            "y": 225,
+            "w": 96,
+            "h": 21,
+            "text": "协议指定内核",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-close": [
+          {
+            "x": 844,
+            "y": 222,
+            "w": 44,
+            "h": 27,
+            "text": "关闭",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "6px"
+          }
+        ],
+        "#modal-body": [
+          {
+            "x": 392,
+            "y": 263,
+            "w": 496,
+            "h": 269,
+            "text": "VLESS自动VMess自动Trojan自动Shadowsocks自动Hysteria2自动TUIC自动WireGuard自动",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-actions": [
+          {
+            "x": 392,
+            "y": 546,
+            "w": 496,
+            "h": 32,
+            "text": "保存映射",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#modal-actions .btn": [
+          {
+            "x": 812,
+            "y": 546,
+            "w": 76,
+            "h": 32,
+            "text": "保存映射",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          }
+        ],
+        ".native-field": [
+          {
+            "x": 392,
+            "y": 273,
+            "w": 486,
+            "h": 27,
+            "text": "VLESS自动",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "16px"
+          },
+          {
+            "x": 392,
+            "y": 310,
+            "w": 486,
+            "h": 27,
+            "text": "VMess自动",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "16px"
+          },
+          {
+            "x": 392,
+            "y": 347,
+            "w": 486,
+            "h": 27,
+            "text": "Trojan自动",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "16px"
+          },
+          {
+            "x": 392,
+            "y": 384,
+            "w": 486,
+            "h": 27,
+            "text": "Shadowsocks自动",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "16px"
+          },
+          {
+            "x": 392,
+            "y": 421,
+            "w": 486,
+            "h": 27,
+            "text": "Hysteria2自动",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "16px"
+          },
+          {
+            "x": 392,
+            "y": 458,
+            "w": 486,
+            "h": 27,
+            "text": "TUIC自动",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "16px"
+          },
+          {
+            "x": 392,
+            "y": 495,
+            "w": 486,
+            "h": 27,
+            "text": "WireGuard自动",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "16px"
+          }
+        ],
+        ".native-field input": [],
+        ".native-field .btn": [
+          {
+            "x": 766,
+            "y": 273,
+            "w": 112,
+            "h": 27,
+            "text": "自动",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "14px"
+          },
+          {
+            "x": 766,
+            "y": 310,
+            "w": 112,
+            "h": 27,
+            "text": "自动",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "14px"
+          },
+          {
+            "x": 766,
+            "y": 347,
+            "w": 112,
+            "h": 27,
+            "text": "自动",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "14px"
+          },
+          {
+            "x": 766,
+            "y": 384,
+            "w": 112,
+            "h": 27,
+            "text": "自动",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "14px"
+          },
+          {
+            "x": 766,
+            "y": 421,
+            "w": 112,
+            "h": 27,
+            "text": "自动",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "14px"
+          },
+          {
+            "x": 766,
+            "y": 458,
+            "w": 112,
+            "h": 27,
+            "text": "自动",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "14px"
+          },
+          {
+            "x": 766,
+            "y": 495,
+            "w": 112,
+            "h": 27,
+            "text": "自动",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "14px"
+          }
+        ],
+        ".native-input": [],
+        "#diag-drawer": [
+          {
+            "x": 1304.800048828125,
+            "y": 20,
+            "w": 560,
+            "h": 760,
+            "text": "\n    \n      服务连通性\n      \n        开始检测\n        收起\n      \n    \n\n    \n      \n        \n        当前节点\n        分流路径\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px",
+            "gap": "12px"
+          }
+        ],
+        "#diag-drawer>div": [
+          {
+            "x": 1324.800048828125,
+            "y": 40,
+            "w": 520,
+            "h": 27,
+            "text": "\n      服务连通性\n      \n        开始检测\n        收起\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 1324.800048828125,
+            "y": 79,
+            "w": 520,
+            "h": 34,
+            "text": "\n      \n        \n        当前节点\n        分流路径\n      \n      90%\n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 1324.800048828125,
+            "y": 125,
+            "w": 520,
+            "h": 635,
+            "text": "",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#diag-mode-tabs": [
+          {
+            "x": 1324.800048828125,
+            "y": 79,
+            "w": 144,
+            "h": 34,
+            "text": "\n        \n        当前节点\n        分流路径\n      ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "3px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-list-host": [
+          {
+            "x": 1324.800048828125,
+            "y": 125,
+            "w": 520,
+            "h": 635,
+            "text": "",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        ".backup-picker": [],
+        ".backup-toolbar": [],
+        ".backup-selection": [],
+        ".backup-selected": [],
+        "#backup-nodes": [],
+        ".backup-picker .node-card": [],
+        ".backup-picker .node-top": [],
+        ".backup-picker .node-bot": [],
+        ".backup-source": [],
+        "diagnosticRows": []
+      }
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "name": "dns",
+      "layout": {
+        "#wallpaper-popover": [],
+        "#wallpaper-popover>div": [],
+        ".wp-dim-row": [],
+        ".wp-dim-row input": [],
+        "#btn-wp-upload": [],
+        "#btn-wp-reset": [],
+        "#glass-modal": [
+          {
+            "x": 370,
+            "y": 317,
+            "w": 540,
+            "h": 166,
+            "text": "\n    \n      DNS 服务器\n      关闭\n    \n    \n    保存\n  ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px 22px",
+            "gap": "14px"
+          }
+        ],
+        "#modal-title": [
+          {
+            "x": 392,
+            "y": 340,
+            "w": 85.828125,
+            "h": 21,
+            "text": "DNS 服务器",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-close": [
+          {
+            "x": 844,
+            "y": 337,
+            "w": 44,
+            "h": 27,
+            "text": "关闭",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "6px"
+          }
+        ],
+        "#modal-body": [
+          {
+            "x": 392,
+            "y": 378,
+            "w": 496,
+            "h": 39,
+            "text": "",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-actions": [
+          {
+            "x": 392,
+            "y": 431,
+            "w": 496,
+            "h": 32,
+            "text": "保存",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#modal-actions .btn": [
+          {
+            "x": 836,
+            "y": 431,
+            "w": 52,
+            "h": 32,
+            "text": "保存",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          }
+        ],
+        ".native-field": [],
+        ".native-field input": [],
+        ".native-field .btn": [],
+        ".native-input": [
+          {
+            "x": 392,
+            "y": 378,
+            "w": 486,
+            "h": 39,
+            "text": "",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "10px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-drawer": [
+          {
+            "x": 1304.800048828125,
+            "y": 20,
+            "w": 560,
+            "h": 760,
+            "text": "\n    \n      服务连通性\n      \n        开始检测\n        收起\n      \n    \n\n    \n      \n        \n        当前节点\n        分流路径\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px",
+            "gap": "12px"
+          }
+        ],
+        "#diag-drawer>div": [
+          {
+            "x": 1324.800048828125,
+            "y": 40,
+            "w": 520,
+            "h": 27,
+            "text": "\n      服务连通性\n      \n        开始检测\n        收起\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 1324.800048828125,
+            "y": 79,
+            "w": 520,
+            "h": 34,
+            "text": "\n      \n        \n        当前节点\n        分流路径\n      \n      90%\n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 1324.800048828125,
+            "y": 125,
+            "w": 520,
+            "h": 635,
+            "text": "",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#diag-mode-tabs": [
+          {
+            "x": 1324.800048828125,
+            "y": 79,
+            "w": 144,
+            "h": 34,
+            "text": "\n        \n        当前节点\n        分流路径\n      ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "3px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-list-host": [
+          {
+            "x": 1324.800048828125,
+            "y": 125,
+            "w": 520,
+            "h": 635,
+            "text": "",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        ".backup-picker": [],
+        ".backup-toolbar": [],
+        ".backup-selection": [],
+        ".backup-selected": [],
+        "#backup-nodes": [],
+        ".backup-picker .node-card": [],
+        ".backup-picker .node-top": [],
+        ".backup-picker .node-bot": [],
+        ".backup-source": [],
+        "diagnosticRows": []
+      }
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "name": "ports",
+      "layout": {
+        "#wallpaper-popover": [],
+        "#wallpaper-popover>div": [],
+        ".wp-dim-row": [],
+        ".wp-dim-row input": [],
+        "#btn-wp-upload": [],
+        "#btn-wp-reset": [],
+        "#glass-modal": [
+          {
+            "x": 370,
+            "y": 282.5,
+            "w": 540,
+            "h": 235,
+            "text": "\n    \n      本地代理端口\n      关闭\n    \n    SOCKS5HTTP\n    应用端口\n  ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px 22px",
+            "gap": "14px"
+          }
+        ],
+        "#modal-title": [
+          {
+            "x": 392,
+            "y": 305.5,
+            "w": 96,
+            "h": 21,
+            "text": "本地代理端口",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-close": [
+          {
+            "x": 844,
+            "y": 302.5,
+            "w": 44,
+            "h": 27,
+            "text": "关闭",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "6px"
+          }
+        ],
+        "#modal-body": [
+          {
+            "x": 392,
+            "y": 343.5,
+            "w": 496,
+            "h": 108,
+            "text": "SOCKS5HTTP",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-actions": [
+          {
+            "x": 392,
+            "y": 465.5,
+            "w": 496,
+            "h": 32,
+            "text": "应用端口",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#modal-actions .btn": [
+          {
+            "x": 812,
+            "y": 465.5,
+            "w": 76,
+            "h": 32,
+            "text": "应用端口",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          }
+        ],
+        ".native-field": [
+          {
+            "x": 392,
+            "y": 353.5,
+            "w": 486,
+            "h": 39,
+            "text": "SOCKS5",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "16px"
+          },
+          {
+            "x": 392,
+            "y": 402.5,
+            "w": 486,
+            "h": 39,
+            "text": "HTTP",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "16px"
+          }
+        ],
+        ".native-field input": [
+          {
+            "x": 454.21875,
+            "y": 353.5,
+            "w": 423.78125,
+            "h": 39,
+            "text": "",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "10px",
+            "gap": "normal"
+          },
+          {
+            "x": 438.390625,
+            "y": 402.5,
+            "w": 439.609375,
+            "h": 39,
+            "text": "",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "10px",
+            "gap": "normal"
+          }
+        ],
+        ".native-field .btn": [],
+        ".native-input": [],
+        "#diag-drawer": [
+          {
+            "x": 1304.800048828125,
+            "y": 20,
+            "w": 560,
+            "h": 760,
+            "text": "\n    \n      服务连通性\n      \n        开始检测\n        收起\n      \n    \n\n    \n      \n        \n        当前节点\n        分流路径\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px",
+            "gap": "12px"
+          }
+        ],
+        "#diag-drawer>div": [
+          {
+            "x": 1324.800048828125,
+            "y": 40,
+            "w": 520,
+            "h": 27,
+            "text": "\n      服务连通性\n      \n        开始检测\n        收起\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 1324.800048828125,
+            "y": 79,
+            "w": 520,
+            "h": 34,
+            "text": "\n      \n        \n        当前节点\n        分流路径\n      \n      90%\n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 1324.800048828125,
+            "y": 125,
+            "w": 520,
+            "h": 635,
+            "text": "",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#diag-mode-tabs": [
+          {
+            "x": 1324.800048828125,
+            "y": 79,
+            "w": 144,
+            "h": 34,
+            "text": "\n        \n        当前节点\n        分流路径\n      ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "3px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-list-host": [
+          {
+            "x": 1324.800048828125,
+            "y": 125,
+            "w": 520,
+            "h": 635,
+            "text": "",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        ".backup-picker": [],
+        ".backup-toolbar": [],
+        ".backup-selection": [],
+        ".backup-selected": [],
+        "#backup-nodes": [],
+        ".backup-picker .node-card": [],
+        ".backup-picker .node-top": [],
+        ".backup-picker .node-bot": [],
+        ".backup-source": [],
+        "diagnosticRows": []
+      }
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "name": "confirmation",
+      "layout": {
+        "#wallpaper-popover": [],
+        "#wallpaper-popover>div": [],
+        ".wp-dim-row": [],
+        ".wp-dim-row input": [],
+        "#btn-wp-upload": [],
+        "#btn-wp-reset": [],
+        "#glass-modal": [
+          {
+            "x": 370,
+            "y": 315,
+            "w": 540,
+            "h": 170,
+            "text": "\n    \n      删除订阅\n      关闭\n    \n    同时移除其节点，其他订阅保持原样。\n    取消确认\n  ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px 22px",
+            "gap": "14px"
+          }
+        ],
+        "#modal-title": [
+          {
+            "x": 392,
+            "y": 338,
+            "w": 64,
+            "h": 21,
+            "text": "删除订阅",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-close": [
+          {
+            "x": 844,
+            "y": 335,
+            "w": 44,
+            "h": 27,
+            "text": "关闭",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "6px"
+          }
+        ],
+        "#modal-body": [
+          {
+            "x": 392,
+            "y": 376,
+            "w": 496,
+            "h": 43,
+            "text": "同时移除其节点，其他订阅保持原样。",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-actions": [
+          {
+            "x": 392,
+            "y": 433,
+            "w": 496,
+            "h": 32,
+            "text": "取消确认",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#modal-actions .btn": [
+          {
+            "x": 776,
+            "y": 433,
+            "w": 52,
+            "h": 32,
+            "text": "取消",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          },
+          {
+            "x": 836,
+            "y": 433,
+            "w": 52,
+            "h": 32,
+            "text": "确认",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          }
+        ],
+        ".native-field": [],
+        ".native-field input": [],
+        ".native-field .btn": [],
+        ".native-input": [],
+        "#diag-drawer": [
+          {
+            "x": 1304.800048828125,
+            "y": 20,
+            "w": 560,
+            "h": 760,
+            "text": "\n    \n      服务连通性\n      \n        开始检测\n        收起\n      \n    \n\n    \n      \n        \n        当前节点\n        分流路径\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px",
+            "gap": "12px"
+          }
+        ],
+        "#diag-drawer>div": [
+          {
+            "x": 1324.800048828125,
+            "y": 40,
+            "w": 520,
+            "h": 27,
+            "text": "\n      服务连通性\n      \n        开始检测\n        收起\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 1324.800048828125,
+            "y": 79,
+            "w": 520,
+            "h": 34,
+            "text": "\n      \n        \n        当前节点\n        分流路径\n      \n      90%\n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 1324.800048828125,
+            "y": 125,
+            "w": 520,
+            "h": 635,
+            "text": "",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#diag-mode-tabs": [
+          {
+            "x": 1324.800048828125,
+            "y": 79,
+            "w": 144,
+            "h": 34,
+            "text": "\n        \n        当前节点\n        分流路径\n      ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "3px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-list-host": [
+          {
+            "x": 1324.800048828125,
+            "y": 125,
+            "w": 520,
+            "h": 635,
+            "text": "",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        ".backup-picker": [],
+        ".backup-toolbar": [],
+        ".backup-selection": [],
+        ".backup-selected": [],
+        "#backup-nodes": [],
+        ".backup-picker .node-card": [],
+        ".backup-picker .node-top": [],
+        ".backup-picker .node-bot": [],
+        ".backup-source": [],
+        "diagnosticRows": []
+      }
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "name": "diagnostics",
+      "layout": {
+        "#wallpaper-popover": [],
+        "#wallpaper-popover>div": [],
+        ".wp-dim-row": [],
+        ".wp-dim-row input": [],
+        "#btn-wp-upload": [],
+        "#btn-wp-reset": [],
+        "#glass-modal": [
+          {
+            "x": 386.20001220703125,
+            "y": 320.1000061035156,
+            "w": 507.60003662109375,
+            "h": 159.80001831054688,
+            "text": "\n    \n      删除订阅\n      关闭\n    \n    同时移除其节点，其他订阅保持原样。\n    取消确认\n  ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px 22px",
+            "gap": "14px"
+          }
+        ],
+        "#modal-title": [
+          {
+            "x": 406.8800048828125,
+            "y": 341.7200012207031,
+            "w": 60.160003662109375,
+            "h": 19.740020751953125,
+            "text": "删除订阅",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-close": [
+          {
+            "x": 831.760009765625,
+            "y": 338.8999938964844,
+            "w": 41.3599853515625,
+            "h": 25.3800048828125,
+            "text": "关闭",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "6px"
+          }
+        ],
+        "#modal-body": [
+          {
+            "x": 406.8800048828125,
+            "y": 377.44000244140625,
+            "w": 466.239990234375,
+            "h": 40.420013427734375,
+            "text": "同时移除其节点，其他订阅保持原样。",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-actions": [
+          {
+            "x": 406.8800048828125,
+            "y": 431.02001953125,
+            "w": 466.239990234375,
+            "h": 30.079986572265625,
+            "text": "取消确认",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#modal-actions .btn": [
+          {
+            "x": 767.8399658203125,
+            "y": 431.02001953125,
+            "w": 48.8800048828125,
+            "h": 30.079986572265625,
+            "text": "取消",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          },
+          {
+            "x": 824.239990234375,
+            "y": 431.02001953125,
+            "w": 48.8800048828125,
+            "h": 30.079986572265625,
+            "text": "确认",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          }
+        ],
+        ".native-field": [],
+        ".native-field input": [],
+        ".native-field .btn": [],
+        ".native-input": [],
+        "#diag-drawer": [
+          {
+            "x": 700,
+            "y": 20,
+            "w": 560,
+            "h": 760,
+            "text": "\n    \n      服务连通性\n      \n        开始检测\n        收起\n      \n    \n\n    \n      \n        \n        当前节点\n        分流路径\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px",
+            "gap": "12px"
+          }
+        ],
+        "#diag-drawer>div": [
+          {
+            "x": 720,
+            "y": 40,
+            "w": 520,
+            "h": 27,
+            "text": "\n      服务连通性\n      \n        开始检测\n        收起\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 720,
+            "y": 79,
+            "w": 520,
+            "h": 34,
+            "text": "\n      \n        \n        当前节点\n        分流路径\n      \n      —\n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 720,
+            "y": 125,
+            "w": 520,
+            "h": 635,
+            "text": "",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#diag-mode-tabs": [
+          {
+            "x": 720,
+            "y": 79,
+            "w": 144,
+            "h": 34,
+            "text": "\n        \n        当前节点\n        分流路径\n      ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "3px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-list-host": [
+          {
+            "x": 720,
+            "y": 125,
+            "w": 520,
+            "h": 635,
+            "text": "",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        ".backup-picker": [],
+        ".backup-toolbar": [],
+        ".backup-selection": [],
+        ".backup-selected": [],
+        "#backup-nodes": [],
+        ".backup-picker .node-card": [],
+        ".backup-picker .node-top": [],
+        ".backup-picker .node-bot": [],
+        ".backup-source": [],
+        "diagnosticRows": []
+      }
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "name": "diagnosticResults",
+      "layout": {
+        "#wallpaper-popover": [],
+        "#wallpaper-popover>div": [],
+        ".wp-dim-row": [],
+        ".wp-dim-row input": [],
+        "#btn-wp-upload": [],
+        "#btn-wp-reset": [],
+        "#glass-modal": [
+          {
+            "x": 386.20001220703125,
+            "y": 320.1000061035156,
+            "w": 507.60003662109375,
+            "h": 159.80001831054688,
+            "text": "\n    \n      删除订阅\n      关闭\n    \n    同时移除其节点，其他订阅保持原样。\n    取消确认\n  ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px 22px",
+            "gap": "14px"
+          }
+        ],
+        "#modal-title": [
+          {
+            "x": 406.8800048828125,
+            "y": 341.7200012207031,
+            "w": 60.160003662109375,
+            "h": 19.740020751953125,
+            "text": "删除订阅",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-close": [
+          {
+            "x": 831.760009765625,
+            "y": 338.8999938964844,
+            "w": 41.3599853515625,
+            "h": 25.3800048828125,
+            "text": "关闭",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "6px"
+          }
+        ],
+        "#modal-body": [
+          {
+            "x": 406.8800048828125,
+            "y": 377.44000244140625,
+            "w": 466.239990234375,
+            "h": 40.420013427734375,
+            "text": "同时移除其节点，其他订阅保持原样。",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-actions": [
+          {
+            "x": 406.8800048828125,
+            "y": 431.02001953125,
+            "w": 466.239990234375,
+            "h": 30.079986572265625,
+            "text": "取消确认",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#modal-actions .btn": [
+          {
+            "x": 767.8399658203125,
+            "y": 431.02001953125,
+            "w": 48.8800048828125,
+            "h": 30.079986572265625,
+            "text": "取消",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          },
+          {
+            "x": 824.239990234375,
+            "y": 431.02001953125,
+            "w": 48.8800048828125,
+            "h": 30.079986572265625,
+            "text": "确认",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          }
+        ],
+        ".native-field": [],
+        ".native-field input": [],
+        ".native-field .btn": [],
+        ".native-input": [],
+        "#diag-drawer": [
+          {
+            "x": 700,
+            "y": 20,
+            "w": 560,
+            "h": 760,
+            "text": "\n    \n      服务连通性\n      \n        开始检测\n        收起\n      \n    \n\n    \n      \n        \n        当前节点\n        分流路径\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px",
+            "gap": "12px"
+          }
+        ],
+        "#diag-drawer>div": [
+          {
+            "x": 720,
+            "y": 40,
+            "w": 520,
+            "h": 27,
+            "text": "\n      服务连通性\n      \n        开始检测\n        收起\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 720,
+            "y": 79,
+            "w": 520,
+            "h": 34,
+            "text": "\n      \n        \n        当前节点\n        分流路径\n      \n      —\n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 720,
+            "y": 125,
+            "w": 520,
+            "h": 635,
+            "text": "Google / HTTPS当前分流路径 · 隔离布局样例：等待真实检测结果未检测—长服务名称用于确认诊断信息保留当前分流路径 · 隔离布局样例：较长的错误说明应完整换行，不能挤掉右侧结果。失败未发出网络请求",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#diag-mode-tabs": [
+          {
+            "x": 720,
+            "y": 79,
+            "w": 144,
+            "h": 34,
+            "text": "\n        \n        当前节点\n        分流路径\n      ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "3px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-list-host": [
+          {
+            "x": 720,
+            "y": 125,
+            "w": 520,
+            "h": 635,
+            "text": "Google / HTTPS当前分流路径 · 隔离布局样例：等待真实检测结果未检测—长服务名称用于确认诊断信息保留当前分流路径 · 隔离布局样例：较长的错误说明应完整换行，不能挤掉右侧结果。失败未发出网络请求",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        ".backup-picker": [],
+        ".backup-toolbar": [],
+        ".backup-selection": [],
+        ".backup-selected": [],
+        "#backup-nodes": [],
+        ".backup-picker .node-card": [],
+        ".backup-picker .node-top": [],
+        ".backup-picker .node-bot": [],
+        ".backup-source": [],
+        "diagnosticRows": [
+          {
+            "row": {
+              "x": 720,
+              "y": 125,
+              "w": 510,
+              "h": 58.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "normal"
+            },
+            "name": {
+              "x": 731,
+              "y": 134,
+              "w": 83.265625,
+              "h": 15,
+              "fontSize": "11.5px",
+              "fontWeight": "600",
+              "lineHeight": "normal"
+            },
+            "detail": {
+              "x": 731,
+              "y": 154,
+              "w": 344.921875,
+              "h": 18.140625,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "18.15px"
+            },
+            "result": {
+              "x": 1087.921875,
+              "y": 134,
+              "w": 131.078125,
+              "h": 40.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "18.4px"
+            },
+            "response": {
+              "x": 1087.921875,
+              "y": 157.390625,
+              "w": 131.078125,
+              "h": 17.59375,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "17.6px"
+            }
+          },
+          {
+            "row": {
+              "x": 720,
+              "y": 191.984375,
+              "w": 510,
+              "h": 74.28125,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "normal"
+            },
+            "name": {
+              "x": 731,
+              "y": 200.984375,
+              "w": 172.5,
+              "h": 15,
+              "fontSize": "11.5px",
+              "fontWeight": "600",
+              "lineHeight": "normal"
+            },
+            "detail": {
+              "x": 731,
+              "y": 220.984375,
+              "w": 344.921875,
+              "h": 36.28125,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "18.15px"
+            },
+            "result": {
+              "x": 1087.921875,
+              "y": 200.984375,
+              "w": 131.078125,
+              "h": 40.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "18.4px"
+            },
+            "response": {
+              "x": 1087.921875,
+              "y": 224.375,
+              "w": 131.078125,
+              "h": 17.59375,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "17.6px"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "width": 900,
+      "height": 600,
+      "name": "wallpaper",
+      "layout": {
+        "#wallpaper-popover": [
+          {
+            "x": 608,
+            "y": 58,
+            "w": 274,
+            "h": 138,
+            "text": "\n        \n          背景与壁纸\n          液态色散折射\n        \n\n          背景暗度\n          \n          20%\n        \n        \n         ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "14px",
+            "gap": "normal"
+          }
+        ],
+        "#wallpaper-popover>div": [
+          {
+            "x": 608,
+            "y": 58,
+            "w": 274,
+            "h": 138,
+            "text": "",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          },
+          {
+            "x": 622,
+            "y": 72,
+            "w": 246,
+            "h": 17,
+            "text": "\n          背景与壁纸\n          液态色散折射\n        ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          },
+          {
+            "x": 622,
+            "y": 99,
+            "w": 246,
+            "h": 20,
+            "text": "\n          背景暗度\n          \n          20%\n        ",
+            "fontSize": "11.5px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          },
+          {
+            "x": 622,
+            "y": 125,
+            "w": 246,
+            "h": 20,
+            "text": "\n          卡片遮光\n          \n          56%\n        ",
+            "fontSize": "11.5px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          },
+          {
+            "x": 622,
+            "y": 155,
+            "w": 246,
+            "h": 27,
+            "text": "\n          导入本地图片...\n          移除壁纸\n        ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        ".wp-dim-row": [
+          {
+            "x": 622,
+            "y": 99,
+            "w": 246,
+            "h": 20,
+            "text": "\n          背景暗度\n          \n          20%\n        ",
+            "fontSize": "11.5px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          },
+          {
+            "x": 622,
+            "y": 125,
+            "w": 246,
+            "h": 20,
+            "text": "\n          卡片遮光\n          \n          56%\n        ",
+            "fontSize": "11.5px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        ".wp-dim-row input": [
+          {
+            "x": 678,
+            "y": 101,
+            "w": 159.78125,
+            "h": 16,
+            "text": "",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          },
+          {
+            "x": 678,
+            "y": 127,
+            "w": 159.78125,
+            "h": 16,
+            "text": "",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#btn-wp-upload": [
+          {
+            "x": 622,
+            "y": 155,
+            "w": 172,
+            "h": 27,
+            "text": "导入本地图片...",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "6px"
+          }
+        ],
+        "#btn-wp-reset": [
+          {
+            "x": 802,
+            "y": 155,
+            "w": 66,
+            "h": 27,
+            "text": "移除壁纸",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "6px"
+          }
+        ],
+        "#glass-modal": [
+          {
+            "x": 196.1999969482422,
+            "y": 220.10000610351562,
+            "w": 507.5999755859375,
+            "h": 159.80001831054688,
+            "text": "\n    \n      删除订阅\n      关闭\n    \n    同时移除其节点，其他订阅保持原样。\n    取消确认\n  ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px 22px",
+            "gap": "14px"
+          }
+        ],
+        "#modal-title": [
+          {
+            "x": 216.8800048828125,
+            "y": 241.72000122070312,
+            "w": 60.15997314453125,
+            "h": 19.740020751953125,
+            "text": "删除订阅",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-close": [
+          {
+            "x": 641.760009765625,
+            "y": 238.90000915527344,
+            "w": 41.3599853515625,
+            "h": 25.379989624023438,
+            "text": "关闭",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "6px"
+          }
+        ],
+        "#modal-body": [
+          {
+            "x": 216.8800048828125,
+            "y": 277.44000244140625,
+            "w": 466.239990234375,
+            "h": 40.420013427734375,
+            "text": "同时移除其节点，其他订阅保持原样。",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-actions": [
+          {
+            "x": 216.8800048828125,
+            "y": 331.02001953125,
+            "w": 466.239990234375,
+            "h": 30.079986572265625,
+            "text": "取消确认",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#modal-actions .btn": [
+          {
+            "x": 577.8399658203125,
+            "y": 331.02001953125,
+            "w": 48.8800048828125,
+            "h": 30.079986572265625,
+            "text": "取消",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          },
+          {
+            "x": 634.239990234375,
+            "y": 331.02001953125,
+            "w": 48.8800048828125,
+            "h": 30.079986572265625,
+            "text": "确认",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          }
+        ],
+        ".native-field": [],
+        ".native-field input": [],
+        ".native-field .btn": [],
+        ".native-input": [],
+        "#diag-drawer": [
+          {
+            "x": 924.7999877929688,
+            "y": 20,
+            "w": 560.0000610351562,
+            "h": 560,
+            "text": "\n    \n      服务连通性\n      \n        开始检测\n        收起\n      \n    \n\n    \n      \n        \n        当前节点\n        分流路径\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px",
+            "gap": "12px"
+          }
+        ],
+        "#diag-drawer>div": [
+          {
+            "x": 944.7999877929688,
+            "y": 40,
+            "w": 520.0000610351562,
+            "h": 27,
+            "text": "\n      服务连通性\n      \n        开始检测\n        收起\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 944.7999877929688,
+            "y": 79,
+            "w": 520.0000610351562,
+            "h": 34,
+            "text": "\n      \n        \n        当前节点\n        分流路径\n      \n      —\n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 944.7999877929688,
+            "y": 125,
+            "w": 520.0000610351562,
+            "h": 435,
+            "text": "Google / HTTPS当前分流路径 · 隔离布局样例：等待真实检测结果未检测—长服务名称用于确认诊断信息保留当前分流路径 · 隔离布局样例：较长的错误说明应完整换行，不能挤掉右侧结果。失败未发出网络请求",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#diag-mode-tabs": [
+          {
+            "x": 944.7999877929688,
+            "y": 79,
+            "w": 144.00006103515625,
+            "h": 34,
+            "text": "\n        \n        当前节点\n        分流路径\n      ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "3px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-list-host": [
+          {
+            "x": 944.7999877929688,
+            "y": 125,
+            "w": 520.0000610351562,
+            "h": 435,
+            "text": "Google / HTTPS当前分流路径 · 隔离布局样例：等待真实检测结果未检测—长服务名称用于确认诊断信息保留当前分流路径 · 隔离布局样例：较长的错误说明应完整换行，不能挤掉右侧结果。失败未发出网络请求",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        ".backup-picker": [],
+        ".backup-toolbar": [],
+        ".backup-selection": [],
+        ".backup-selected": [],
+        "#backup-nodes": [],
+        ".backup-picker .node-card": [],
+        ".backup-picker .node-top": [],
+        ".backup-picker .node-bot": [],
+        ".backup-source": [],
+        "diagnosticRows": [
+          {
+            "row": {
+              "x": 944.7999877929688,
+              "y": 125,
+              "w": 510.00006103515625,
+              "h": 58.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "normal"
+            },
+            "name": {
+              "x": 955.7999877929688,
+              "y": 134,
+              "w": 83.26568603515625,
+              "h": 15,
+              "fontSize": "11.5px",
+              "fontWeight": "600",
+              "lineHeight": "normal"
+            },
+            "detail": {
+              "x": 955.7999877929688,
+              "y": 154,
+              "w": 344.92193603515625,
+              "h": 18.140625,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "18.15px"
+            },
+            "result": {
+              "x": 1312.721923828125,
+              "y": 134,
+              "w": 131.078125,
+              "h": 40.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "18.4px"
+            },
+            "response": {
+              "x": 1312.721923828125,
+              "y": 157.390625,
+              "w": 131.078125,
+              "h": 17.59375,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "17.6px"
+            }
+          },
+          {
+            "row": {
+              "x": 944.7999877929688,
+              "y": 191.984375,
+              "w": 510.00006103515625,
+              "h": 74.28125,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "normal"
+            },
+            "name": {
+              "x": 955.7999877929688,
+              "y": 200.984375,
+              "w": 172.50006103515625,
+              "h": 15,
+              "fontSize": "11.5px",
+              "fontWeight": "600",
+              "lineHeight": "normal"
+            },
+            "detail": {
+              "x": 955.7999877929688,
+              "y": 220.984375,
+              "w": 344.92193603515625,
+              "h": 36.28125,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "18.15px"
+            },
+            "result": {
+              "x": 1312.721923828125,
+              "y": 200.984375,
+              "w": 131.078125,
+              "h": 40.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "18.4px"
+            },
+            "response": {
+              "x": 1312.721923828125,
+              "y": 224.375,
+              "w": 131.078125,
+              "h": 17.59375,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "17.6px"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "width": 900,
+      "height": 600,
+      "name": "subscription",
+      "layout": {
+        "#wallpaper-popover": [],
+        "#wallpaper-popover>div": [],
+        ".wp-dim-row": [],
+        ".wp-dim-row input": [],
+        "#btn-wp-upload": [],
+        "#btn-wp-reset": [],
+        "#glass-modal": [
+          {
+            "x": 180,
+            "y": 182.5,
+            "w": 540,
+            "h": 235,
+            "text": "\n    \n      添加订阅\n      关闭\n    \n    名称订阅地址或本地文件\n    保存\n  ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px 22px",
+            "gap": "14px"
+          }
+        ],
+        "#modal-title": [
+          {
+            "x": 202,
+            "y": 205.5,
+            "w": 64,
+            "h": 21,
+            "text": "添加订阅",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-close": [
+          {
+            "x": 654,
+            "y": 202.5,
+            "w": 44,
+            "h": 27,
+            "text": "关闭",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "6px"
+          }
+        ],
+        "#modal-body": [
+          {
+            "x": 202,
+            "y": 243.5,
+            "w": 496,
+            "h": 108,
+            "text": "名称订阅地址或本地文件",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-actions": [
+          {
+            "x": 202,
+            "y": 365.5,
+            "w": 496,
+            "h": 32,
+            "text": "保存",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#modal-actions .btn": [
+          {
+            "x": 646,
+            "y": 365.5,
+            "w": 52,
+            "h": 32,
+            "text": "保存",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          }
+        ],
+        ".native-field": [
+          {
+            "x": 202,
+            "y": 253.5,
+            "w": 486,
+            "h": 39,
+            "text": "名称",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "16px"
+          },
+          {
+            "x": 202,
+            "y": 302.5,
+            "w": 486,
+            "h": 39,
+            "text": "订阅地址或本地文件",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "16px"
+          }
+        ],
+        ".native-field input": [
+          {
+            "x": 244,
+            "y": 253.5,
+            "w": 444,
+            "h": 39,
+            "text": "",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "10px",
+            "gap": "normal"
+          },
+          {
+            "x": 335,
+            "y": 302.5,
+            "w": 353,
+            "h": 39,
+            "text": "",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "10px",
+            "gap": "normal"
+          }
+        ],
+        ".native-field .btn": [],
+        ".native-input": [],
+        "#diag-drawer": [
+          {
+            "x": 924.7999877929688,
+            "y": 20,
+            "w": 560.0000610351562,
+            "h": 560,
+            "text": "\n    \n      服务连通性\n      \n        开始检测\n        收起\n      \n    \n\n    \n      \n        \n        当前节点\n        分流路径\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px",
+            "gap": "12px"
+          }
+        ],
+        "#diag-drawer>div": [
+          {
+            "x": 944.7999877929688,
+            "y": 40,
+            "w": 520.0000610351562,
+            "h": 27,
+            "text": "\n      服务连通性\n      \n        开始检测\n        收起\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 944.7999877929688,
+            "y": 79,
+            "w": 520.0000610351562,
+            "h": 34,
+            "text": "\n      \n        \n        当前节点\n        分流路径\n      \n      —\n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 944.7999877929688,
+            "y": 125,
+            "w": 520.0000610351562,
+            "h": 435,
+            "text": "Google / HTTPS当前分流路径 · 隔离布局样例：等待真实检测结果未检测—长服务名称用于确认诊断信息保留当前分流路径 · 隔离布局样例：较长的错误说明应完整换行，不能挤掉右侧结果。失败未发出网络请求",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#diag-mode-tabs": [
+          {
+            "x": 944.7999877929688,
+            "y": 79,
+            "w": 144.00006103515625,
+            "h": 34,
+            "text": "\n        \n        当前节点\n        分流路径\n      ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "3px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-list-host": [
+          {
+            "x": 944.7999877929688,
+            "y": 125,
+            "w": 520.0000610351562,
+            "h": 435,
+            "text": "Google / HTTPS当前分流路径 · 隔离布局样例：等待真实检测结果未检测—长服务名称用于确认诊断信息保留当前分流路径 · 隔离布局样例：较长的错误说明应完整换行，不能挤掉右侧结果。失败未发出网络请求",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        ".backup-picker": [],
+        ".backup-toolbar": [],
+        ".backup-selection": [],
+        ".backup-selected": [],
+        "#backup-nodes": [],
+        ".backup-picker .node-card": [],
+        ".backup-picker .node-top": [],
+        ".backup-picker .node-bot": [],
+        ".backup-source": [],
+        "diagnosticRows": [
+          {
+            "row": {
+              "x": 944.7999877929688,
+              "y": 125,
+              "w": 510.00006103515625,
+              "h": 58.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "normal"
+            },
+            "name": {
+              "x": 955.7999877929688,
+              "y": 134,
+              "w": 83.26568603515625,
+              "h": 15,
+              "fontSize": "11.5px",
+              "fontWeight": "600",
+              "lineHeight": "normal"
+            },
+            "detail": {
+              "x": 955.7999877929688,
+              "y": 154,
+              "w": 344.92193603515625,
+              "h": 18.140625,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "18.15px"
+            },
+            "result": {
+              "x": 1312.721923828125,
+              "y": 134,
+              "w": 131.078125,
+              "h": 40.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "18.4px"
+            },
+            "response": {
+              "x": 1312.721923828125,
+              "y": 157.390625,
+              "w": 131.078125,
+              "h": 17.59375,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "17.6px"
+            }
+          },
+          {
+            "row": {
+              "x": 944.7999877929688,
+              "y": 191.984375,
+              "w": 510.00006103515625,
+              "h": 74.28125,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "normal"
+            },
+            "name": {
+              "x": 955.7999877929688,
+              "y": 200.984375,
+              "w": 172.50006103515625,
+              "h": 15,
+              "fontSize": "11.5px",
+              "fontWeight": "600",
+              "lineHeight": "normal"
+            },
+            "detail": {
+              "x": 955.7999877929688,
+              "y": 220.984375,
+              "w": 344.92193603515625,
+              "h": 36.28125,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "18.15px"
+            },
+            "result": {
+              "x": 1312.721923828125,
+              "y": 200.984375,
+              "w": 131.078125,
+              "h": 40.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "18.4px"
+            },
+            "response": {
+              "x": 1312.721923828125,
+              "y": 224.375,
+              "w": 131.078125,
+              "h": 17.59375,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "17.6px"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "width": 900,
+      "height": 600,
+      "name": "nodes",
+      "layout": {
+        "#wallpaper-popover": [],
+        "#wallpaper-popover>div": [],
+        ".wp-dim-row": [],
+        ".wp-dim-row input": [],
+        "#btn-wp-upload": [],
+        "#btn-wp-reset": [],
+        "#glass-modal": [
+          {
+            "x": 180,
+            "y": 164.5,
+            "w": 540,
+            "h": 271,
+            "text": "\n    \n      导入节点 / WARP\n      关闭\n    \n    \n    从文件导入注册 WARP导入\n  ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px 22px",
+            "gap": "14px"
+          }
+        ],
+        "#modal-title": [
+          {
+            "x": 202,
+            "y": 187.5,
+            "w": 126.90625,
+            "h": 21,
+            "text": "导入节点 / WARP",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-close": [
+          {
+            "x": 654,
+            "y": 184.5,
+            "w": 44,
+            "h": 27,
+            "text": "关闭",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "6px"
+          }
+        ],
+        "#modal-body": [
+          {
+            "x": 202,
+            "y": 225.5,
+            "w": 496,
+            "h": 144,
+            "text": "",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-actions": [
+          {
+            "x": 202,
+            "y": 383.5,
+            "w": 496,
+            "h": 32,
+            "text": "从文件导入注册 WARP导入",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#modal-actions .btn": [
+          {
+            "x": 453.03125,
+            "y": 383.5,
+            "w": 88,
+            "h": 32,
+            "text": "从文件导入",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          },
+          {
+            "x": 549.03125,
+            "y": 383.5,
+            "w": 88.96875,
+            "h": 32,
+            "text": "注册 WARP",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          },
+          {
+            "x": 646,
+            "y": 383.5,
+            "w": 52,
+            "h": 32,
+            "text": "导入",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          }
+        ],
+        ".native-field": [],
+        ".native-field input": [],
+        ".native-field .btn": [],
+        ".native-input": [
+          {
+            "x": 202,
+            "y": 225.5,
+            "w": 486,
+            "h": 141,
+            "text": "",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "10px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-drawer": [
+          {
+            "x": 924.7999877929688,
+            "y": 20,
+            "w": 560.0000610351562,
+            "h": 560,
+            "text": "\n    \n      服务连通性\n      \n        开始检测\n        收起\n      \n    \n\n    \n      \n        \n        当前节点\n        分流路径\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px",
+            "gap": "12px"
+          }
+        ],
+        "#diag-drawer>div": [
+          {
+            "x": 944.7999877929688,
+            "y": 40,
+            "w": 520.0000610351562,
+            "h": 27,
+            "text": "\n      服务连通性\n      \n        开始检测\n        收起\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 944.7999877929688,
+            "y": 79,
+            "w": 520.0000610351562,
+            "h": 34,
+            "text": "\n      \n        \n        当前节点\n        分流路径\n      \n      —\n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 944.7999877929688,
+            "y": 125,
+            "w": 520.0000610351562,
+            "h": 435,
+            "text": "Google / HTTPS当前分流路径 · 隔离布局样例：等待真实检测结果未检测—长服务名称用于确认诊断信息保留当前分流路径 · 隔离布局样例：较长的错误说明应完整换行，不能挤掉右侧结果。失败未发出网络请求",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#diag-mode-tabs": [
+          {
+            "x": 944.7999877929688,
+            "y": 79,
+            "w": 144.00006103515625,
+            "h": 34,
+            "text": "\n        \n        当前节点\n        分流路径\n      ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "3px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-list-host": [
+          {
+            "x": 944.7999877929688,
+            "y": 125,
+            "w": 520.0000610351562,
+            "h": 435,
+            "text": "Google / HTTPS当前分流路径 · 隔离布局样例：等待真实检测结果未检测—长服务名称用于确认诊断信息保留当前分流路径 · 隔离布局样例：较长的错误说明应完整换行，不能挤掉右侧结果。失败未发出网络请求",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        ".backup-picker": [],
+        ".backup-toolbar": [],
+        ".backup-selection": [],
+        ".backup-selected": [],
+        "#backup-nodes": [],
+        ".backup-picker .node-card": [],
+        ".backup-picker .node-top": [],
+        ".backup-picker .node-bot": [],
+        ".backup-source": [],
+        "diagnosticRows": [
+          {
+            "row": {
+              "x": 944.7999877929688,
+              "y": 125,
+              "w": 510.00006103515625,
+              "h": 58.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "normal"
+            },
+            "name": {
+              "x": 955.7999877929688,
+              "y": 134,
+              "w": 83.26568603515625,
+              "h": 15,
+              "fontSize": "11.5px",
+              "fontWeight": "600",
+              "lineHeight": "normal"
+            },
+            "detail": {
+              "x": 955.7999877929688,
+              "y": 154,
+              "w": 344.92193603515625,
+              "h": 18.140625,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "18.15px"
+            },
+            "result": {
+              "x": 1312.721923828125,
+              "y": 134,
+              "w": 131.078125,
+              "h": 40.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "18.4px"
+            },
+            "response": {
+              "x": 1312.721923828125,
+              "y": 157.390625,
+              "w": 131.078125,
+              "h": 17.59375,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "17.6px"
+            }
+          },
+          {
+            "row": {
+              "x": 944.7999877929688,
+              "y": 191.984375,
+              "w": 510.00006103515625,
+              "h": 74.28125,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "normal"
+            },
+            "name": {
+              "x": 955.7999877929688,
+              "y": 200.984375,
+              "w": 172.50006103515625,
+              "h": 15,
+              "fontSize": "11.5px",
+              "fontWeight": "600",
+              "lineHeight": "normal"
+            },
+            "detail": {
+              "x": 955.7999877929688,
+              "y": 220.984375,
+              "w": 344.92193603515625,
+              "h": 36.28125,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "18.15px"
+            },
+            "result": {
+              "x": 1312.721923828125,
+              "y": 200.984375,
+              "w": 131.078125,
+              "h": 40.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "18.4px"
+            },
+            "response": {
+              "x": 1312.721923828125,
+              "y": 224.375,
+              "w": 131.078125,
+              "h": 17.59375,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "17.6px"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "width": 900,
+      "height": 600,
+      "name": "backups",
+      "layout": {
+        "#wallpaper-popover": [],
+        "#wallpaper-popover>div": [],
+        ".wp-dim-row": [],
+        ".wp-dim-row input": [],
+        "#btn-wp-upload": [],
+        "#btn-wp-reset": [],
+        "#glass-modal": [
+          {
+            "x": 40,
+            "y": 126.203125,
+            "w": 820,
+            "h": 347.59375,
+            "text": "\n    \n      选择备用节点\n      关闭\n    \n    \n      按选择顺序切换，最多 5 个。可从不同订阅选择；保存空名单可关闭自动切换。\n      全部订阅\n      已选 0 / 5查看已选\n      没有",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px 22px",
+            "gap": "14px"
+          }
+        ],
+        "#modal-title": [
+          {
+            "x": 62,
+            "y": 149.203125,
+            "w": 96,
+            "h": 21,
+            "text": "选择备用节点",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-close": [
+          {
+            "x": 794,
+            "y": 146.203125,
+            "w": 44,
+            "h": 27,
+            "text": "关闭",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "6px"
+          }
+        ],
+        "#modal-body": [
+          {
+            "x": 62,
+            "y": 187.203125,
+            "w": 776,
+            "h": 220.59375,
+            "text": "\n      按选择顺序切换，最多 5 个。可从不同订阅选择；保存空名单可关闭自动切换。\n      全部订阅\n      已选 0 / 5查看已选\n      没有匹配节点；可以切换订阅或清空搜索。\n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-actions": [
+          {
+            "x": 62,
+            "y": 421.796875,
+            "w": 776,
+            "h": 32,
+            "text": "取消保存",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#modal-actions .btn": [
+          {
+            "x": 726,
+            "y": 421.796875,
+            "w": 52,
+            "h": 32,
+            "text": "取消",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          },
+          {
+            "x": 786,
+            "y": 421.796875,
+            "w": 52,
+            "h": 32,
+            "text": "保存",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          }
+        ],
+        ".native-field": [],
+        ".native-field input": [],
+        ".native-field .btn": [],
+        ".native-input": [
+          {
+            "x": 232,
+            "y": 216.796875,
+            "w": 596,
+            "h": 39,
+            "text": "",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "10px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-drawer": [
+          {
+            "x": 924.7999877929688,
+            "y": 20,
+            "w": 560.0000610351562,
+            "h": 560,
+            "text": "\n    \n      服务连通性\n      \n        开始检测\n        收起\n      \n    \n\n    \n      \n        \n        当前节点\n        分流路径\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px",
+            "gap": "12px"
+          }
+        ],
+        "#diag-drawer>div": [
+          {
+            "x": 944.7999877929688,
+            "y": 40,
+            "w": 520.0000610351562,
+            "h": 27,
+            "text": "\n      服务连通性\n      \n        开始检测\n        收起\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 944.7999877929688,
+            "y": 79,
+            "w": 520.0000610351562,
+            "h": 34,
+            "text": "\n      \n        \n        当前节点\n        分流路径\n      \n      —\n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 944.7999877929688,
+            "y": 125,
+            "w": 520.0000610351562,
+            "h": 435,
+            "text": "Google / HTTPS当前分流路径 · 隔离布局样例：等待真实检测结果未检测—长服务名称用于确认诊断信息保留当前分流路径 · 隔离布局样例：较长的错误说明应完整换行，不能挤掉右侧结果。失败未发出网络请求",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#diag-mode-tabs": [
+          {
+            "x": 944.7999877929688,
+            "y": 79,
+            "w": 144.00006103515625,
+            "h": 34,
+            "text": "\n        \n        当前节点\n        分流路径\n      ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "3px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-list-host": [
+          {
+            "x": 944.7999877929688,
+            "y": 125,
+            "w": 520.0000610351562,
+            "h": 435,
+            "text": "Google / HTTPS当前分流路径 · 隔离布局样例：等待真实检测结果未检测—长服务名称用于确认诊断信息保留当前分流路径 · 隔离布局样例：较长的错误说明应完整换行，不能挤掉右侧结果。失败未发出网络请求",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        ".backup-picker": [
+          {
+            "x": 62,
+            "y": 187.203125,
+            "w": 766,
+            "h": 220.59375,
+            "text": "\n      按选择顺序切换，最多 5 个。可从不同订阅选择；保存空名单可关闭自动切换。\n      全部订阅\n      已选 0 / 5查看已选\n      没有匹配节点；可以切换订阅或清空搜索。\n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "12px"
+          }
+        ],
+        ".backup-toolbar": [
+          {
+            "x": 62,
+            "y": 216.796875,
+            "w": 766,
+            "h": 39,
+            "text": "全部订阅",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          }
+        ],
+        ".backup-selection": [
+          {
+            "x": 62,
+            "y": 267.796875,
+            "w": 766,
+            "h": 27,
+            "text": "已选 0 / 5查看已选",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          }
+        ],
+        ".backup-selected": [],
+        "#backup-nodes": [
+          {
+            "x": 62,
+            "y": 306.796875,
+            "w": 766,
+            "h": 87,
+            "text": "没有匹配节点；可以切换订阅或清空搜索。",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          }
+        ],
+        ".backup-picker .node-card": [],
+        ".backup-picker .node-top": [],
+        ".backup-picker .node-bot": [],
+        ".backup-source": [],
+        "diagnosticRows": [
+          {
+            "row": {
+              "x": 944.7999877929688,
+              "y": 125,
+              "w": 510.00006103515625,
+              "h": 58.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "normal"
+            },
+            "name": {
+              "x": 955.7999877929688,
+              "y": 134,
+              "w": 83.26568603515625,
+              "h": 15,
+              "fontSize": "11.5px",
+              "fontWeight": "600",
+              "lineHeight": "normal"
+            },
+            "detail": {
+              "x": 955.7999877929688,
+              "y": 154,
+              "w": 344.92193603515625,
+              "h": 18.140625,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "18.15px"
+            },
+            "result": {
+              "x": 1312.721923828125,
+              "y": 134,
+              "w": 131.078125,
+              "h": 40.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "18.4px"
+            },
+            "response": {
+              "x": 1312.721923828125,
+              "y": 157.390625,
+              "w": 131.078125,
+              "h": 17.59375,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "17.6px"
+            }
+          },
+          {
+            "row": {
+              "x": 944.7999877929688,
+              "y": 191.984375,
+              "w": 510.00006103515625,
+              "h": 74.28125,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "normal"
+            },
+            "name": {
+              "x": 955.7999877929688,
+              "y": 200.984375,
+              "w": 172.50006103515625,
+              "h": 15,
+              "fontSize": "11.5px",
+              "fontWeight": "600",
+              "lineHeight": "normal"
+            },
+            "detail": {
+              "x": 955.7999877929688,
+              "y": 220.984375,
+              "w": 344.92193603515625,
+              "h": 36.28125,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "18.15px"
+            },
+            "result": {
+              "x": 1312.721923828125,
+              "y": 200.984375,
+              "w": 131.078125,
+              "h": 40.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "18.4px"
+            },
+            "response": {
+              "x": 1312.721923828125,
+              "y": 224.375,
+              "w": 131.078125,
+              "h": 17.59375,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "17.6px"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "width": 900,
+      "height": 600,
+      "name": "coreMap",
+      "layout": {
+        "#wallpaper-popover": [],
+        "#wallpaper-popover>div": [],
+        ".wp-dim-row": [],
+        ".wp-dim-row input": [],
+        "#btn-wp-upload": [],
+        "#btn-wp-reset": [],
+        "#glass-modal": [
+          {
+            "x": 180,
+            "y": 102,
+            "w": 540,
+            "h": 396,
+            "text": "\n    \n      协议指定内核\n      关闭\n    \n    VLESS自动VMess自动Trojan自动Shadowsocks自动Hysteria2自动TUIC自动WireGuard自动\n    保存映射\n  ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px 22px",
+            "gap": "14px"
+          }
+        ],
+        "#modal-title": [
+          {
+            "x": 202,
+            "y": 125,
+            "w": 96,
+            "h": 21,
+            "text": "协议指定内核",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-close": [
+          {
+            "x": 654,
+            "y": 122,
+            "w": 44,
+            "h": 27,
+            "text": "关闭",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "6px"
+          }
+        ],
+        "#modal-body": [
+          {
+            "x": 202,
+            "y": 163,
+            "w": 496,
+            "h": 269,
+            "text": "VLESS自动VMess自动Trojan自动Shadowsocks自动Hysteria2自动TUIC自动WireGuard自动",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-actions": [
+          {
+            "x": 202,
+            "y": 446,
+            "w": 496,
+            "h": 32,
+            "text": "保存映射",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#modal-actions .btn": [
+          {
+            "x": 622,
+            "y": 446,
+            "w": 76,
+            "h": 32,
+            "text": "保存映射",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          }
+        ],
+        ".native-field": [
+          {
+            "x": 202,
+            "y": 173,
+            "w": 486,
+            "h": 27,
+            "text": "VLESS自动",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "16px"
+          },
+          {
+            "x": 202,
+            "y": 210,
+            "w": 486,
+            "h": 27,
+            "text": "VMess自动",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "16px"
+          },
+          {
+            "x": 202,
+            "y": 247,
+            "w": 486,
+            "h": 27,
+            "text": "Trojan自动",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "16px"
+          },
+          {
+            "x": 202,
+            "y": 284,
+            "w": 486,
+            "h": 27,
+            "text": "Shadowsocks自动",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "16px"
+          },
+          {
+            "x": 202,
+            "y": 321,
+            "w": 486,
+            "h": 27,
+            "text": "Hysteria2自动",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "16px"
+          },
+          {
+            "x": 202,
+            "y": 358,
+            "w": 486,
+            "h": 27,
+            "text": "TUIC自动",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "16px"
+          },
+          {
+            "x": 202,
+            "y": 395,
+            "w": 486,
+            "h": 27,
+            "text": "WireGuard自动",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "16px"
+          }
+        ],
+        ".native-field input": [],
+        ".native-field .btn": [
+          {
+            "x": 576,
+            "y": 173,
+            "w": 112,
+            "h": 27,
+            "text": "自动",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "14px"
+          },
+          {
+            "x": 576,
+            "y": 210,
+            "w": 112,
+            "h": 27,
+            "text": "自动",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "14px"
+          },
+          {
+            "x": 576,
+            "y": 247,
+            "w": 112,
+            "h": 27,
+            "text": "自动",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "14px"
+          },
+          {
+            "x": 576,
+            "y": 284,
+            "w": 112,
+            "h": 27,
+            "text": "自动",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "14px"
+          },
+          {
+            "x": 576,
+            "y": 321,
+            "w": 112,
+            "h": 27,
+            "text": "自动",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "14px"
+          },
+          {
+            "x": 576,
+            "y": 358,
+            "w": 112,
+            "h": 27,
+            "text": "自动",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "14px"
+          },
+          {
+            "x": 576,
+            "y": 395,
+            "w": 112,
+            "h": 27,
+            "text": "自动",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "14px"
+          }
+        ],
+        ".native-input": [],
+        "#diag-drawer": [
+          {
+            "x": 924.7999877929688,
+            "y": 20,
+            "w": 560.0000610351562,
+            "h": 560,
+            "text": "\n    \n      服务连通性\n      \n        开始检测\n        收起\n      \n    \n\n    \n      \n        \n        当前节点\n        分流路径\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px",
+            "gap": "12px"
+          }
+        ],
+        "#diag-drawer>div": [
+          {
+            "x": 944.7999877929688,
+            "y": 40,
+            "w": 520.0000610351562,
+            "h": 27,
+            "text": "\n      服务连通性\n      \n        开始检测\n        收起\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 944.7999877929688,
+            "y": 79,
+            "w": 520.0000610351562,
+            "h": 34,
+            "text": "\n      \n        \n        当前节点\n        分流路径\n      \n      —\n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 944.7999877929688,
+            "y": 125,
+            "w": 520.0000610351562,
+            "h": 435,
+            "text": "Google / HTTPS当前分流路径 · 隔离布局样例：等待真实检测结果未检测—长服务名称用于确认诊断信息保留当前分流路径 · 隔离布局样例：较长的错误说明应完整换行，不能挤掉右侧结果。失败未发出网络请求",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#diag-mode-tabs": [
+          {
+            "x": 944.7999877929688,
+            "y": 79,
+            "w": 144.00006103515625,
+            "h": 34,
+            "text": "\n        \n        当前节点\n        分流路径\n      ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "3px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-list-host": [
+          {
+            "x": 944.7999877929688,
+            "y": 125,
+            "w": 520.0000610351562,
+            "h": 435,
+            "text": "Google / HTTPS当前分流路径 · 隔离布局样例：等待真实检测结果未检测—长服务名称用于确认诊断信息保留当前分流路径 · 隔离布局样例：较长的错误说明应完整换行，不能挤掉右侧结果。失败未发出网络请求",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        ".backup-picker": [],
+        ".backup-toolbar": [],
+        ".backup-selection": [],
+        ".backup-selected": [],
+        "#backup-nodes": [],
+        ".backup-picker .node-card": [],
+        ".backup-picker .node-top": [],
+        ".backup-picker .node-bot": [],
+        ".backup-source": [],
+        "diagnosticRows": [
+          {
+            "row": {
+              "x": 944.7999877929688,
+              "y": 125,
+              "w": 510.00006103515625,
+              "h": 58.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "normal"
+            },
+            "name": {
+              "x": 955.7999877929688,
+              "y": 134,
+              "w": 83.26568603515625,
+              "h": 15,
+              "fontSize": "11.5px",
+              "fontWeight": "600",
+              "lineHeight": "normal"
+            },
+            "detail": {
+              "x": 955.7999877929688,
+              "y": 154,
+              "w": 344.92193603515625,
+              "h": 18.140625,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "18.15px"
+            },
+            "result": {
+              "x": 1312.721923828125,
+              "y": 134,
+              "w": 131.078125,
+              "h": 40.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "18.4px"
+            },
+            "response": {
+              "x": 1312.721923828125,
+              "y": 157.390625,
+              "w": 131.078125,
+              "h": 17.59375,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "17.6px"
+            }
+          },
+          {
+            "row": {
+              "x": 944.7999877929688,
+              "y": 191.984375,
+              "w": 510.00006103515625,
+              "h": 74.28125,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "normal"
+            },
+            "name": {
+              "x": 955.7999877929688,
+              "y": 200.984375,
+              "w": 172.50006103515625,
+              "h": 15,
+              "fontSize": "11.5px",
+              "fontWeight": "600",
+              "lineHeight": "normal"
+            },
+            "detail": {
+              "x": 955.7999877929688,
+              "y": 220.984375,
+              "w": 344.92193603515625,
+              "h": 36.28125,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "18.15px"
+            },
+            "result": {
+              "x": 1312.721923828125,
+              "y": 200.984375,
+              "w": 131.078125,
+              "h": 40.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "18.4px"
+            },
+            "response": {
+              "x": 1312.721923828125,
+              "y": 224.375,
+              "w": 131.078125,
+              "h": 17.59375,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "17.6px"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "width": 900,
+      "height": 600,
+      "name": "dns",
+      "layout": {
+        "#wallpaper-popover": [],
+        "#wallpaper-popover>div": [],
+        ".wp-dim-row": [],
+        ".wp-dim-row input": [],
+        "#btn-wp-upload": [],
+        "#btn-wp-reset": [],
+        "#glass-modal": [
+          {
+            "x": 180,
+            "y": 217,
+            "w": 540,
+            "h": 166,
+            "text": "\n    \n      DNS 服务器\n      关闭\n    \n    \n    保存\n  ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px 22px",
+            "gap": "14px"
+          }
+        ],
+        "#modal-title": [
+          {
+            "x": 202,
+            "y": 240,
+            "w": 85.828125,
+            "h": 21,
+            "text": "DNS 服务器",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-close": [
+          {
+            "x": 654,
+            "y": 237,
+            "w": 44,
+            "h": 27,
+            "text": "关闭",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "6px"
+          }
+        ],
+        "#modal-body": [
+          {
+            "x": 202,
+            "y": 278,
+            "w": 496,
+            "h": 39,
+            "text": "",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-actions": [
+          {
+            "x": 202,
+            "y": 331,
+            "w": 496,
+            "h": 32,
+            "text": "保存",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#modal-actions .btn": [
+          {
+            "x": 646,
+            "y": 331,
+            "w": 52,
+            "h": 32,
+            "text": "保存",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          }
+        ],
+        ".native-field": [],
+        ".native-field input": [],
+        ".native-field .btn": [],
+        ".native-input": [
+          {
+            "x": 202,
+            "y": 278,
+            "w": 486,
+            "h": 39,
+            "text": "",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "10px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-drawer": [
+          {
+            "x": 924.7999877929688,
+            "y": 20,
+            "w": 560.0000610351562,
+            "h": 560,
+            "text": "\n    \n      服务连通性\n      \n        开始检测\n        收起\n      \n    \n\n    \n      \n        \n        当前节点\n        分流路径\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px",
+            "gap": "12px"
+          }
+        ],
+        "#diag-drawer>div": [
+          {
+            "x": 944.7999877929688,
+            "y": 40,
+            "w": 520.0000610351562,
+            "h": 27,
+            "text": "\n      服务连通性\n      \n        开始检测\n        收起\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 944.7999877929688,
+            "y": 79,
+            "w": 520.0000610351562,
+            "h": 34,
+            "text": "\n      \n        \n        当前节点\n        分流路径\n      \n      —\n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 944.7999877929688,
+            "y": 125,
+            "w": 520.0000610351562,
+            "h": 435,
+            "text": "Google / HTTPS当前分流路径 · 隔离布局样例：等待真实检测结果未检测—长服务名称用于确认诊断信息保留当前分流路径 · 隔离布局样例：较长的错误说明应完整换行，不能挤掉右侧结果。失败未发出网络请求",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#diag-mode-tabs": [
+          {
+            "x": 944.7999877929688,
+            "y": 79,
+            "w": 144.00006103515625,
+            "h": 34,
+            "text": "\n        \n        当前节点\n        分流路径\n      ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "3px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-list-host": [
+          {
+            "x": 944.7999877929688,
+            "y": 125,
+            "w": 520.0000610351562,
+            "h": 435,
+            "text": "Google / HTTPS当前分流路径 · 隔离布局样例：等待真实检测结果未检测—长服务名称用于确认诊断信息保留当前分流路径 · 隔离布局样例：较长的错误说明应完整换行，不能挤掉右侧结果。失败未发出网络请求",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        ".backup-picker": [],
+        ".backup-toolbar": [],
+        ".backup-selection": [],
+        ".backup-selected": [],
+        "#backup-nodes": [],
+        ".backup-picker .node-card": [],
+        ".backup-picker .node-top": [],
+        ".backup-picker .node-bot": [],
+        ".backup-source": [],
+        "diagnosticRows": [
+          {
+            "row": {
+              "x": 944.7999877929688,
+              "y": 125,
+              "w": 510.00006103515625,
+              "h": 58.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "normal"
+            },
+            "name": {
+              "x": 955.7999877929688,
+              "y": 134,
+              "w": 83.26568603515625,
+              "h": 15,
+              "fontSize": "11.5px",
+              "fontWeight": "600",
+              "lineHeight": "normal"
+            },
+            "detail": {
+              "x": 955.7999877929688,
+              "y": 154,
+              "w": 344.92193603515625,
+              "h": 18.140625,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "18.15px"
+            },
+            "result": {
+              "x": 1312.721923828125,
+              "y": 134,
+              "w": 131.078125,
+              "h": 40.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "18.4px"
+            },
+            "response": {
+              "x": 1312.721923828125,
+              "y": 157.390625,
+              "w": 131.078125,
+              "h": 17.59375,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "17.6px"
+            }
+          },
+          {
+            "row": {
+              "x": 944.7999877929688,
+              "y": 191.984375,
+              "w": 510.00006103515625,
+              "h": 74.28125,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "normal"
+            },
+            "name": {
+              "x": 955.7999877929688,
+              "y": 200.984375,
+              "w": 172.50006103515625,
+              "h": 15,
+              "fontSize": "11.5px",
+              "fontWeight": "600",
+              "lineHeight": "normal"
+            },
+            "detail": {
+              "x": 955.7999877929688,
+              "y": 220.984375,
+              "w": 344.92193603515625,
+              "h": 36.28125,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "18.15px"
+            },
+            "result": {
+              "x": 1312.721923828125,
+              "y": 200.984375,
+              "w": 131.078125,
+              "h": 40.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "18.4px"
+            },
+            "response": {
+              "x": 1312.721923828125,
+              "y": 224.375,
+              "w": 131.078125,
+              "h": 17.59375,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "17.6px"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "width": 900,
+      "height": 600,
+      "name": "ports",
+      "layout": {
+        "#wallpaper-popover": [],
+        "#wallpaper-popover>div": [],
+        ".wp-dim-row": [],
+        ".wp-dim-row input": [],
+        "#btn-wp-upload": [],
+        "#btn-wp-reset": [],
+        "#glass-modal": [
+          {
+            "x": 180,
+            "y": 182.5,
+            "w": 540,
+            "h": 235,
+            "text": "\n    \n      本地代理端口\n      关闭\n    \n    SOCKS5HTTP\n    应用端口\n  ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px 22px",
+            "gap": "14px"
+          }
+        ],
+        "#modal-title": [
+          {
+            "x": 202,
+            "y": 205.5,
+            "w": 96,
+            "h": 21,
+            "text": "本地代理端口",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-close": [
+          {
+            "x": 654,
+            "y": 202.5,
+            "w": 44,
+            "h": 27,
+            "text": "关闭",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "6px"
+          }
+        ],
+        "#modal-body": [
+          {
+            "x": 202,
+            "y": 243.5,
+            "w": 496,
+            "h": 108,
+            "text": "SOCKS5HTTP",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-actions": [
+          {
+            "x": 202,
+            "y": 365.5,
+            "w": 496,
+            "h": 32,
+            "text": "应用端口",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#modal-actions .btn": [
+          {
+            "x": 622,
+            "y": 365.5,
+            "w": 76,
+            "h": 32,
+            "text": "应用端口",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          }
+        ],
+        ".native-field": [
+          {
+            "x": 202,
+            "y": 253.5,
+            "w": 486,
+            "h": 39,
+            "text": "SOCKS5",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "16px"
+          },
+          {
+            "x": 202,
+            "y": 302.5,
+            "w": 486,
+            "h": 39,
+            "text": "HTTP",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "16px"
+          }
+        ],
+        ".native-field input": [
+          {
+            "x": 264.21875,
+            "y": 253.5,
+            "w": 423.78125,
+            "h": 39,
+            "text": "",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "10px",
+            "gap": "normal"
+          },
+          {
+            "x": 248.390625,
+            "y": 302.5,
+            "w": 439.609375,
+            "h": 39,
+            "text": "",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "10px",
+            "gap": "normal"
+          }
+        ],
+        ".native-field .btn": [],
+        ".native-input": [],
+        "#diag-drawer": [
+          {
+            "x": 924.7999877929688,
+            "y": 20,
+            "w": 560.0000610351562,
+            "h": 560,
+            "text": "\n    \n      服务连通性\n      \n        开始检测\n        收起\n      \n    \n\n    \n      \n        \n        当前节点\n        分流路径\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px",
+            "gap": "12px"
+          }
+        ],
+        "#diag-drawer>div": [
+          {
+            "x": 944.7999877929688,
+            "y": 40,
+            "w": 520.0000610351562,
+            "h": 27,
+            "text": "\n      服务连通性\n      \n        开始检测\n        收起\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 944.7999877929688,
+            "y": 79,
+            "w": 520.0000610351562,
+            "h": 34,
+            "text": "\n      \n        \n        当前节点\n        分流路径\n      \n      —\n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 944.7999877929688,
+            "y": 125,
+            "w": 520.0000610351562,
+            "h": 435,
+            "text": "Google / HTTPS当前分流路径 · 隔离布局样例：等待真实检测结果未检测—长服务名称用于确认诊断信息保留当前分流路径 · 隔离布局样例：较长的错误说明应完整换行，不能挤掉右侧结果。失败未发出网络请求",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#diag-mode-tabs": [
+          {
+            "x": 944.7999877929688,
+            "y": 79,
+            "w": 144.00006103515625,
+            "h": 34,
+            "text": "\n        \n        当前节点\n        分流路径\n      ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "3px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-list-host": [
+          {
+            "x": 944.7999877929688,
+            "y": 125,
+            "w": 520.0000610351562,
+            "h": 435,
+            "text": "Google / HTTPS当前分流路径 · 隔离布局样例：等待真实检测结果未检测—长服务名称用于确认诊断信息保留当前分流路径 · 隔离布局样例：较长的错误说明应完整换行，不能挤掉右侧结果。失败未发出网络请求",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        ".backup-picker": [],
+        ".backup-toolbar": [],
+        ".backup-selection": [],
+        ".backup-selected": [],
+        "#backup-nodes": [],
+        ".backup-picker .node-card": [],
+        ".backup-picker .node-top": [],
+        ".backup-picker .node-bot": [],
+        ".backup-source": [],
+        "diagnosticRows": [
+          {
+            "row": {
+              "x": 944.7999877929688,
+              "y": 125,
+              "w": 510.00006103515625,
+              "h": 58.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "normal"
+            },
+            "name": {
+              "x": 955.7999877929688,
+              "y": 134,
+              "w": 83.26568603515625,
+              "h": 15,
+              "fontSize": "11.5px",
+              "fontWeight": "600",
+              "lineHeight": "normal"
+            },
+            "detail": {
+              "x": 955.7999877929688,
+              "y": 154,
+              "w": 344.92193603515625,
+              "h": 18.140625,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "18.15px"
+            },
+            "result": {
+              "x": 1312.721923828125,
+              "y": 134,
+              "w": 131.078125,
+              "h": 40.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "18.4px"
+            },
+            "response": {
+              "x": 1312.721923828125,
+              "y": 157.390625,
+              "w": 131.078125,
+              "h": 17.59375,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "17.6px"
+            }
+          },
+          {
+            "row": {
+              "x": 944.7999877929688,
+              "y": 191.984375,
+              "w": 510.00006103515625,
+              "h": 74.28125,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "normal"
+            },
+            "name": {
+              "x": 955.7999877929688,
+              "y": 200.984375,
+              "w": 172.50006103515625,
+              "h": 15,
+              "fontSize": "11.5px",
+              "fontWeight": "600",
+              "lineHeight": "normal"
+            },
+            "detail": {
+              "x": 955.7999877929688,
+              "y": 220.984375,
+              "w": 344.92193603515625,
+              "h": 36.28125,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "18.15px"
+            },
+            "result": {
+              "x": 1312.721923828125,
+              "y": 200.984375,
+              "w": 131.078125,
+              "h": 40.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "18.4px"
+            },
+            "response": {
+              "x": 1312.721923828125,
+              "y": 224.375,
+              "w": 131.078125,
+              "h": 17.59375,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "17.6px"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "width": 900,
+      "height": 600,
+      "name": "confirmation",
+      "layout": {
+        "#wallpaper-popover": [],
+        "#wallpaper-popover>div": [],
+        ".wp-dim-row": [],
+        ".wp-dim-row input": [],
+        "#btn-wp-upload": [],
+        "#btn-wp-reset": [],
+        "#glass-modal": [
+          {
+            "x": 180,
+            "y": 215,
+            "w": 540,
+            "h": 170,
+            "text": "\n    \n      删除订阅\n      关闭\n    \n    同时移除其节点，其他订阅保持原样。\n    取消确认\n  ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px 22px",
+            "gap": "14px"
+          }
+        ],
+        "#modal-title": [
+          {
+            "x": 202,
+            "y": 238,
+            "w": 64,
+            "h": 21,
+            "text": "删除订阅",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-close": [
+          {
+            "x": 654,
+            "y": 235,
+            "w": 44,
+            "h": 27,
+            "text": "关闭",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "6px"
+          }
+        ],
+        "#modal-body": [
+          {
+            "x": 202,
+            "y": 276,
+            "w": 496,
+            "h": 43,
+            "text": "同时移除其节点，其他订阅保持原样。",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-actions": [
+          {
+            "x": 202,
+            "y": 333,
+            "w": 496,
+            "h": 32,
+            "text": "取消确认",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#modal-actions .btn": [
+          {
+            "x": 586,
+            "y": 333,
+            "w": 52,
+            "h": 32,
+            "text": "取消",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          },
+          {
+            "x": 646,
+            "y": 333,
+            "w": 52,
+            "h": 32,
+            "text": "确认",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          }
+        ],
+        ".native-field": [],
+        ".native-field input": [],
+        ".native-field .btn": [],
+        ".native-input": [],
+        "#diag-drawer": [
+          {
+            "x": 924.7999877929688,
+            "y": 20,
+            "w": 560.0000610351562,
+            "h": 560,
+            "text": "\n    \n      服务连通性\n      \n        开始检测\n        收起\n      \n    \n\n    \n      \n        \n        当前节点\n        分流路径\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px",
+            "gap": "12px"
+          }
+        ],
+        "#diag-drawer>div": [
+          {
+            "x": 944.7999877929688,
+            "y": 40,
+            "w": 520.0000610351562,
+            "h": 27,
+            "text": "\n      服务连通性\n      \n        开始检测\n        收起\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 944.7999877929688,
+            "y": 79,
+            "w": 520.0000610351562,
+            "h": 34,
+            "text": "\n      \n        \n        当前节点\n        分流路径\n      \n      —\n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 944.7999877929688,
+            "y": 125,
+            "w": 520.0000610351562,
+            "h": 435,
+            "text": "Google / HTTPS当前分流路径 · 隔离布局样例：等待真实检测结果未检测—长服务名称用于确认诊断信息保留当前分流路径 · 隔离布局样例：较长的错误说明应完整换行，不能挤掉右侧结果。失败未发出网络请求",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#diag-mode-tabs": [
+          {
+            "x": 944.7999877929688,
+            "y": 79,
+            "w": 144.00006103515625,
+            "h": 34,
+            "text": "\n        \n        当前节点\n        分流路径\n      ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "3px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-list-host": [
+          {
+            "x": 944.7999877929688,
+            "y": 125,
+            "w": 520.0000610351562,
+            "h": 435,
+            "text": "Google / HTTPS当前分流路径 · 隔离布局样例：等待真实检测结果未检测—长服务名称用于确认诊断信息保留当前分流路径 · 隔离布局样例：较长的错误说明应完整换行，不能挤掉右侧结果。失败未发出网络请求",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        ".backup-picker": [],
+        ".backup-toolbar": [],
+        ".backup-selection": [],
+        ".backup-selected": [],
+        "#backup-nodes": [],
+        ".backup-picker .node-card": [],
+        ".backup-picker .node-top": [],
+        ".backup-picker .node-bot": [],
+        ".backup-source": [],
+        "diagnosticRows": [
+          {
+            "row": {
+              "x": 944.7999877929688,
+              "y": 125,
+              "w": 510.00006103515625,
+              "h": 58.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "normal"
+            },
+            "name": {
+              "x": 955.7999877929688,
+              "y": 134,
+              "w": 83.26568603515625,
+              "h": 15,
+              "fontSize": "11.5px",
+              "fontWeight": "600",
+              "lineHeight": "normal"
+            },
+            "detail": {
+              "x": 955.7999877929688,
+              "y": 154,
+              "w": 344.92193603515625,
+              "h": 18.140625,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "18.15px"
+            },
+            "result": {
+              "x": 1312.721923828125,
+              "y": 134,
+              "w": 131.078125,
+              "h": 40.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "18.4px"
+            },
+            "response": {
+              "x": 1312.721923828125,
+              "y": 157.390625,
+              "w": 131.078125,
+              "h": 17.59375,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "17.6px"
+            }
+          },
+          {
+            "row": {
+              "x": 944.7999877929688,
+              "y": 191.984375,
+              "w": 510.00006103515625,
+              "h": 74.28125,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "normal"
+            },
+            "name": {
+              "x": 955.7999877929688,
+              "y": 200.984375,
+              "w": 172.50006103515625,
+              "h": 15,
+              "fontSize": "11.5px",
+              "fontWeight": "600",
+              "lineHeight": "normal"
+            },
+            "detail": {
+              "x": 955.7999877929688,
+              "y": 220.984375,
+              "w": 344.92193603515625,
+              "h": 36.28125,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "18.15px"
+            },
+            "result": {
+              "x": 1312.721923828125,
+              "y": 200.984375,
+              "w": 131.078125,
+              "h": 40.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "18.4px"
+            },
+            "response": {
+              "x": 1312.721923828125,
+              "y": 224.375,
+              "w": 131.078125,
+              "h": 17.59375,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "17.6px"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "width": 900,
+      "height": 600,
+      "name": "diagnostics",
+      "layout": {
+        "#wallpaper-popover": [],
+        "#wallpaper-popover>div": [],
+        ".wp-dim-row": [],
+        ".wp-dim-row input": [],
+        "#btn-wp-upload": [],
+        "#btn-wp-reset": [],
+        "#glass-modal": [
+          {
+            "x": 196.1999969482422,
+            "y": 220.10000610351562,
+            "w": 507.5999755859375,
+            "h": 159.80001831054688,
+            "text": "\n    \n      删除订阅\n      关闭\n    \n    同时移除其节点，其他订阅保持原样。\n    取消确认\n  ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px 22px",
+            "gap": "14px"
+          }
+        ],
+        "#modal-title": [
+          {
+            "x": 216.8800048828125,
+            "y": 241.72000122070312,
+            "w": 60.15997314453125,
+            "h": 19.740020751953125,
+            "text": "删除订阅",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-close": [
+          {
+            "x": 641.760009765625,
+            "y": 238.90000915527344,
+            "w": 41.3599853515625,
+            "h": 25.379989624023438,
+            "text": "关闭",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "6px"
+          }
+        ],
+        "#modal-body": [
+          {
+            "x": 216.8800048828125,
+            "y": 277.44000244140625,
+            "w": 466.239990234375,
+            "h": 40.420013427734375,
+            "text": "同时移除其节点，其他订阅保持原样。",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-actions": [
+          {
+            "x": 216.8800048828125,
+            "y": 331.02001953125,
+            "w": 466.239990234375,
+            "h": 30.079986572265625,
+            "text": "取消确认",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#modal-actions .btn": [
+          {
+            "x": 577.8399658203125,
+            "y": 331.02001953125,
+            "w": 48.8800048828125,
+            "h": 30.079986572265625,
+            "text": "取消",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          },
+          {
+            "x": 634.239990234375,
+            "y": 331.02001953125,
+            "w": 48.8800048828125,
+            "h": 30.079986572265625,
+            "text": "确认",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          }
+        ],
+        ".native-field": [],
+        ".native-field input": [],
+        ".native-field .btn": [],
+        ".native-input": [],
+        "#diag-drawer": [
+          {
+            "x": 320,
+            "y": 20,
+            "w": 560,
+            "h": 560,
+            "text": "\n    \n      服务连通性\n      \n        开始检测\n        收起\n      \n    \n\n    \n      \n        \n        当前节点\n        分流路径\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px",
+            "gap": "12px"
+          }
+        ],
+        "#diag-drawer>div": [
+          {
+            "x": 340,
+            "y": 40,
+            "w": 520,
+            "h": 27,
+            "text": "\n      服务连通性\n      \n        开始检测\n        收起\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 340,
+            "y": 79,
+            "w": 520,
+            "h": 34,
+            "text": "\n      \n        \n        当前节点\n        分流路径\n      \n      —\n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 340,
+            "y": 125,
+            "w": 520,
+            "h": 435,
+            "text": "Google / HTTPS当前分流路径 · 隔离布局样例：等待真实检测结果未检测—长服务名称用于确认诊断信息保留当前分流路径 · 隔离布局样例：较长的错误说明应完整换行，不能挤掉右侧结果。失败未发出网络请求",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#diag-mode-tabs": [
+          {
+            "x": 340,
+            "y": 79,
+            "w": 144,
+            "h": 34,
+            "text": "\n        \n        当前节点\n        分流路径\n      ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "3px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-list-host": [
+          {
+            "x": 340,
+            "y": 125,
+            "w": 520,
+            "h": 435,
+            "text": "Google / HTTPS当前分流路径 · 隔离布局样例：等待真实检测结果未检测—长服务名称用于确认诊断信息保留当前分流路径 · 隔离布局样例：较长的错误说明应完整换行，不能挤掉右侧结果。失败未发出网络请求",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        ".backup-picker": [],
+        ".backup-toolbar": [],
+        ".backup-selection": [],
+        ".backup-selected": [],
+        "#backup-nodes": [],
+        ".backup-picker .node-card": [],
+        ".backup-picker .node-top": [],
+        ".backup-picker .node-bot": [],
+        ".backup-source": [],
+        "diagnosticRows": [
+          {
+            "row": {
+              "x": 340,
+              "y": 125,
+              "w": 510,
+              "h": 58.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "normal"
+            },
+            "name": {
+              "x": 351,
+              "y": 134,
+              "w": 83.265625,
+              "h": 15,
+              "fontSize": "11.5px",
+              "fontWeight": "600",
+              "lineHeight": "normal"
+            },
+            "detail": {
+              "x": 351,
+              "y": 154,
+              "w": 344.921875,
+              "h": 18.140625,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "18.15px"
+            },
+            "result": {
+              "x": 707.921875,
+              "y": 134,
+              "w": 131.078125,
+              "h": 40.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "18.4px"
+            },
+            "response": {
+              "x": 707.921875,
+              "y": 157.390625,
+              "w": 131.078125,
+              "h": 17.59375,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "17.6px"
+            }
+          },
+          {
+            "row": {
+              "x": 340,
+              "y": 191.984375,
+              "w": 510,
+              "h": 74.28125,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "normal"
+            },
+            "name": {
+              "x": 351,
+              "y": 200.984375,
+              "w": 172.5,
+              "h": 15,
+              "fontSize": "11.5px",
+              "fontWeight": "600",
+              "lineHeight": "normal"
+            },
+            "detail": {
+              "x": 351,
+              "y": 220.984375,
+              "w": 344.921875,
+              "h": 36.28125,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "18.15px"
+            },
+            "result": {
+              "x": 707.921875,
+              "y": 200.984375,
+              "w": 131.078125,
+              "h": 40.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "18.4px"
+            },
+            "response": {
+              "x": 707.921875,
+              "y": 224.375,
+              "w": 131.078125,
+              "h": 17.59375,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "17.6px"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "width": 900,
+      "height": 600,
+      "name": "diagnosticResults",
+      "layout": {
+        "#wallpaper-popover": [],
+        "#wallpaper-popover>div": [],
+        ".wp-dim-row": [],
+        ".wp-dim-row input": [],
+        "#btn-wp-upload": [],
+        "#btn-wp-reset": [],
+        "#glass-modal": [
+          {
+            "x": 196.1999969482422,
+            "y": 220.10000610351562,
+            "w": 507.5999755859375,
+            "h": 159.80001831054688,
+            "text": "\n    \n      删除订阅\n      关闭\n    \n    同时移除其节点，其他订阅保持原样。\n    取消确认\n  ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px 22px",
+            "gap": "14px"
+          }
+        ],
+        "#modal-title": [
+          {
+            "x": 216.8800048828125,
+            "y": 241.72000122070312,
+            "w": 60.15997314453125,
+            "h": 19.740020751953125,
+            "text": "删除订阅",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-close": [
+          {
+            "x": 641.760009765625,
+            "y": 238.90000915527344,
+            "w": 41.3599853515625,
+            "h": 25.379989624023438,
+            "text": "关闭",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 10px",
+            "gap": "6px"
+          }
+        ],
+        "#modal-body": [
+          {
+            "x": 216.8800048828125,
+            "y": 277.44000244140625,
+            "w": 466.239990234375,
+            "h": 40.420013427734375,
+            "text": "同时移除其节点，其他订阅保持原样。",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "normal"
+          }
+        ],
+        "#modal-actions": [
+          {
+            "x": 216.8800048828125,
+            "y": 331.02001953125,
+            "w": 466.239990234375,
+            "h": 30.079986572265625,
+            "text": "取消确认",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#modal-actions .btn": [
+          {
+            "x": 577.8399658203125,
+            "y": 331.02001953125,
+            "w": 48.8800048828125,
+            "h": 30.079986572265625,
+            "text": "取消",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          },
+          {
+            "x": 634.239990234375,
+            "y": 331.02001953125,
+            "w": 48.8800048828125,
+            "h": 30.079986572265625,
+            "text": "确认",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "lineHeight": "normal",
+            "padding": "0px 13px",
+            "gap": "6px"
+          }
+        ],
+        ".native-field": [],
+        ".native-field input": [],
+        ".native-field .btn": [],
+        ".native-input": [],
+        "#diag-drawer": [
+          {
+            "x": 320,
+            "y": 20,
+            "w": 560,
+            "h": 560,
+            "text": "\n    \n      服务连通性\n      \n        开始检测\n        收起\n      \n    \n\n    \n      \n        \n        当前节点\n        分流路径\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "20px",
+            "gap": "12px"
+          }
+        ],
+        "#diag-drawer>div": [
+          {
+            "x": 340,
+            "y": 40,
+            "w": 520,
+            "h": 27,
+            "text": "\n      服务连通性\n      \n        开始检测\n        收起\n      \n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 340,
+            "y": 79,
+            "w": 520,
+            "h": 34,
+            "text": "\n      \n        \n        当前节点\n        分流路径\n      \n      —\n    ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "10px"
+          },
+          {
+            "x": 340,
+            "y": 125,
+            "w": 520,
+            "h": 435,
+            "text": "Google / HTTPS当前分流路径 · 隔离布局样例：等待真实检测结果未检测—长服务名称用于确认诊断信息保留当前分流路径 · 隔离布局样例：较长的错误说明应完整换行，不能挤掉右侧结果。失败未发出网络请求",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        "#diag-mode-tabs": [
+          {
+            "x": 340,
+            "y": 79,
+            "w": 144,
+            "h": 34,
+            "text": "\n        \n        当前节点\n        分流路径\n      ",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "3px",
+            "gap": "normal"
+          }
+        ],
+        "#diag-list-host": [
+          {
+            "x": 340,
+            "y": 125,
+            "w": 520,
+            "h": 435,
+            "text": "Google / HTTPS当前分流路径 · 隔离布局样例：等待真实检测结果未检测—长服务名称用于确认诊断信息保留当前分流路径 · 隔离布局样例：较长的错误说明应完整换行，不能挤掉右侧结果。失败未发出网络请求",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "padding": "0px",
+            "gap": "8px"
+          }
+        ],
+        ".backup-picker": [],
+        ".backup-toolbar": [],
+        ".backup-selection": [],
+        ".backup-selected": [],
+        "#backup-nodes": [],
+        ".backup-picker .node-card": [],
+        ".backup-picker .node-top": [],
+        ".backup-picker .node-bot": [],
+        ".backup-source": [],
+        "diagnosticRows": [
+          {
+            "row": {
+              "x": 340,
+              "y": 125,
+              "w": 510,
+              "h": 58.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "normal"
+            },
+            "name": {
+              "x": 351,
+              "y": 134,
+              "w": 83.265625,
+              "h": 15,
+              "fontSize": "11.5px",
+              "fontWeight": "600",
+              "lineHeight": "normal"
+            },
+            "detail": {
+              "x": 351,
+              "y": 154,
+              "w": 344.921875,
+              "h": 18.140625,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "18.15px"
+            },
+            "result": {
+              "x": 707.921875,
+              "y": 134,
+              "w": 131.078125,
+              "h": 40.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "18.4px"
+            },
+            "response": {
+              "x": 707.921875,
+              "y": 157.390625,
+              "w": 131.078125,
+              "h": 17.59375,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "17.6px"
+            }
+          },
+          {
+            "row": {
+              "x": 340,
+              "y": 191.984375,
+              "w": 510,
+              "h": 74.28125,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "normal"
+            },
+            "name": {
+              "x": 351,
+              "y": 200.984375,
+              "w": 172.5,
+              "h": 15,
+              "fontSize": "11.5px",
+              "fontWeight": "600",
+              "lineHeight": "normal"
+            },
+            "detail": {
+              "x": 351,
+              "y": 220.984375,
+              "w": 344.921875,
+              "h": 36.28125,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "18.15px"
+            },
+            "result": {
+              "x": 707.921875,
+              "y": 200.984375,
+              "w": 131.078125,
+              "h": 40.984375,
+              "fontSize": "11.5px",
+              "fontWeight": "400",
+              "lineHeight": "18.4px"
+            },
+            "response": {
+              "x": 707.921875,
+              "y": 224.375,
+              "w": 131.078125,
+              "h": 17.59375,
+              "fontSize": "11px",
+              "fontWeight": "400",
+              "lineHeight": "17.6px"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

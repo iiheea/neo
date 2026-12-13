@@ -1,0 +1,18 @@
+//kage:unit pixels
+package main
+var Direction vec2
+var Sigma float
+func sample(p vec2)vec4{
+ q:=p-.5;i:=floor(q)+.5;f:=fract(q)
+ low:=imageSrc0Origin()+.5;high:=imageSrc0Origin()+imageSrc0Size()-.5
+ return mix(mix(imageSrc0At(clamp(i,low,high)),imageSrc0At(clamp(i+vec2(1,0),low,high)),f.x),mix(imageSrc0At(clamp(i+vec2(0,1),low,high)),imageSrc0At(clamp(i+1,low,high)),f.x),f.y)
+}
+func Fragment(position vec4,texCoord vec2,color vec4)vec4{
+ c:=vec4(0);weight:=0.0
+ sigma:=max(.5,Sigma)
+ for i:=-16;i<=16;i++{
+  x:=float(i);w:=exp(-x*x/(2*sigma*sigma))
+  c+=sample(texCoord+Direction*x)*w;weight+=w
+ }
+ return c/weight
+}

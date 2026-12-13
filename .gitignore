@@ -1,0 +1,6 @@
+/dist/
+/artifacts/
+*.exe
+*.test
+*.prof
+/RainGo-*.zip
