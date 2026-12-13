@@ -20,7 +20,7 @@ import (
 )
 
 const (
-	Version         = "0.2.1-rc.7"
+	Version         = "0.3.1"
 	maxReleaseBytes = 2 << 20
 	maxArchiveBytes = 256 << 20
 )

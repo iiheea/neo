@@ -1,10 +1,16 @@
-# Rain Windows · Go v53
+# Rain Windows 0.3.1
 
-Windows x64 客户端源码归档，对应 `Rain-Setup-v53-x64.exe`，应用内版本 `0.2.1-rc.7`，构建标记 `tun-phantom-20261213-v53`。安装包与校验文件见 [GitHub Release](https://github.com/lubenwei-lian/neo/releases/tag/rain-go-v53)。
+Windows x64 原生代理客户端。此版本沿用 Rain Go v53 的功能，统一正式版号，提供可供客户端自动识别的应用更新包。
 
-## 构建客户端
+[官网下载](https://rain.xiaosaik.top/) · [GitHub 发布和校验值](https://github.com/lubenwei-lian/neo/releases/tag/v0.3.1)
 
-在 Windows x64 使用 Go 1.26.11，进入本目录运行 PowerShell。首次构建需要能获取 `go.mod` 引用的外部模块。定制 Ebitengine、typesetting、Vulkan 着色器及图标对象已随源码提供。
+- 初次安装：退出正在运行的 Rain 后使用 `Rain-setup-0.3.1.exe`。安装器包含客户端、运行内核、地理数据及许可证。
+- 已使用 Go 版：在设置中检查应用更新。客户端使用 `Rain-Go-0.3.1-windows-amd64.zip`，独立更新的内核与规则库不随应用内升级覆盖。
+- 原始 v53 的软件内版本是 `0.2.1-rc.7`，可在 [历史归档](https://github.com/lubenwei-lian/neo/releases/tag/rain-go-v53) 查阅。
+
+## 从源码构建
+
+使用 Windows x64、Go 1.26.11。首次构建需要下载 go.mod 声明的模块。本目录包含定制 Ebitengine、typesetting、着色器和 Windows 图标资源。
 
 ```powershell
 $env:CGO_ENABLED='0'
@@ -13,12 +19,4 @@ go build -buildvcs=false -trimpath -ldflags '-H=windowsgui -s -w' -o .\dist\Rain
 Get-FileHash .\dist\Rain.exe -Algorithm SHA256
 ```
 
-上述不写入 Git 版本信息的构建 SHA-256 为 `1987788bab88e3b5248bf7082f5ba0b3efe6537c262dfbce17cc3fb0c1bb8e8b`。
-
-原包的 `Rain.exe` 写入了构建当天的本地 Git 信息（`6821b6a856280d87eac59f670194631fb5840892`，存在未提交变动）。保留当时 Git 信息复编后，主程序 SHA-256 与原包相同：`28085e84bf7e17790a0e94c49270d85a77b7eadd2d682cb99216cb728970bbb8`。本归档独立提交，不依赖原开发仓库历史。
-
-## 运行与安装
-
-客户端调用单独的 Xray 和 sing-box 进程。运行时文件及上游许可随原安装包提供；可将原包的 `runtime`、`licenses` 和 `Rain.ico` 放到自编译的程序旁。`installer/PAYLOAD.sha256` 列出原安装包内的 35 个文件，`installer/BUILD.json` 为随包构建记录。原包根目录的旧 README 沿用了更早的候选说明，请以该构建记录为准。
-
-`installer/Rain.iss` 为当时的 Inno Setup 配方，将输入输出路径改为仓库相对路径；重新打包时先按清单准备 `package` 目录。使用原版安装器可直接核对发行文件哈希。第三方许可及出处见 `licenses/` 和 `third_party/`。本归档不含个人订阅、运行记录及本机专用诊断环境。
+对照 `installer/BUILD.json` 的 `executable_sha256` 验证结果。运行时需要原发行包的 `runtime`、`licenses` 和 `Rain.ico`，放在主程序旁。重建安装包时按 `installer/PAYLOAD.sha256` 准备 `package`，使用 Inno Setup 6 编译 `installer/Rain.iss`。第三方许可见 `licenses/` 和 `third_party/`。
