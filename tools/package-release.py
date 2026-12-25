@@ -4,10 +4,13 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 args=argparse.ArgumentParser()
 args.add_argument("--output",type=Path,help="stage and verify a separate candidate without replacing the release")
-args.add_argument("--legacy",type=Path,default=root.parent/"Rain发布-20261213-031/source/package")
-args.add_argument("--compiler",type=Path,default=root.parents[1]/"工具软件/编译工具/Inno Setup 6/ISCC.exe")
-args.add_argument("--extract",type=Path,default=root.parents[1]/"工具软件/编译工具/innounp/innounp.exe")
+args.add_argument("--legacy",type=Path,default=root/"package",help="directory containing runtime/ from the Windows distribution")
+args.add_argument("--compiler",type=Path,default=Path("ISCC.exe"))
+args.add_argument("--extract",type=Path,default=Path("innounp.exe"))
 opt=args.parse_args()
+opt.legacy=opt.legacy.resolve()
+if "RUSTFLAGS" not in os.environ and "CARGO_ENCODED_RUSTFLAGS" not in os.environ:
+    os.environ["CARGO_ENCODED_RUSTFLAGS"]=f"--remap-path-prefix={root}=rain"
 v=tomllib.loads((root/"Cargo.toml").read_text())["package"]["version"]
 dest=opt.output.resolve() if opt.output else root/"output"/f"Rain-{v}"
 def run(*cmd,cwd=root):
@@ -18,6 +21,12 @@ def sha(p):
     with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 def hashes(p):
     return {str(x.relative_to(p).as_posix()):sha(x) for x in sorted(p.rglob("*")) if x.is_file()}
+runtime_files=("sing-box.exe","xray.exe","geosite.dat","geoip.dat","libcronet.dll","wintun.dll")
+payload=json.loads((root/"installer/payload.json").read_bytes())
+for name in runtime_files:
+    path=opt.legacy/"runtime"/name
+    if not path.is_file() or sha(path)!=payload[f"runtime/{name}"]:
+        raise SystemExit(f"Expected the original Rain {v} runtime file: {path}")
 dest.mkdir(parents=True,exist_ok=True)
 with tempfile.TemporaryDirectory(dir=dest,prefix="build-") as tmp:
     # A clean Windows installation may lack the separately installed VC runtime.
@@ -30,7 +39,7 @@ with tempfile.TemporaryDirectory(dir=dest,prefix="build-") as tmp:
     runtime.mkdir(parents=True)
     shutil.copy2(root/"target/release/RainNative.exe",stage/"Rain.exe")
     shutil.copy2(root/"assets/Rain.ico",stage/"Rain.ico")
-    for name in ("sing-box.exe","xray.exe","geosite.dat","geoip.dat","libcronet.dll","wintun.dll"):
+    for name in runtime_files:
         shutil.copy2(opt.legacy/"runtime"/name,runtime/name)
 
     run(stage/"Rain.exe","--prepare-rules",cwd=stage)
@@ -45,7 +54,7 @@ Xray、sing-box 随附，Mihomo 按需下载。退出软件请用托盘右键菜
     licenses=stage/"licenses"
     licenses.mkdir()
     for name in ("Wintun-License.txt","Chromium-BSD-3-Clause.txt","Xray-MPL-2.0.txt","sing-box-GPL-3.0.txt","Go-BSD.txt","GPL-3.0.txt"):
-        shutil.copy2(opt.legacy/"licenses"/name,licenses/name)
+        shutil.copy2(root/"licenses"/name,licenses/name)
     shutil.copy2(root/"LICENSE-liquid-glass.txt",licenses/"LICENSE-liquid-glass.txt")
     shutil.copy2(root/"LICENSE-flags.txt",licenses/"LICENSE-flags.txt")
     (stage/"BUILD.json").write_text(json.dumps(dict(version=v,platform="windows-x64",files=hashes(stage)),indent=2))

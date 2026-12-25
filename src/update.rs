@@ -13,7 +13,7 @@ use std::{
     },
     thread::JoinHandle,
 };
-const REPO: &str = "lubenwei-lian/neo";
+pub(crate) const REPO: &str = "iiheea/neo";
 const LIMIT: u64 = 256 * 1024 * 1024;
 #[derive(Clone)]
 pub struct Release {
@@ -245,8 +245,18 @@ impl RainApp {
 #[cfg(test)]
 #[test]
 fn pinned_release() {
-    let mut j = serde_json::json!({"draft":false,"prerelease":false,"tag_name":"v0.3.3","assets":[{"name":"Rain-setup-0.3.3.exe","size":4096,"digest":format!("sha256:{}","a".repeat(64)),"browser_download_url":"https://github.com/lubenwei-lian/neo/releases/download/v0.3.3/Rain-setup-0.3.3.exe"}]});
+    let mut j = serde_json::json!({
+        "draft":false, "prerelease":false, "tag_name":"v0.3.3",
+        "assets":[{
+            "name":"Rain-setup-0.3.3.exe", "size":4096,
+            "digest":format!("sha256:{}", "a".repeat(64)),
+            "browser_download_url":"https://github.com/iiheea/neo/releases/download/v0.3.3/Rain-setup-0.3.3.exe"
+        }]
+    });
     assert!(release(&j).unwrap().is_some());
+    j["assets"][0]["browser_download_url"] =
+        "https://github.com/other/neo/releases/download/v0.3.3/Rain-setup-0.3.3.exe".into();
+    assert!(release(&j).is_err());
     j["assets"][0]["browser_download_url"] = "https://example.org/Rain.exe".into();
     assert!(release(&j).is_err());
     j["tag_name"] = "v0.3.1".into();

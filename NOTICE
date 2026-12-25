@@ -1,0 +1,15 @@
+# Rain 第三方组件
+
+项目自有代码沿用仓库的 MIT 许可，见 LICENSE。第三方组件按各自许可分发。
+
+- Xray-core：https://github.com/XTLS/Xray-core · licenses/Xray-MPL-2.0.txt
+- sing-box：https://github.com/SagerNet/sing-box · licenses/sing-box-GPL-3.0.txt、licenses/GPL-3.0.txt
+- Mihomo（按需获取）：https://github.com/MetaCubeX/mihomo
+- Wintun：https://www.wintun.net/ · licenses/Wintun-License.txt
+- Chromium 网络组件：licenses/Chromium-BSD-3-Clause.txt
+- Go 运行库：licenses/Go-BSD.txt
+- 玻璃效果参考：LICENSE-liquid-glass.txt
+- 地区图标与名称：flag-icons、Unicode CLDR，见 LICENSE-flags.txt
+- Rust 依赖名称与固定版本见 Cargo.lock。Windows 字体由系统提供。
+
+Windows 安装器随附 Xray、sing-box、Wintun、libcronet 与地理规则数据；客户端通过独立进程调用内核。源码仓库提供构建代码与 installer/payload.json 校验清单，不包含运行内核二进制。

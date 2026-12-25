@@ -1,5 +1,5 @@
 {
-  "BUILD.json": "89e99086b62e1c05928ef16004bd89daf3e5294883828c88b6b3f30fdc6f9e07",
+  "BUILD.json": "09da0de32de119dc1cd081ee1cb52e0f94145b11fbfeff90837a9f6e53b3e9d2",
   "licenses/Chromium-BSD-3-Clause.txt": "368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b",
   "licenses/Go-BSD.txt": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
   "licenses/GPL-3.0.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
@@ -8,7 +8,7 @@
   "licenses/sing-box-GPL-3.0.txt": "650d5e3b99a446fb38e820fa87a49562e0c79eab868fff58618ac487a58e554c",
   "licenses/Wintun-License.txt": "624fe2613ad475b6f312635bc712b82100c49d9f2f8280e1e732fefbffaa9ec6",
   "licenses/Xray-MPL-2.0.txt": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
-  "Rain.exe": "23708d5352e29d9bf3fdc8eeae8501e60c6f1733dd3e5f6ff3a554d2f3f65e5b",
+  "Rain.exe": "b26ba074946795ae683504e2b12728ce6f66361d8fa8ac6203757884ece41196",
   "Rain.ico": "210373c24cded7ab74668998274ebc1fe946cb7f86e8aa6c44418bc89accad30",
   "Rain.installed": "653d69a4116e95011cd5a565181a4967e2e300deb54e793a1e35066f8e3a4b28",
   "README.md": "770dd3691cffec7f9ddb93db0b90406ea7ff94a0447926d406593d32f51d39c2",

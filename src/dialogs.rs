@@ -1288,9 +1288,10 @@ impl RainApp {
                 self.update_action(ui.ctx())
             }
             if g.button(ui, "releases", r[3], "发布记录", false) {
-                ui.ctx().open_url(OpenUrl::new_tab(
-                    "https://github.com/lubenwei-lian/neo/releases",
-                ));
+                ui.ctx().open_url(OpenUrl::new_tab(format!(
+                    "https://github.com/{}/releases",
+                    crate::update::REPO
+                )));
             }
         }
     }
