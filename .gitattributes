@@ -1,5 +1,13 @@
-# AOCI baselines exact raw bytes, so a checkout must be byte-identical on
-# every platform: text always checks out LF, overriding any autocrlf rewrite
-# (the Windows default) that would otherwise mark the whole tree stale.
-# Binaries are auto-detected and left untouched.
-* text=auto eol=lf
+# Preserve the byte content of the released sources and build inputs on Windows.
+* -text
+*.rs diff
+*.md diff
+*.txt diff
+*.py diff
+*.iss diff
+*.toml diff
+*.lock diff
+*.json diff
+*.ico binary
+*.bin binary
+*.png binary
