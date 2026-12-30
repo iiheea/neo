@@ -556,28 +556,67 @@ impl RainApp {
         g.card(ui, c);
         let up = self.network.as_ref().is_some_and(|n| n.healthy);
         let (socks, http) = self.display_ports();
-        let status = if up {
-            "已连接"
+        let degraded = up && self.network.as_ref().is_some_and(|n| n.degraded);
+        let warning = self.ingress_warning();
+        let attention = degraded || warning;
+        let modes = self.displayed_modes();
+        let status = if degraded {
+            "线路异常"
+        } else if warning {
+            if modes.system || modes.tun {
+                "接管异常"
+            } else {
+                "接管已断"
+            }
+        } else if up {
+            "节点可用"
         } else if self.core.is_some() {
             "验证中"
         } else {
             "出口 IP"
         };
-        let color = if up { g.green } else { g.muted };
-        let state = at(c, 19., 19., if status == "验证中" { 83. } else { 70. }, 21.);
+        let color = if attention {
+            g.ink
+        } else if up {
+            g.green
+        } else {
+            g.muted
+        };
+        let state = at(
+            c,
+            19.,
+            19.,
+            if up || status == "验证中" {
+                83.
+            } else {
+                70.
+            },
+            21.,
+        );
         ui.painter().rect_filled(
             state,
             11,
-            if up {
+            if attention {
+                GOLD.gamma_multiply(0.2)
+            } else if up {
                 GREEN.gamma_multiply(0.14)
             } else {
                 g.faint
             },
         );
         let (pos, label_pos, label) = paired_label(ui, state, status, 11., color, 6., 6.);
-        ui.painter()
-            .circle_filled(pos, 3., if up { GREEN } else { color });
-        if up {
+        ui.painter().circle_filled(
+            pos,
+            3.,
+            if attention {
+                GOLD
+            } else if up {
+                GREEN
+            } else {
+                color
+            },
+        );
+        if up && !attention {
             let k = (self.tick * 0.6).fract() as f32;
             ui.painter().circle_stroke(
                 pos,
@@ -604,14 +643,15 @@ impl RainApp {
             ConnectionPhase::Idle
         };
         let ip = match phase {
+            ConnectionPhase::Online if warning && !modes.system && !modes.tun => "仅本地端口可用",
+            ConnectionPhase::Online if warning => "请检查接管状态",
             ConnectionPhase::Online => self.exit.as_deref().unwrap_or("出口未检测"),
             ConnectionPhase::Stopping => "断开中",
             ConnectionPhase::Starting => "连接中",
             ConnectionPhase::Idle => "未连接",
         };
-        // The live observation owns both the flag and the label. A node's
-        // advertised location or a previous connection is not an exit result.
-        let region = if up && self.exit.is_some() {
+        // Only an observation of this exact path may supply the flag and label.
+        let region = if up && !warning && self.exit.is_some() {
             crate::regions::lookup(&self.country)
         } else {
             None
@@ -634,11 +674,24 @@ impl RainApp {
             g.ink,
             Align2::LEFT_CENTER,
         );
-        if up && self.exit.is_some() {
-            ui.interact(addr, ui.id().with("ip"), Sense::hover())
+        if up
+            && !warning
+            && ui
+                .interact(addr, ui.id().with("ip"), Sense::click())
+                .on_hover_cursor(CursorIcon::PointingHand)
                 .on_hover_ui(|ui| {
-                    address_tip(ui, exit_address_text(ip));
-                });
+                    if self.exit.is_some() {
+                        address_tip(ui, exit_address_text(ip));
+                    }
+                    ui.label(if self.exit_job.is_some() {
+                        "正在检测出口"
+                    } else {
+                        "点击重新检测出口"
+                    });
+                })
+                .clicked()
+        {
+            self.refresh_exit(ui.ctx());
         }
         if g.connection_action(
             ui,
@@ -769,7 +822,7 @@ impl RainApp {
         g.text(
             ui,
             at(d, 17., 14., d.width() - 103., 28.),
-            "服务连通性",
+            format!("服务连通性 · {}", self.service_path()),
             14.,
         );
         if g.icon(
@@ -792,9 +845,9 @@ impl RainApp {
             I::ChevronRight,
             "全部 12 个站点",
         ) {
-            self.open(Dialog::Services)
+            self.show_services(ui.ctx())
         }
-        for i in 0..4 {
+        for i in 0..OVERVIEW_SITES {
             let b = tile(
                 at(d, 17., 57. + 46. * (i / 2) as f32, lw - 34., 38.),
                 i % 2,
@@ -817,22 +870,82 @@ impl RainApp {
                 Align2::LEFT_CENTER,
             );
             service_reading(ui, g, right(b, 5., 0., 66., 38.), up, v, 12.);
+            if let Some(age) = self.site_age(i) {
+                ui.interact(b, ui.id().with(("site-age", i)), Sense::hover())
+                    .on_hover_text(format!(
+                        "{}入口 · {age} 秒前 · 仅测首响应",
+                        self.service_path()
+                    ));
+            }
         }
         let net = layout.local_proxy;
         g.card(ui, net);
-        g.text(ui, at(net, 18., 16., rw - 36., 21.), "本机代理", 14.);
+        g.text(ui, at(net, 18., 16., 84., 21.), "本机代理", 14.);
+        if warning || (up && !modes.system && !modes.tun) {
+            fit(
+                ui,
+                right(net, 18., 16., rw - 124., 21.),
+                if warning {
+                    "接管异常"
+                } else {
+                    "仅本地端口"
+                },
+                12.,
+                if warning { GOLD } else { g.muted },
+                Align2::RIGHT_CENTER,
+            );
+        }
         for (i, title) in ["系统代理", "TUN 模式"].into_iter().enumerate() {
             let line = at(net, 17., 54. + 76. * i as f32, rw - 34., 64.);
             g.inset(ui, line, 12.);
-            g.text(
-                ui,
-                at(line, 14., 0., line.width() - 100., line.height()),
-                title,
-                14.,
-            );
+            let system = i == 0;
+            let issue = self.mode_issue(system);
+            let on = if system { modes.system } else { modes.tun };
+            let pending = self.network.as_ref().is_some_and(|n| !n.can_toggle(system));
+            let top = if pending || issue.is_some() {
+                9.
+            } else {
+                (line.height() - 23.) * 0.5
+            };
+            g.text(ui, at(line, 14., top, line.width() - 98., 23.), title, 14.);
+            let hint = at(line, 14., 32., line.width() - 98., 23.);
+            if pending || issue.is_some() {
+                let caption = if pending {
+                    "正在切换"
+                } else if !on {
+                    "重新接管"
+                } else if system {
+                    "状态待确认"
+                } else {
+                    "路由未生效"
+                };
+                fit(
+                    ui,
+                    hint,
+                    caption,
+                    12.,
+                    if issue.is_some() { GOLD } else { g.muted },
+                    Align2::LEFT_CENTER,
+                );
+            }
+            if let Some(reason) = issue {
+                let action = !on && self.mode_enabled(system);
+                let response = ui
+                    .interact(
+                        hint,
+                        ui.id().with(("restore-ingress", i)),
+                        if action {
+                            Sense::click()
+                        } else {
+                            Sense::hover()
+                        },
+                    )
+                    .on_hover_text(reason);
+                if action && response.on_hover_cursor(CursorIcon::PointingHand).clicked() {
+                    self.toggle_mode(system);
+                }
+            }
             let toggle = right(line, 16., 15., 54., 34.);
-            let modes = self.displayed_modes();
-            let on = if i == 0 { modes.system } else { modes.tun };
             // The main panel already allocated both rows. An enabled scope
             // here adds two extra line gaps to the outer scroll area.
             let mut control = ui.new_child(
@@ -1705,6 +1818,19 @@ impl RainApp {
         }
         g.card(ui, log);
         g.text(ui, at(log, 17., 17., 185., 32.), "更新记录", 14.);
+        if !self.readonly
+            && !self.p.records.is_empty()
+            && g.button(
+                ui,
+                "clear-sub",
+                right(log, 83., 17., 58., 32.),
+                "清空",
+                false,
+            )
+        {
+            self.clear_subscription_records();
+            ui.ctx().request_repaint();
+        }
         if g.button(
             ui,
             "export-sub",

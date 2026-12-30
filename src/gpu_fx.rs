@@ -77,8 +77,8 @@ enum Layer {
     ButtonGrid {
         cell: egui::Vec2,
         stride: egui::Vec2,
-        moving: [u16; 3],
-        selected: [u16; 3],
+        moving: [u16; crate::engine::Engine::ALL.len()],
+        selected: [u16; crate::engine::Engine::ALL.len()],
     },
     Track,
     Tabs {
@@ -914,8 +914,8 @@ impl CallbackTrait for GlassCallback {
             }) => {
                 u.track = [stride.x * ppp, stride.y * ppp, cell.x * ppp, cell.y * ppp];
                 // Each column occupies one exact integer (16 row flags).
-                u.accent = [moving[0] as f32, moving[1] as f32, moving[2] as f32, 0.];
-                u.motion[1..].copy_from_slice(&selected.map(f32::from));
+                u.accent[..moving.len()].copy_from_slice(&moving.map(f32::from));
+                u.motion[1..=selected.len()].copy_from_slice(&selected.map(f32::from));
             }
             Some(Layer::Track) => u.output[2] = 8.,
             Some(Layer::Tabs {
@@ -1094,8 +1094,8 @@ pub fn button_grid_callback(
     rect: Rect,
     cell: egui::Vec2,
     stride: egui::Vec2,
-    moving: [u16; 3],
-    selected: [u16; 3],
+    moving: [u16; crate::engine::Engine::ALL.len()],
+    selected: [u16; crate::engine::Engine::ALL.len()],
     o: &crate::model::Optics,
     opacity: f32,
 ) -> PaintCallback {

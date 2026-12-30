@@ -47,15 +47,18 @@ fn kernel_updates_do_not_overlap_same_engine_work() {
     app.p = test_profile();
     app.p.choose_engine("SOCKS5", Engine::Xray);
     let batch = || Job::Test(app.p.nodes.clone(), Box::new(app.p.session()));
-    assert_eq!(batch().kernels(), [true, true, true]);
+    assert_eq!(batch().kernels(), [true, true]);
     let mut only_tuic = app.p.nodes[0].clone();
     only_tuic.proto = "TUIC".into();
     assert_eq!(
         Job::Test(vec![only_tuic], Box::new(app.p.session())).kernels(),
-        [false, true, true]
+        [false, true]
     );
     let job = batch();
+    // A transfer only touches the cache. Only publication can conflict with a launch.
     app.download = Some(Download::for_layout(State::Downloading(100, 300)));
+    assert!(!app.updating_route(Engine::Xray));
+    app.download = Some(Download::for_layout(State::Installing));
     app.connect_ctx(&ctx);
     assert!(app.launching.is_none() && app.after_download.is_none());
     let mut job = Some(job);
@@ -76,7 +79,7 @@ fn kernel_updates_do_not_overlap_same_engine_work() {
     app.p.tcp_only = true;
     assert_eq!(
         Job::Test(app.p.nodes.clone(), Box::new(app.p.session())).kernels(),
-        [false; 3]
+        [false; crate::engine::Engine::ALL.len()]
     );
 }
 #[test]
@@ -519,7 +522,7 @@ fn local_refresh_and_cancel() {
 fn sing_box_local_start() {
     let a = TcpListener::bind("127.0.0.1:0").unwrap();
     let (b, udp) = crate::core::socks_slot(0).unwrap();
-    let p = Profile {
+    let mut p = Profile {
         http: a.local_addr().unwrap().port(),
         socks: b.local_addr().unwrap().port(),
         ..Default::default()
@@ -530,10 +533,36 @@ fn sing_box_local_start() {
         None,
         "local",
     );
-    let c = crate::core::spawn(&p, &nodes[0]).unwrap();
-    assert_eq!(c.name, "sing-box");
-    drop(c);
+    for engine in [crate::engine::Engine::SingBox, crate::engine::Engine::Xray] {
+        assert_eq!(p.engine_for("Hysteria2"), engine);
+        let c = crate::core::spawn(&p, &nodes[0]).unwrap();
+        assert_eq!(c.name, engine.file());
+        drop(c);
+        p.choose_engine("Hysteria2", crate::engine::Engine::Xray);
+    }
     assert!(TcpListener::bind(("127.0.0.1", p.http)).is_ok());
+}
+#[test]
+fn segmented_restore_after_collapsed_frame() {
+    let ctx = Context::default();
+    crate::load_windows_fonts(&ctx);
+    let g = crate::glass::Glass::new(&Optics::default());
+    let mut active = 1;
+    for width in [240., 1., 0., 8., 9., -1., 240.] {
+        let _ = ctx.run(egui::RawInput::default(), |ctx| {
+            egui::CentralPanel::default().show(ctx, |ui| {
+                let changed = g.tabs(
+                    ui,
+                    "restore",
+                    Rect::from_min_size(pos2(20., 20.), vec2(width, 36.)),
+                    &["ONE", "TWO", "THREE"],
+                    &mut active,
+                );
+                assert!(!changed);
+                assert_eq!(active, 1);
+            });
+        });
+    }
 }
 #[test]
 fn segmented_release_and_leave() {
@@ -988,8 +1017,8 @@ fn mapping_click_persists_and_respects_disabled_or_readonly() {
         let row = Engine::ALL.map(|e| bounds(i, e.id()));
         assert!(row.windows(2).all(|r| r[0].right() < r[1].left()));
         assert!(row[0].top() > 60. && row[0].bottom() < 560., "{p}: {row:?}");
-        let engine = if app.p.engine_for(p) == Engine::SingBox {
-            Engine::Mihomo
+        let engine = if Engine::Xray.supports(p) {
+            Engine::Xray
         } else {
             Engine::SingBox
         };
@@ -1002,24 +1031,25 @@ fn mapping_click_persists_and_respects_disabled_or_readonly() {
         );
     }
     let tuic = PROTOCOLS.iter().position(|p| *p == "TUIC").unwrap();
+    click(&mut app, tuic, Engine::SingBox);
     click(&mut app, tuic, Engine::Xray);
-    assert_eq!(app.p.engine_for("TUIC"), Engine::Mihomo);
+    assert_eq!(app.p.engine_for("TUIC"), Engine::SingBox);
     let reopened = RainApp::load(path.clone());
     for p in PROTOCOLS {
         assert_eq!(app.p.engine_for(p), reopened.p.engine_for(p));
     }
     app.readonly = true;
-    click(&mut app, 0, Engine::Xray);
-    assert_eq!(app.p.engine_for("VLESS"), Engine::SingBox);
+    click(&mut app, 0, Engine::SingBox);
+    assert_eq!(app.p.engine_for("VLESS"), Engine::Xray);
     assert!(app.toast.0.contains("只读"));
     app.readonly = false;
     app.path = path.join("cannot-write.json"); // parent is an ordinary file
-    click(&mut app, tuic, Engine::SingBox);
-    assert_eq!(app.p.engine_for("TUIC"), Engine::Mihomo);
+    click(&mut app, 0, Engine::SingBox);
+    assert_eq!(app.p.engine_for("VLESS"), Engine::Xray);
     assert!(app.toast.0.contains("保存失败"));
     assert_eq!(
-        Profile::read(&path).unwrap().engine_for("TUIC"),
-        Engine::Mihomo
+        Profile::read(&path).unwrap().engine_for("VLESS"),
+        Engine::Xray
     );
     std::fs::remove_file(path).unwrap();
     // Below Windows' minimum client height, the last item can still scroll into view.
@@ -1043,7 +1073,7 @@ fn mapping_click_persists_and_respects_disabled_or_readonly() {
             460.,
         );
     }
-    let last = bounds(PROTOCOLS.len() - 1, 2);
+    let last = bounds(PROTOCOLS.len() - 1, Engine::ALL.len() - 1);
     assert!(
         last.bottom() < 411. && last.top() > 60.,
         "last row not reachable {last:?}"
@@ -1084,11 +1114,14 @@ fn render_scene(review: bool) {
     .unwrap();
     let ctx = Context::default();
     crate::load_windows_fonts(&ctx);
-    let dir =
-        std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(if cfg!(debug_assertions) {
-            "evidence/usage032-render"
-        } else {
-            "evidence/usage032-release"
+    let dir = std::env::var_os("RAIN_RENDER_DIR")
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(|| {
+            std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(if cfg!(debug_assertions) {
+                "evidence/usage032-render"
+            } else {
+                "evidence/usage032-release"
+            })
         });
     std::fs::create_dir_all(&dir).unwrap();
     let mut app = RainApp::load(dir.join("no-user-data.json"));
@@ -1218,13 +1251,52 @@ fn render_scene(review: bool) {
                 );
             }
             if name == "ui032-general" {
+                for removed in [
+                    "关闭时验证代理 HTTPS",
+                    "异常退出最多重试三次",
+                    "只恢复 Rain 自己的开关",
+                    "关闭窗口后保持连接",
+                    "兼容内核由你选择",
+                    "每日提醒",
+                    "临时加速",
+                    "允许直连",
+                    "连接后每日检查",
+                    "仅手动检查",
+                    "尚未检查官方版本",
+                    "选择内核",
+                    "端口配置",
+                    "查看规则",
+                ] {
+                    assert!(
+                        !labels.iter().any(|(s, ..)| *s == removed),
+                        "unexpected hint {removed}"
+                    );
+                }
                 assert!(
                     !labels
                         .iter()
                         .any(|(s, ..)| matches!(*s, "运行日志" | "查看日志"))
                 );
-                for title in ["关闭到托盘", "网络端口", "连接选项", "修复系统代理"]
-                {
+                assert_eq!(
+                    labels
+                        .iter()
+                        .filter(|(s, clipped, clip, ink)| *s == "检查更新"
+                            && !clipped
+                            && clip.contains_rect(*ink))
+                        .count(),
+                    2
+                );
+                for title in [
+                    "关闭到托盘",
+                    "SOCKS5",
+                    "HTTP",
+                    "连接选项",
+                    "修复系统代理",
+                    "分流规则",
+                    "内核更新",
+                    "备用节点",
+                    "协议内核",
+                ] {
                     assert!(
                         labels.iter().any(|(s, elided, clip, ink)| *s == title
                             && !elided
@@ -1285,17 +1357,33 @@ fn render_scene(review: bool) {
                         expected.push((hit(&ctx, ("engine", row, e.id())), e.label()));
                     }
                 }
-            } else if name.starts_with("center-services") {
-                expected.extend(
-                    slots(&ctx, "method")
-                        .into_iter()
-                        .zip(["当前节点", "分流路径"]),
-                );
-                expected.push((hit(&ctx, "check"), "开始检测"));
+            } else if name.starts_with("center-services") || name.starts_with("center-steam") {
+                let steam = name.starts_with("center-steam");
+                let tabs = slots(&ctx, if steam { "steam-path" } else { "method" });
+                assert_eq!(tabs.len(), if steam { 3 } else { 2 });
+                expected.extend(tabs.into_iter().zip(["当前分流", "强制代理", "本机接入"]));
+                if steam {
+                    expected.push((hit(&ctx, "back-services"), "返回站点"));
+                    expected.push(if name.starts_with("center-steamclient") {
+                        (hit(&ctx, "watch-steam"), "开始观察")
+                    } else {
+                        (hit(&ctx, "run-steam"), "开始诊断")
+                    });
+                } else {
+                    expected.push((hit(&ctx, "steam-check"), "Steam 诊断"));
+                    expected.push((hit(&ctx, "check"), "开始检测"));
+                }
+            } else if name.starts_with("center-routing") {
+                expected.push((hit(&ctx, "lookup-route"), "查路径"));
+                for (i, label) in ["指定直连", "指定代理", "恢复自动"].into_iter().enumerate()
+                {
+                    expected.push((hit(&ctx, ("rule-choice", i)), label));
+                }
             } else {
                 for (id, caption) in [
-                    ("map", "选择内核"),
-                    ("backup", "选择节点"),
+                    ("map", "协议内核"),
+                    ("rule-editor", "分流规则"),
+                    ("backup", "备用节点"),
                     ("save-ports", "保存端口"),
                 ] {
                     expected.push((hit(&ctx, id), caption));
@@ -1406,7 +1494,7 @@ fn render_scene(review: bool) {
             let caption = if name.starts_with("sequence-main") {
                 "订阅节点组"
             } else {
-                "SOCKS5 本地端口"
+                "SOCKS5"
             };
             let colour = output
                 .shapes
@@ -1823,10 +1911,10 @@ fn render_scene(review: bool) {
     if review {
         app.animations = false;
         app.p = test_profile();
-        app.p.choose_engine("VMess", crate::engine::Engine::Mihomo);
+        app.p.choose_engine("VMess", crate::engine::Engine::Xray);
         app.p
             .choose_engine("Shadowsocks", crate::engine::Engine::SingBox);
-        app.log(2, "订阅节点更新成功 · Rain 0.3.2".into());
+        app.log(2, format!("订阅节点更新成功 · Rain {}", env!("CARGO_PKG_VERSION")));
         app.log(1, "本地端口配置已保存".into());
         app.log(3, "检查连接 · HTTP / SOCKS5 · 12345".into());
         app.log(
@@ -1983,10 +2071,22 @@ fn render_scene(review: bool) {
         }
         app.dialog = None;
         app.page = 4;
-        for kind in ["settings", "picker", "services"] {
+        for kind in [
+            "settings",
+            "picker",
+            "services",
+            "steam",
+            "steamclient",
+            "routing",
+        ] {
             app.dialog = None;
             match kind {
                 "picker" => app.open(Dialog::Mapping),
+                "steam" | "steamclient" => {
+                    app.open(Dialog::Steam);
+                    app.steam.local = kind == "steamclient";
+                }
+                "routing" => app.open(Dialog::Routing),
                 "services" => {
                     app.page = 0;
                     app.open(Dialog::Services)
@@ -2098,7 +2198,7 @@ fn render_scene(review: bool) {
         app.page_motion.settle(4, app.tick);
         app.path = dir.join("isolated-clicks.json");
         app.readonly = false;
-        app.p.choose_engine("VMess", crate::engine::Engine::Mihomo);
+        app.p.choose_engine("VMess", crate::engine::Engine::Xray);
         frame_step.set(1. / 120.);
         let mut rims = Vec::new();
         for i in 0..198 {
@@ -2108,7 +2208,7 @@ fn render_scene(review: bool) {
             }
             let point = match i {
                 43..=72 => Some(hit(&ctx, ("engine", 1_usize, 1_usize)).center()),
-                73..=101 => Some(hit(&ctx, ("engine", 1_usize, 2_usize)).center()),
+                73..=101 => Some(hit(&ctx, ("engine", 1_usize, 0_usize)).center()),
                 102..=142 => Some(hit(&ctx, ("engine", 1_usize, 0_usize)).center()),
                 152..=163 => Some(hit(&ctx, "dismiss").center()),
                 _ => None,
@@ -2928,8 +3028,35 @@ fn render_scene(review: bool) {
     }
     assert_eq!(app.expanded, Some(1));
     render(&mut app, 1366, 850, 1., "", vec![egui::Event::PointerGone]);
+    app.readonly = false;
+    let records = app.p.records.clone();
     render(&mut app, 1366, 850, 1., "css-record-error", vec![]);
-    app.expanded = None;
+    let clear = hit(&ctx, "clear-sub");
+    assert!(clear.right() < hit(&ctx, "export-sub").left());
+    for pressed in [true, false] {
+        render(
+            &mut app,
+            1366,
+            850,
+            1.,
+            "",
+            vec![
+                egui::Event::PointerMoved(clear.center()),
+                tap(clear.center(), pressed),
+            ],
+        );
+    }
+    assert!(app.p.records.is_empty() && app.record_motion.is_empty() && app.expanded.is_none());
+    render(
+        &mut app,
+        1366,
+        850,
+        1.,
+        "subscriptions-cleared",
+        vec![egui::Event::PointerGone],
+    );
+    app.readonly = true;
+    app.p.records = records;
     let click = |pos, pressed| egui::Event::PointerButton {
         pos,
         button: egui::PointerButton::Primary,
@@ -2983,6 +3110,8 @@ fn render_scene(review: bool) {
         Dialog::Import,
         Dialog::Exit,
         Dialog::Services,
+        Dialog::Steam,
+        Dialog::Routing,
         Dialog::Backup,
         Dialog::Mapping,
         Dialog::Add,
@@ -3032,7 +3161,7 @@ fn render_scene(review: bool) {
         node: target,
         route: 1,
         mapping: None,
-        expected: crate::engine::Engine::Mihomo,
+        expected: crate::engine::Engine::SingBox,
     });
     for down in [true, false] {
         render(
@@ -4095,10 +4224,10 @@ fn render_scene(review: bool) {
     render(&mut app, 1120, 760, 1., "", vec![]);
     render(&mut app, 1120, 760, 1., "ui032-general", vec![]);
     let gap = hit(&ctx, ("network-setting", 0_usize)).center().y - hit(&ctx, "map").center().y;
-    assert!(
-        (100.0..=118.).contains(&gap),
-        "unexpected section gap {gap}"
-    );
+    let rules = hit(&ctx, "rule-editor");
+    let mapping = hit(&ctx, "map");
+    assert!((rules.center().y - mapping.center().y).abs() < 1. && rules.left() > mapping.right());
+    assert!((49.0..=53.).contains(&gap), "unexpected section gap {gap}");
     use crate::kernels::{Download, State};
     for (label, state) in [
         ("download", State::Downloading(1024, 2048)),
@@ -4107,9 +4236,13 @@ fn render_scene(review: bool) {
     ] {
         app.download = Some(Download::for_layout(state));
         render(&mut app, 1120, 850, 1., &format!("ui032-{label}"), vec![]);
-        let extra =
-            hit(&ctx, ("network-setting", 0_usize)).center().y - hit(&ctx, "map").center().y - gap;
-        assert!((extra - 56.).abs() < 1., "{label}: {extra}");
+        let actions = hit(&ctx, "map");
+        let first_switch = hit(&ctx, ("network-setting", 0_usize));
+        assert!((first_switch.center().y - actions.center().y - gap).abs() < 1.);
+        assert!(
+            (actions.center().y - mapping.center().y - 56.).abs() < 1.,
+            "{label}: missing progress row"
+        );
     }
     app.download = None;
     app.readonly = false;

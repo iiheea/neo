@@ -4,7 +4,7 @@ use std::{
     io::{BufRead, BufReader, Read},
     net::IpAddr,
     process::{Command, Stdio},
-    sync::atomic::{AtomicBool, AtomicU64, Ordering},
+    sync::atomic::{AtomicBool, Ordering},
     time::{Duration, Instant},
 };
 
@@ -20,7 +20,6 @@ const HEAD_LIMIT: usize = 64 * 1024;
 #[derive(Copy, Clone, PartialEq)]
 enum Mode {
     Ready,
-    Service,
     ServiceHeaders,
     Exit,
 }
@@ -46,7 +45,7 @@ fn probe_command(port: u16) -> Command {
     ]);
     if port == 0 {
         // Only TUN readiness deliberately uses the OS route.
-        cmd.args(["--noproxy", "*"]);
+        cmd.args(["--noproxy", "*", "--ipv4"]);
     } else {
         cmd.args([
             "--proxy",
@@ -99,18 +98,6 @@ struct Reply {
     ms: i32,
     body: Vec<u8>,
 }
-fn service_stats(bytes: &[u8]) -> Result<Reply, Failure> {
-    let s = std::str::from_utf8(bytes)
-        .ok()
-        .and_then(sample)
-        .filter(|s| s.tunnel == 200)
-        .ok_or(Failure::Invalid)?;
-    Ok(Reply {
-        code: s.code,
-        ms: s.ms,
-        body: Vec::new(),
-    })
-}
 fn query(
     url: &str,
     port: u16,
@@ -137,12 +124,11 @@ fn query(
             url,
         ]);
     } else {
-        // GET, not HEAD: several sites reject HEAD. Stop at the payload limit
-        // after receiving the HTTPS status; never download an entire home page.
-        if mode == Mode::Service {
-            cmd.args(["--write-out", STATS]);
-        } else {
-            cmd.args(["--dump-header", "-"]);
+        // Fallback for sites that do not accept HEAD. Never follow a redirect
+        // or download the home page when the server ignores the range.
+        cmd.args(["--dump-header", "-"]);
+        if mode == Mode::ServiceHeaders && !url.ends_with("/generate_204") {
+            cmd.args(["--range", "0-0"]);
         }
         cmd.args([
             "--max-filesize",
@@ -193,11 +179,8 @@ fn query(
     let code = result?;
     // CURLE_FILESIZE_EXCEEDED is expected only for our bounded GET; the
     // independently parsed HTTP response below is still mandatory.
-    if code != 0 && !(matches!(mode, Mode::Service | Mode::ServiceHeaders) && code == 63) {
+    if code != 0 && !(mode == Mode::ServiceHeaders && code == 63) {
         return Err(Failure::Transport(code));
-    }
-    if mode == Mode::Service {
-        return service_stats(&body);
     }
     let (status, payload) = split_response(&body, port != 0).ok_or(Failure::Invalid)?;
     if mode == Mode::Exit && (status != 200 || payload.len() > LIMIT) {
@@ -440,7 +423,45 @@ fn race_targets(
 pub fn health(port: u16, stop: &AtomicBool) -> Result<(), String> {
     ready_until(port, stop, Instant::now() + Duration::from_secs(8))
 }
+
+// Keep categories only: never retain raw curl output, endpoints or credentials.
+fn failure_class(result: &Result<Reply, Failure>) -> u8 {
+    match result {
+        Ok(_) | Err(Failure::Invalid) => 1,
+        Err(Failure::Transport(5 | 6)) => 2,
+        Err(Failure::Transport(7)) => 4,
+        Err(Failure::Transport(28)) => 8,
+        Err(Failure::Transport(35 | 60)) => 16,
+        Err(Failure::Transport(-1)) => 32,
+        Err(Failure::Transport(_)) => 64,
+        Err(Failure::Cancelled) => 0,
+    }
+}
+
+fn health_error(flags: u8) -> String {
+    let reasons = [
+        "响应异常",
+        "解析失败",
+        "连接失败",
+        "超时",
+        "TLS 握手或证书异常",
+        "无法执行检测",
+        "传输失败",
+    ];
+    let mut found = Vec::new();
+    for (i, name) in reasons.into_iter().enumerate() {
+        if flags & (1 << i) != 0 {
+            found.push(name);
+        }
+    }
+    if found.is_empty() {
+        return "HTTPS 检测超时".into();
+    }
+    format!("HTTPS 检测：{}", found.join("、"))
+}
+
 pub fn ready_until(port: u16, stop: &AtomicBool, deadline: Instant) -> Result<(), String> {
+    let errors = std::sync::atomic::AtomicU8::new(0);
     let remaining = deadline.saturating_duration_since(Instant::now());
     let stagger = (remaining / 4).min(Duration::from_millis(450));
     // A slow first provider must not exhaust the whole budget before an
@@ -454,15 +475,20 @@ pub fn ready_until(port: u16, stop: &AtomicBool, deadline: Instant) -> Result<()
             let code = result.as_ref().map(|r| (r.code, r.ms));
             println!("probe site={site} os_route={} result={code:?}", port == 0);
         }
-        let s = result.ok()?;
-        (s.code == 204).then_some(s.ms)
+        if let Ok(s) = &result
+            && s.code == 204
+        {
+            return Some(s.ms);
+        }
+        errors.fetch_or(failure_class(&result), Ordering::Relaxed);
+        None
     })
     .map(|_| ())
     .ok_or_else(|| {
         if stop.load(Ordering::Acquire) {
             "已取消".into()
         } else {
-            "代理 HTTPS 检测未返回 204".into()
+            health_error(errors.load(Ordering::Relaxed))
         }
     })
 }
@@ -497,7 +523,7 @@ pub fn latency_until(port: u16, stop: &AtomicBool, until: Instant) -> Result<i32
 const RESTRICTED: i32 = -2;
 const UNEXPECTED: i32 = -3;
 const UNREACHABLE: i32 = -4;
-fn classify(s: Reply, requires_204: bool) -> i32 {
+fn classify(s: &Reply, requires_204: bool) -> i32 {
     match s.code {
         401 | 403 | 429 => RESTRICTED,
         204 => s.ms,
@@ -513,56 +539,97 @@ pub fn service_label(ms: i32) -> String {
         _ => crate::glass::delay(ms),
     }
 }
-pub fn service(url: &str, port: u16, stop: &AtomicBool) -> i32 {
-    // Cache only the system curl incompatibility, never a network result.
-    // One bit per built-in site; no subscription data and no growing map.
-    static HEADERS_ONLY: AtomicU64 = AtomicU64::new(0);
-    let mask = crate::model::SITES
-        .iter()
-        .map(|(_, url)| *url)
-        .chain(TARGETS)
-        .position(|site| site == url)
-        .and_then(|i| 1_u64.checked_shl(i as u32))
-        .unwrap_or(0);
-    let mut mode = if HEADERS_ONLY.load(Ordering::Relaxed) & mask != 0 {
-        Mode::ServiceHeaders
-    } else {
-        Mode::Service
-    };
-    let until = Instant::now() + Duration::from_secs(10);
-    for attempt in 0..3 {
-        #[cfg(test)]
+// One lightweight client per work lane, pinned to the requested local proxy.
+// No system-proxy discovery, origin redirects or response body on the fast path.
+pub(crate) struct ServiceProbe {
+    port: u16,
+    client: Option<(tokio::runtime::Runtime, reqwest::Client)>,
+}
+impl ServiceProbe {
+    pub fn new(port: u16) -> Self {
+        Self::with_builder(port, reqwest::Client::builder())
+    }
+    fn with_builder(port: u16, builder: reqwest::ClientBuilder) -> Self {
+        let client = (|| {
+            if port == 0 {
+                return None;
+            }
+            let proxy = reqwest::Proxy::all(format!("http://127.0.0.1:{port}")).ok()?;
+            let rt = tokio::runtime::Builder::new_current_thread()
+                .enable_all()
+                .build()
+                .ok()?;
+            let client = builder
+                .no_proxy()
+                .proxy(proxy)
+                .https_only(true)
+                .redirect(reqwest::redirect::Policy::none())
+                .user_agent(UA)
+                .timeout(Duration::from_secs(5))
+                .build()
+                .ok()?;
+            Some((rt, client))
+        })();
+        Self { port, client }
+    }
+    fn head(&self, url: &str, stop: &AtomicBool) -> Option<Reply> {
+        let (rt, client) = self.client.as_ref()?;
         let start = Instant::now();
-        let mut response = query(url, port, stop, mode, until);
-        #[cfg(test)]
-        if std::env::var_os("RAIN_TRACE_EXITS").is_some() {
-            println!(
-                "service_index={} attempt={attempt} elapsed_ms={} remaining_ms={} status={:?}",
-                mask.trailing_zeros(),
-                start.elapsed().as_millis(),
-                until.saturating_duration_since(Instant::now()).as_millis(),
-                response.as_ref().map(|r| r.code)
+        rt.block_on(async {
+            let mut request = std::pin::pin!(
+                client
+                    .head(url)
+                    .header("Cache-Control", "no-cache, no-store")
+                    .send()
             );
-        }
-        if matches!(response, Err(Failure::Transport(43))) && mode == Mode::Service {
-            mode = Mode::ServiceHeaders;
-            response = query(url, port, stop, mode, until);
-            if response.is_ok() {
-                HEADERS_ONLY.fetch_or(mask, Ordering::Relaxed);
-            }
-        }
-        match response {
-            Ok(s) => return classify(s, url == TARGETS[1]),
-            Err(Failure::Transport(n @ (7 | 28 | 52 | 55 | 56))) => {
-                if attempt == 2 || until <= Instant::now() + Duration::from_millis(250) {
-                    return if n == 28 { -1 } else { UNREACHABLE };
+            while !stop.load(Ordering::Acquire) {
+                if let Ok(result) =
+                    tokio::time::timeout(Duration::from_millis(40), request.as_mut()).await
+                {
+                    let code = result.ok()?.status().as_u16();
+                    return Some(Reply {
+                        code,
+                        ms: start.elapsed().as_millis().max(1) as i32,
+                        body: Vec::new(),
+                    });
                 }
-                std::thread::sleep(Duration::from_millis(180));
             }
-            _ => return UNREACHABLE,
+            None
+        })
+    }
+    pub fn check(&mut self, url: &str, stop: &AtomicBool) -> i32 {
+        if self.port == 0 || stop.load(Ordering::Acquire) {
+            return UNREACHABLE;
+        }
+        let until = Instant::now() + Duration::from_secs(10);
+        let strict = url.ends_with("/generate_204");
+        let first = self.head(url, stop);
+        if let Some(reply) = first.as_ref()
+            && !matches!(reply.code, 400 | 403 | 404 | 405 | 408 | 501..=504)
+            && !(strict && reply.code != 204 && reply.code < 400)
+        {
+            return classify(reply, strict);
+        }
+        // A HEAD refusal or incomplete TLS exchange gets one bounded GET via
+        // the same port. Both clients verify the origin certificate and name.
+        match query(url, self.port, stop, Mode::ServiceHeaders, until) {
+            Ok(response) => classify(&response, strict),
+            Err(error) => first.map_or_else(
+                || {
+                    if matches!(error, Failure::Transport(28)) {
+                        -1
+                    } else {
+                        UNREACHABLE
+                    }
+                },
+                |reply| classify(&reply, strict),
+            ),
         }
     }
-    UNREACHABLE
+}
+#[cfg(test)]
+pub fn service(url: &str, port: u16, stop: &AtomicBool) -> i32 {
+    ServiceProbe::new(port).check(url, stop)
 }
 
 fn public(ip: IpAddr) -> bool {
@@ -911,6 +978,95 @@ mod tests {
         assert_eq!(transfer_sample("rain:0 204 0.1534 0 000").unwrap().ms, 153);
     }
     #[test]
+    fn service_only_uses_requested_port_and_aborts_without_retry() {
+        let stop = AtomicBool::new(false);
+        let url = "https://rain-test.invalid/generate_204";
+        assert_eq!(service(url, 0, &stop), UNREACHABLE);
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        listener.set_nonblocking(true).unwrap();
+        std::thread::scope(|scope| {
+            let task = scope.spawn(|| service(url, port, &stop));
+            let start = Instant::now();
+            let stream = loop {
+                if let Ok((s, _)) = listener.accept() {
+                    break s;
+                }
+                assert!(start.elapsed() < Duration::from_secs(3));
+                std::thread::sleep(Duration::from_millis(5));
+            };
+            stream.set_nonblocking(false).unwrap();
+            stream
+                .set_read_timeout(Some(Duration::from_secs(2)))
+                .unwrap();
+            let mut line = String::new();
+            let mut read = BufReader::new(stream);
+            read.read_line(&mut line).unwrap();
+            assert!(line.starts_with("CONNECT rain-test.invalid:443 "));
+            let cancelled = Instant::now();
+            stop.store(true, Ordering::Release);
+            assert_eq!(task.join().unwrap(), UNREACHABLE);
+            assert!(cancelled.elapsed() < Duration::from_millis(600));
+            assert!(listener.accept().is_err());
+        });
+    }
+    #[test]
+    #[ignore = "Run with tools/probe-loopback.py; temporary test CA and no forwarded connections"]
+    fn service_loopback_https() {
+        let upstream: u16 = std::env::var("RAIN_SERVICE_TEST_PORT")
+            .unwrap()
+            .parse()
+            .unwrap();
+        let pem = std::fs::read(std::env::var_os("RAIN_SERVICE_TEST_CA").unwrap()).unwrap();
+        let ca = reqwest::Certificate::from_pem(&pem).unwrap();
+        let stop = AtomicBool::new(false);
+        let node = crate::parser::parse_share_links(
+            &format!("http://127.0.0.1:{upstream}#test"),
+            None,
+            "loopback",
+        )
+        .remove(0);
+        let p = crate::model::Profile {
+            route: 1,
+            ..Default::default()
+        };
+        let mut core = crate::core::prepare(&p, &node, &stop).unwrap();
+        assert_eq!(core.name, "sing-box");
+        let port = core.probe;
+        let sample = |core: &mut crate::core::Core| {
+            let batch = core.sampler()();
+            core.record(&batch).unwrap()
+        };
+        assert_eq!(sample(&mut core), [0, 0]);
+        let mut probes =
+            ServiceProbe::with_builder(port, reqwest::Client::builder().add_root_certificate(ca));
+        for i in 0..12 {
+            let url = format!(
+                "https://rain-test.invalid/{i}/{}",
+                if i == 0 { "generate_204" } else { "page" }
+            );
+            assert!(probes.check(&url, &stop) > 0);
+            if i + 1 == crate::model::OVERVIEW_SITES || i == 11 {
+                let _ = sample(&mut core);
+                println!("sites={} core_bytes={:?}", i + 1, core.totals);
+                assert!(core.totals.iter().all(|&b| b > 0 && b < 256 * 1024));
+            }
+        }
+        assert_eq!(
+            probes.check("https://rain-test.invalid/limited", &stop),
+            RESTRICTED
+        );
+        assert!(
+            ServiceProbe::new(port)
+                .head("https://rain-test.invalid/page", &stop)
+                .is_none()
+        );
+        std::thread::sleep(Duration::from_millis(200));
+        let _ = sample(&mut core);
+        std::thread::sleep(Duration::from_millis(1100));
+        assert_eq!(sample(&mut core), [0, 0]);
+    }
+    #[test]
     fn stalled_proxy_is_closed_on_cancel_and_timeout() {
         use std::net::TcpListener;
         for cancel in [true, false] {
@@ -955,6 +1111,23 @@ mod tests {
                 assert!(start.elapsed() < Duration::from_millis(2600));
             });
         }
+    }
+    #[test]
+    fn readiness_reports_one_bounded_reason_and_cancellation_is_quiet() {
+        let stalled = std::net::TcpListener::bind(("127.0.0.1", 0)).unwrap();
+        let port = stalled.local_addr().unwrap().port();
+        let stop = AtomicBool::new(false);
+        let until = Instant::now() + Duration::from_millis(1200);
+        let failure = ready_until(port, &stop, until).unwrap_err();
+        assert!(failure.contains("超时"), "{failure}");
+        assert!(!failure.contains("://") && !failure.contains("127.0.0.1"));
+        stop.store(true, Ordering::Release);
+        let reason = health(port, &stop).unwrap_err();
+        assert_eq!(reason, "已取消");
+        drop(stalled);
+        stop.store(false, Ordering::Release);
+        let result = health(port, &stop).unwrap_err();
+        assert!(result.contains("连接失败"), "{result}");
     }
     #[test]
     fn header_checks_require_origin_after_connect() {
@@ -1009,7 +1182,7 @@ mod tests {
             for (requires_204, want) in [(true, strict), (false, ordinary)] {
                 assert_eq!(
                     classify(
-                        Reply {
+                        &Reply {
                             code,
                             ms: 32,
                             body: Vec::new()
@@ -1020,8 +1193,13 @@ mod tests {
                 );
             }
         }
-        assert!(service_stats(b"200 0.032 1 407").is_err());
-        assert_eq!(service_stats(b"200 0.032 1 200").unwrap().ms, 32);
+        assert!(
+            split_response(
+                b"HTTP/1.1 407 Proxy Authentication Required\r\n\r\nHTTP/1.1 200 OK\r\n\r\n",
+                true
+            )
+            .is_none()
+        );
     }
     #[test]
     fn only_public_addresses_and_matching_regions() {

@@ -6,20 +6,69 @@ use std::{
     process::{Command, Stdio},
     time::{Duration, Instant},
 };
+#[test]
+fn sing_box_preset_migrates_once_and_preserves_custom_choices() {
+    let p = Profile::default();
+    for proto in crate::engine::PROTOCOLS {
+        assert_eq!(p.engine_for(proto), Engine::SingBox);
+    }
+    let file = std::env::temp_dir().join(format!("rain-default-map-{}.json", std::process::id()));
+    fs::write(
+        &file,
+        r#"{"engines":[2,2,2,2,2],"extra_engines":{"TUIC":2,"HTTP":2,"WireGuard":0}}"#,
+    )
+    .unwrap();
+    let migrated = Profile::read(&file).unwrap();
+    for proto in crate::engine::PROTOCOLS {
+        assert_eq!(
+            migrated.engine_for(proto),
+            if *proto == "WireGuard" {
+                Engine::Xray
+            } else {
+                Engine::SingBox
+            }
+        );
+    }
+    let legacy = [0, 0, 0, 1, 0];
+    fs::write(&file, serde_json::json!({"engines":legacy}).to_string()).unwrap();
+    let mut upgraded = Profile::read(&file).unwrap();
+    assert_eq!(upgraded.engines, [1; 5]);
+    upgraded.engines = legacy;
+    upgraded.save(&file).unwrap();
+    assert_eq!(Profile::read(&file).unwrap().engines, legacy);
+    fs::write(&file, r#"{"engines":[0,0,0,0,0]}"#).unwrap();
+    let mut migrated = Profile::read(&file).unwrap();
+    assert_eq!(migrated.engines, [1; 5]);
+    migrated.engines = [0; 5];
+    migrated.save(&file).unwrap();
+    assert_eq!(Profile::read(&file).unwrap().engines, [0; 5]);
+    let custom = [1, 0, 2, 1, 0];
+    fs::write(&file, serde_json::json!({"engines":custom}).to_string()).unwrap();
+    assert_eq!(Profile::read(&file).unwrap().engines, [1, 0, 1, 1, 0]);
+    fs::remove_file(file).unwrap();
+}
+#[test]
+fn clearing_bounded_subscription_history_leaves_usage_alone() {
+    use crate::model::{Record, SUBSCRIPTION_HISTORY};
+    let path = std::env::temp_dir().join(format!("rain-clean-log-{}.json", std::process::id()));
+    let mut p = Profile::default();
+    p.daily.push((crate::migrate::today(), 6789));
+    p.records = vec![Record::default(); 2000];
+    p.save(&path).unwrap();
+    let mut app = crate::app::RainApp::load(path.clone());
+    assert_eq!(app.p.records.len(), SUBSCRIPTION_HISTORY);
+    app.expanded = Some(2);
+    app.record_motion.push((2, 0.6));
+    app.clear_subscription_records();
+    assert!(app.expanded.is_none() && app.record_motion.is_empty());
+    app.flush();
+    let clean = Profile::read(&path).unwrap();
+    assert_eq!(clean.daily, p.daily);
+    assert!(clean.records.is_empty());
+    fs::remove_file(path).unwrap();
+}
 fn samples() -> Vec<crate::parser::ProxyNode> {
-    use base64::Engine as _;
-    let vmess=base64::engine::general_purpose::STANDARD.encode(serde_json::json!({"v":"2","add":"127.0.0.1","port":"443","id":"38d247a8-4ca2-4e6e-a697-e885762f5096","aid":"0","net":"ws","path":"/test","host":"example.com","tls":"tls","sni":"example.com"}).to_string());
-    let links = format!(
-        "vless://38d247a8-4ca2-4e6e-a697-e885762f5096@127.0.0.1:443?security=tls&sni=example.com&type=ws&host=example.com&path=%2Ftest\nvmess://{vmess}\ntrojan://test-password@127.0.0.1:443?sni=example.com\nhy2://test-password@127.0.0.1:443?sni=example.com&obfs=salamander&obfs-password=test-obfs\nss://YWVzLTEyOC1nY206dGVzdC1wYXNzd29yZA@127.0.0.1:443#SS"
-    );
-    let private = base64::engine::general_purpose::URL_SAFE_NO_PAD.encode([9u8; 32]);
-    let peer = base64::engine::general_purpose::URL_SAFE_NO_PAD.encode([12u8; 32]);
-    let links = format!(
-        "{links}\ntuic://38d247a8-4ca2-4e6e-a697-e885762f5096:pass@127.0.0.1:443?sni=example.com&alpn=h3&congestion_control=cubic&udp_relay_mode=native\nwireguard://{private}@127.0.0.1:4411?address=10.47.0.2%2F32&publickey={peer}&mtu=1280&reserved=1,2,3&dns=10.47.0.1\nsocks5://user:pass@127.0.0.1:8080\nhttp://user:pass@127.0.0.1:8090\nhttps://user:pass@127.0.0.1:443?sni=example.com"
-    );
-    let links =
-        format!("{links}\nanytls://test-password@127.0.0.1:8443?sni=example.com&insecure=0#AnyTLS");
-    let nodes = parse_share_links(&links, None, "test");
+    let nodes = crate::kernels::preflight::samples();
     assert_eq!(nodes.len(), crate::engine::PROTOCOLS.len() + 1);
     nodes
 }
@@ -48,8 +97,8 @@ fn displayed_transport_is_not_inferred_from_names_or_substrings() {
         assert!(!details.contains("not-for-display"));
         let spec = crate::engine::xray_outbound(node).unwrap();
         assert_eq!(spec["protocol"], node.proto.to_ascii_lowercase());
-        assert_eq!(spec["settings"]["vnext"][0]["address"], node.server);
-        assert_eq!(spec["settings"]["vnext"][0]["port"], node.port);
+        assert_eq!(spec["settings"]["address"], node.server);
+        assert_eq!(spec["settings"]["port"], node.port);
     }
     assert!(
         nodes[0]
@@ -125,15 +174,12 @@ fn protocol_selection_and_configs() {
             let value = engine
                 .config(&p, n, 24680, 24681, "isolated-test-secret")
                 .unwrap_or_else(|e| panic!("{} {}: {e}", n.proto, engine.label()));
-            if engine == Engine::Mihomo {
-                assert_eq!(value["proxies"][0]["server"], "127.0.0.1");
-                assert_eq!(value["secret"], "isolated-test-secret");
-            } else {
+            {
                 assert!(!value["outbounds"].as_array().unwrap().is_empty());
             }
         }
     }
-    for engine in [Engine::SingBox, Engine::Mihomo] {
+    for engine in [Engine::SingBox] {
         let mut n = nodes[0].clone();
         n.link.push_str("&allowInsecure=1");
         assert!(engine.config(&p, &n, 24680, 24681, "secret").is_err());
@@ -146,7 +192,7 @@ fn protocol_selection_and_configs() {
 fn mapping_save_and_legacy_migration() {
     let path = std::env::temp_dir().join(format!("rain-next-profile-{}.json", std::process::id()));
     let mut p = Profile::default();
-    p.engines = [2, 1, 2, 2, 1];
+    p.engines = [0, 1, 0, 0, 1];
     p.optics.background = crate::model::Background::File("my-wallpaper.png".into());
     p.save(&path).unwrap();
     let loaded = Profile::read(&path).unwrap();
@@ -158,17 +204,17 @@ fn mapping_save_and_legacy_migration() {
     let mut upgraded = Profile::read(&path).unwrap();
     assert_eq!(upgraded.engines, p.engines);
     assert_eq!(upgraded.engine_for("TUIC"), Engine::SingBox);
-    assert!(upgraded.choose_engine("TUIC", Engine::Mihomo));
+    assert!(upgraded.choose_engine("TUIC", Engine::SingBox));
     assert!(upgraded.choose_engine("HTTP", Engine::SingBox));
     assert!(!upgraded.choose_engine("TUIC", Engine::Xray));
     upgraded.save(&path).unwrap();
     let again = Profile::read(&path).unwrap();
     assert_eq!(again.engines, p.engines);
-    assert_eq!(again.engine_for("TUIC"), Engine::Mihomo);
+    assert_eq!(again.engine_for("TUIC"), Engine::SingBox);
     assert_eq!(again.engine_for("HTTP"), Engine::SingBox);
     p.engines = [99, 0, 0, 0, 0];
     p.save(&path).unwrap();
-    assert_eq!(Profile::read(&path).unwrap().engines, [0, 0, 0, 0, 0]);
+    assert_eq!(Profile::read(&path).unwrap().engines, [1, 0, 0, 0, 0]);
     fs::remove_file(path).unwrap();
 }
 #[test]
@@ -230,7 +276,7 @@ fn dark_preset_defaults_and_legacy_theme() {
         tint: 17.25,
     };
     legacy.nodes = samples();
-    legacy.engines = [2, 1, 2, 1, 0];
+    legacy.engines = [0, 1, 0, 1, 0];
     legacy.socks = 18970;
     legacy.http = 18971;
     let mut json = serde_json::to_value(&legacy).unwrap();
@@ -314,39 +360,7 @@ fn overview_cards_share_the_left_column_boundaries() {
 }
 
 #[test]
-#[ignore = "Explicit official download into the isolated test runtime"]
-fn download_official_mihomo() {
-    let cache =
-        std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("evidence/kernel-download-cache");
-    let target = crate::core::binary("mihomo");
-    let mut download = crate::kernels::Download::start(
-        Engine::Mihomo,
-        cache,
-        target.clone(),
-        egui::Context::default(),
-        None,
-    );
-    let start = Instant::now();
-    loop {
-        if let Some(state) = download.poll() {
-            match state {
-                crate::kernels::State::Installed(v) => {
-                    println!("Verified official Mihomo {v}: {}", target.display());
-                    break;
-                }
-                other => panic!("Download failed: {other:?}"),
-            }
-        }
-        assert!(
-            start.elapsed() < Duration::from_secs(240),
-            "official download timed out"
-        );
-        std::thread::sleep(Duration::from_millis(100));
-    }
-    assert!(target.is_file());
-}
-#[test]
-#[ignore = "Runs installed official kernel config validators, including on-demand Mihomo"]
+#[ignore = "Runs installed official kernel config validators"]
 fn validate_protocols_with_real_kernels() {
     let nodes = samples();
     let p = Profile {
@@ -367,7 +381,6 @@ fn validate_protocols_with_real_kernels() {
             let args = match engine {
                 Engine::Xray => vec!["run", "-test", "-config", "stdin:"],
                 Engine::SingBox => vec!["check", "-c", "stdin"],
-                Engine::Mihomo => vec!["-t", "-f", "-"],
             };
             let mut child = Command::new(&binary)
                 .args(args)
@@ -408,13 +421,13 @@ fn validate_protocols_with_real_kernels() {
             count += 1;
         }
     }
-    assert_eq!(count, 31);
+    assert_eq!(count, 20);
     println!("{count} actual kernel/protocol config validations passed");
 }
 
 #[test]
 #[ignore = "Starts the isolated installed kernels; no system proxy or TUN"]
-fn three_kernels_start_transfer_and_cleanup() {
+fn kernels_start_transfer_and_cleanup() {
     use std::io::{Read, Write};
     use std::net::{TcpListener, TcpStream};
     use std::sync::{
@@ -509,7 +522,7 @@ fn three_kernels_start_transfer_and_cleanup() {
                 launches += 1;
             }
         }
-        assert_eq!(launches, 31);
+        assert_eq!(launches, 20);
         use base64::Engine as _;
         let mut transfers = 0;
         for proto in ["VLESS", "VMess", "Shadowsocks", "HTTP", "SOCKS5"] {
@@ -581,7 +594,9 @@ fn three_kernels_start_transfer_and_cleanup() {
                 assert!(p.choose_engine(&n.proto, engine));
                 let core =
                     crate::core::prepare_engine(&p, &n, engine, &AtomicBool::new(false)).unwrap();
-                let mut client = TcpStream::connect(("127.0.0.1", core.http)).unwrap();
+                // The public entry always protects loopback. Use the
+                // forced entry to exercise the actual client/server pair.
+                let mut client = TcpStream::connect(("127.0.0.1", core.probe)).unwrap();
                 client
                     .set_read_timeout(Some(Duration::from_secs(4)))
                     .unwrap();
@@ -629,7 +644,7 @@ fn three_kernels_start_transfer_and_cleanup() {
             drop(server);
             assert!(TcpListener::bind(("127.0.0.1", server_port)).is_ok());
         }
-        assert_eq!(transfers, 15);
+        assert_eq!(transfers, 10);
         println!(
             "{launches} actual kernel/protocol launches; {transfers} VLESS/VMess/SS/HTTP/SOCKS5 loopback transfers, live counters and port cleanup passed"
         );
@@ -699,7 +714,7 @@ fn authenticated_transports_preserve_parameters_and_reject_ambiguity() {
     let mut n = samples.iter().find(|n| n.proto == "TUIC").unwrap().clone();
     n.link = n.link.replace(":pass@", ":a+b&c%40d@");
     let valid = n.link.clone();
-    for e in [Engine::SingBox, Engine::Mihomo] {
+    for e in [Engine::SingBox] {
         let cfg =
             |n: &crate::parser::ProxyNode| e.config(&Profile::default(), n, 31001, 31002, "test");
         n.link = valid.clone();
@@ -762,13 +777,15 @@ fn extra_loopback_transfers() {
             let cfg = selected
                 .config(&p, &node, ports[2], ports[3], "test-session")
                 .unwrap();
-            configs.insert(selected.file().into(), cfg);
-            count += 1;
+            // Multiple preferences may resolve to the same compatible kernel.
+            if configs.insert(selected.file().into(), cfg).is_none() {
+                count += 1;
+            }
         }
         writeln!(writer, "{}", serde_json::Value::Object(configs)).unwrap();
     }
     assert!(server.wait().unwrap().success());
-    assert_eq!(count, 14);
+    assert_eq!(count, 10);
 }
 
 #[test]
@@ -777,9 +794,9 @@ fn changing_the_current_mapping_cancels_only_its_pending_launch() {
     let mut app = crate::app::RainApp::load(path.clone());
     app.p.nodes = parse_share_links("socks5://127.0.0.1:9989", None, "sample");
     app.p.normalize();
-    app.select_engine("SOCKS5", Engine::Mihomo);
-    app.after_download = Some((app.p.selected.clone().unwrap(), Engine::Mihomo));
-    app.select_engine("HTTP", Engine::Mihomo);
+    app.select_engine("SOCKS5", Engine::Xray);
+    app.after_download = Some((app.p.selected.clone().unwrap(), Engine::Xray));
+    app.select_engine("HTTP", Engine::Xray);
     assert!(app.after_download.is_some());
     app.select_engine("SOCKS5", Engine::SingBox);
     assert!(app.after_download.is_none());
@@ -796,7 +813,7 @@ fn rapid_mapping_exit_and_write_failure_preserve_the_last_committed_profile() {
     use crate::app::RainApp;
     let path = std::env::temp_dir().join(format!("rain-choices-{}.json", std::process::id()));
     let mut app = RainApp::load(path.clone());
-    app.select_engine("VMess", Engine::Mihomo);
+    app.select_engine("VMess", Engine::Xray);
     for i in 0..50 {
         app.select_engine(
             "VMess",
@@ -807,11 +824,11 @@ fn rapid_mapping_exit_and_write_failure_preserve_the_last_committed_profile() {
             },
         );
         app.select_engine(
-            "TUIC",
+            "SOCKS5",
             if i % 2 == 0 {
                 Engine::SingBox
             } else {
-                Engine::Mihomo
+                Engine::Xray
             },
         );
     }
@@ -820,28 +837,28 @@ fn rapid_mapping_exit_and_write_failure_preserve_the_last_committed_profile() {
     eframe::App::on_exit(&mut app);
     let saved = Profile::read(&path).unwrap();
     assert_eq!(saved.engine_for("VMess"), Engine::SingBox);
-    assert_eq!(saved.engine_for("TUIC"), Engine::Mihomo);
+    assert_eq!(saved.engine_for("SOCKS5"), Engine::Xray);
     assert_eq!(saved.http, 41234);
     assert!(!path.with_extension("json.new").exists());
     let mut reopened = RainApp::load(path.clone());
-    reopened.select_engine("HTTP", Engine::SingBox);
+    reopened.select_engine("HTTP", Engine::Xray);
     // The first commit succeeds. The coalesced second write must roll
     // back to that result, never to the old state or the incomplete choice.
     reopened.path = path.join("not-a-directory");
     reopened.select_engine("VMess", Engine::Xray);
-    reopened.select_engine("TUIC", Engine::SingBox);
+    reopened.select_engine("SOCKS5", Engine::SingBox);
     assert!(!reopened.finish_mapping());
     let committed = Profile::read(&path).unwrap();
-    assert_eq!(committed.engine_for("HTTP"), Engine::SingBox);
+    assert_eq!(committed.engine_for("HTTP"), Engine::Xray);
     assert_eq!(reopened.p.engines, committed.engines);
     assert_eq!(reopened.p.extra_engines, committed.extra_engines);
     assert_eq!(committed.engine_for("VMess"), Engine::SingBox);
-    assert_eq!(committed.engine_for("TUIC"), Engine::Mihomo);
+    assert_eq!(committed.engine_for("SOCKS5"), Engine::Xray);
     fs::remove_file(path).unwrap();
 }
 
 #[test]
-#[ignore = "three local runtime executables, no external connections"]
+#[ignore = "two local runtime executables, no external connections"]
 fn domestic_rules_and_failed_switch_keep_old_connection() {
     use crate::app::RainApp;
     let probe = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
@@ -860,8 +877,15 @@ fn domestic_rules_and_failed_switch_keep_old_connection() {
     p.normalize();
     for e in Engine::ALL {
         p.choose_engine("SOCKS5", e);
-        let c = crate::core::spawn(&p, &p.nodes[0])
-            .unwrap_or_else(|msg| panic!("{}: {msg}", e.label()));
+        // prepare_engine waits for statistics even with dynamic ports.
+        let c = crate::core::prepare_engine(
+            &p,
+            &p.nodes[0],
+            e,
+            &std::sync::atomic::AtomicBool::new(false),
+        )
+        .unwrap_or_else(|msg| panic!("{}: {msg}", e.label()));
+        assert_eq!(c.name, e.file());
         assert!(crate::core::counters(c.name, c.stats, &c.secret).is_some());
     }
     p.choose_engine("SOCKS5", Engine::Xray);

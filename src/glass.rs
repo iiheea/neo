@@ -1010,6 +1010,28 @@ pub struct Glass {
     pub transform: egui::emath::TSTransform,
 }
 impl Glass {
+    // Small colored text gets lost over the tinted background. Keep the
+    // label legible and use a separate marker for the status.
+    pub(crate) fn status_line(
+        &self,
+        ui: &Ui,
+        mut r: Rect,
+        text: &str,
+        size: f32,
+        marker: Option<Color32>,
+    ) {
+        if let Some(color) = marker {
+            ui.painter()
+                .circle_filled(r.left_center() + vec2(4., 0.), 3.5, color);
+            r.min.x += 14.;
+        }
+        let ink = if marker.is_some() {
+            self.ink
+        } else {
+            self.muted
+        };
+        fit(ui, r, text, size, ink, Align2::LEFT_CENTER)
+    }
     pub fn new(o: &Optics) -> Self {
         let d = o.dark;
         let ink = Color32::WHITE;
@@ -1122,7 +1144,7 @@ impl Glass {
         self.action(ui, id, r, s, false)
     }
     pub fn engine_grid(&self, ui: &Ui, choices: Vec<EngineChoice>, pitch: f32) {
-        // Three engines, up to 16 visible rows per batch. The static grid skips
+        // Up to 16 visible rows per batch. The static grid skips
         // only cells whose lens is being drawn by the normal glass button path.
         const COLS: usize = crate::engine::Engine::ALL.len();
         for batch in choices.chunks(COLS * u16::BITS as usize) {
@@ -1169,7 +1191,7 @@ impl Glass {
                 .zip(surfaces.chunks_exact(COLS))
                 .enumerate()
             {
-                // One moving glass selection, underneath all three labels. A
+                // One moving glass selection, underneath the labels. A
                 // rapid second change continues from the current position.
                 if let Some(index) = row.iter().position(|c| c.selected) {
                     let x = slide_with(
@@ -1922,9 +1944,17 @@ impl Glass {
         let mut committed = false;
         *active = (*active).min(items.len() - 1);
         let before = *active;
+        let gap = 4. * (items.len() - 1) as f32;
+        let key = base.with("finger");
+        // A restore or DPI transition can yield a one-point track even on a
+        // full-size window. Never send invalid geometry to the lens spring or
+        // let a drag captured before the collapse commit when the bar returns.
+        if !r.is_finite() || r.width() < 9. + gap || r.height() < 9. {
+            ui.ctx().data_mut(|d| d.remove::<TabPress>(key));
+            return false;
+        }
         let widths: Vec<f32> = items.iter().map(|s| option_width(ui, s)).collect();
         let full = widths.iter().sum::<f32>();
-        let gap = 4. * (items.len() - 1) as f32;
         let r = Rect::from_min_size(r.min, vec2(r.width().min(full + 8. + gap), r.height()));
         let inner = r.shrink(4.);
         ui.painter().add(gpu_fx::selection_track_callback(
@@ -1958,7 +1988,6 @@ impl Glass {
                     || (i.events.contains(&Event::PointerGone) && !i.pointer.primary_released()),
             )
         });
-        let key = base.with("finger");
         let mut finger = ui.ctx().data(|d| d.get_temp::<TabPress>(key));
         if down || cancel || (!held && !up) {
             finger = None;
@@ -2042,9 +2071,10 @@ impl Glass {
                 detached = f.index != before;
                 let mut goal = slots[near];
                 if f.moved || detached {
-                    let h = goal.width() * 0.5;
+                    let h = goal.width().min(inner.width()) * 0.5;
+                    let left = inner.left() + h;
                     goal.set_center(pos2(
-                        pos.x.clamp(inner.left() + h, inner.right() - h),
+                        pos.x.clamp(left, (inner.right() - h).max(left)),
                         inner.center().y,
                     ));
                 }

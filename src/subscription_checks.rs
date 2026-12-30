@@ -470,8 +470,8 @@ fn default_params_and_ss_encodings_keep_real_fields() {
             b.encode("aes-128-gcm:A+B/:&@?@192.0.2.4:8388")
         );
         let cfg = xray_outbound(&parse(&b.encode(ss), &source).unwrap().nodes[0]).unwrap();
-        assert_eq!(cfg["settings"]["servers"][0]["password"], "A+B/:&@?");
-        assert_eq!(cfg["settings"]["servers"][0]["port"], 8388);
+        assert_eq!(cfg["settings"]["password"], "A+B/:&@?");
+        assert_eq!(cfg["settings"]["port"], 8388);
     }
 }
 
@@ -537,15 +537,12 @@ fn clash_multi_protocol_roundtrip_and_rejections() {
             cfg(1)["streamSettings"]["wsSettings"]["host"],
             "ws.example.com"
         );
-        assert_eq!(
-            cfg(2)["settings"]["servers"][0]["password"],
-            "test # password"
-        );
+        assert_eq!(cfg(2)["settings"]["password"], "test # password");
         assert_eq!(
             cfg(2)["streamSettings"]["grpcSettings"]["serviceName"],
             "tunnel"
         );
-        assert_eq!(cfg(3)["settings"]["servers"][0]["method"], "aes-128-gcm");
+        assert_eq!(cfg(3)["settings"]["method"], "aes-128-gcm");
         assert_eq!(
             cfg(4)["streamSettings"]["tlsSettings"]["pinnedPeerCertSha256"],
             "a".repeat(64)
@@ -554,7 +551,7 @@ fn clash_multi_protocol_roundtrip_and_rejections() {
             cfg(4)["streamSettings"]["finalmask"]["udp"][0]["settings"]["remotePorts"],
             "20000-20100"
         );
-        assert_eq!(cfg(5)["settings"]["servers"][0]["users"][0]["pass"], "pass");
+        assert_eq!(cfg(5)["settings"]["pass"], "pass");
         assert_eq!(cfg(6)["streamSettings"]["security"], "tls");
         let tuic = Engine::SingBox
             .config(&Profile::default(), &n[7], 31001, 31002, "check")
@@ -747,7 +744,7 @@ fn auth_and_ports_are_not_guessed() {
     for secret in ["a:b%2Bc", "a%3Ab%2Bc"] {
         let c = parse(&format!("trojan://{secret}@192.0.2.2:443"), &s).unwrap();
         assert_eq!(
-            xray_outbound(&c.nodes[0]).unwrap()["settings"]["servers"][0]["password"],
+            xray_outbound(&c.nodes[0]).unwrap()["settings"]["password"],
             "a:b+c"
         );
     }
@@ -791,10 +788,7 @@ fn panel_exports_survive_conversion_without_dropping_security_or_auth() {
         "d.invalid"
     );
     for i in [3, 4] {
-        assert_eq!(
-            cfg(i)["settings"]["servers"][0]["users"][0]["pass"],
-            "pass:word"
-        );
+        assert_eq!(cfg(i)["settings"]["pass"], "pass:word");
     }
     let p = Profile::default();
     let n = &r.nodes[5];
@@ -827,7 +821,7 @@ fn sip008_and_mixed_structured_feeds() {
     assert_eq!((c.nodes.len(), c.skipped), (1, 1));
     assert_eq!(c.nodes[0].name, "One");
     assert_eq!(
-        xray_outbound(&c.nodes[0]).unwrap()["settings"]["servers"][0]["password"],
+        xray_outbound(&c.nodes[0]).unwrap()["settings"]["password"],
         "a+/b:c"
     );
     let mut wrong = body;
@@ -864,6 +858,18 @@ fn hy2_authority_and_query_port_sets_are_lossless() {
         cfg["streamSettings"]["finalmask"]["udp"][0]["settings"]["remotePorts"],
         "443,2048-2200,8443"
     );
+    let mode = &cfg["streamSettings"]["finalmask"]["udp"][0]["settings"]["mode"];
+    assert!(
+        mode.as_str()
+            .unwrap()
+            .split(',')
+            .any(|m| m == "intervalremote")
+    );
+    let single = get("hy2://p@edge.invalid:443?sni=quic.invalid");
+    assert!(xray_outbound(&single).unwrap()["streamSettings"]["finalmask"].is_null());
+    assert!(a.has_hop_range() && b.has_hop_range());
+    assert!(!single.has_hop_range());
+    assert!(!get("hy2://p@edge.invalid:443?mport=443-443").has_hop_range());
     for bad in [
         "0-443",
         "600-500",

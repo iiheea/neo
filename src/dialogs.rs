@@ -332,7 +332,7 @@ impl RainApp {
                     244.
                 } else if dialog == Mapping {
                     472.
-                } else if dialog == Services {
+                } else if matches!(dialog, Services | Steam | Routing) {
                     524.
                 } else if dialog == Exit {
                     (ctx.screen_rect().width() - 68.).clamp(290., 508.)
@@ -434,13 +434,15 @@ impl RainApp {
                     let title = match &dialog {
                         Appearance => unreachable!(),
                         Kernel => "内核运行详情",
-                        Services => "服务连通性",
+                        Routing => "分流规则",
+                        Steam => "Steam 分项诊断",
+                        Services => "站点首响应",
                         Import => "导入节点",
                         Exit => "出口地区检测",
                         Add => "添加订阅",
                         Backup => "选择备用节点",
                         NodeGroup(_) => "选择节点",
-                        Mapping => "协议指定内核",
+                        Mapping => "协议内核",
                         Details(_) => "订阅详情",
                         Delete(id) => {
                             if self.p.subs.iter().any(|s| &s.id == id) {
@@ -470,13 +472,37 @@ impl RainApp {
                             let status = self.core.as_ref().map_or("未运行", |c| c.name);
                             for (name, value) in [
                                 ("所属引擎", status.to_string()),
+                                ("旧连接", {
+                                    let list = crate::engine::Engine::ALL
+                                        .into_iter()
+                                        .filter_map(|engine| {
+                                            let n = self.old_connections(engine);
+                                            (n > 0).then(|| format!("{} {n} 条", engine.label()))
+                                        })
+                                        .collect::<Vec<_>>();
+                                    if list.is_empty() {
+                                        "无".to_owned()
+                                    } else {
+                                        list.join(" · ")
+                                    }
+                                }),
                                 ("界面内存", format!("{:.1} MB", self.mem)),
                                 ("出站模式", ROUTES[self.p.route].into()),
                                 ("本地端口", {
                                     let (socks, http) = self.display_ports();
                                     format!("SOCKS5 {socks} / HTTP {http}")
                                 }),
-                                ("Wintun 网卡", "未启用".into()),
+                                (
+                                    "Wintun 网卡",
+                                    if self.verification.tun_unverified {
+                                        "路由未生效"
+                                    } else if self.network.as_ref().is_some_and(|n| n.active.tun) {
+                                        "已接管"
+                                    } else {
+                                        "未启用"
+                                    }
+                                    .into(),
+                                ),
                                 ("渲染设备", self.gpu.clone()),
                             ] {
                                 let line = row(ui, 37.);
@@ -491,22 +517,26 @@ impl RainApp {
                                 );
                             }
                         }
+                        Routing => self.routing_dialog(ui, g),
+                        Steam => self.steam_dialog(ui, g),
                         Services => {
                             let r = row(ui, 34.);
+                            let mut selected = usize::from(self.service_mode == 0);
                             if g.tabs(
                                 ui,
                                 "method",
                                 at(r, 0., 0., 267., 34.),
-                                &["当前节点", "分流路径"],
-                                &mut self.service_mode,
+                                &["当前分流", "强制代理"],
+                                &mut selected,
                             ) {
-                                self.reset_services();
+                                self.service_mode = usize::from(selected == 0);
+                                self.change_service_mode(ui.ctx());
                             }
                             g.mid(
                                 ui,
                                 right(r, 0., 0., 125., 34.),
                                 format!(
-                                    "{} / 12 可达",
+                                    "{} / 12 有响应",
                                     self.sites.iter().filter(|&&v| v > 0).count()
                                 ),
                                 g.muted,
@@ -517,7 +547,16 @@ impl RainApp {
                                     let idx = j * 2 + i;
                                     let b = tile(line, i, 2, 10.);
                                     g.inset(ui, b, 12.);
-                                    g.text(ui, at(b, 12., 0., 143., 43.), SITES[idx].0, 14.);
+                                    let label = at(b, 12., 0., b.width() - 102., b.height());
+                                    g.text(ui, label, SITES[idx].0, 13.);
+                                    if let Some(secs) = self.site_age(idx) {
+                                        ui.interact(
+                                            label,
+                                            ui.id().with(("probe-age", idx)),
+                                            Sense::hover(),
+                                        )
+                                        .on_hover_text(format!("{secs} 秒前"));
+                                    }
                                     let v = self.sites[idx];
                                     crate::pages::service_reading(
                                         ui,
@@ -530,6 +569,27 @@ impl RainApp {
                                 }
                             }
                             let r = row(ui, 35.);
+                            if g.button(
+                                ui,
+                                "steam-check",
+                                at(r, 0., 0., 128., 35.),
+                                "Steam 诊断",
+                                false,
+                            ) {
+                                self.steam.local = false;
+                                self.steam.forced = self.service_mode == 0;
+                                self.open(Steam);
+                            }
+                            if self.ingress_warning() {
+                                fit(
+                                    ui,
+                                    at(r, 133., 0., r.width() - 252., 35.),
+                                    "接管异常",
+                                    12.,
+                                    GOLD,
+                                    Align2::CENTER_CENTER,
+                                );
+                            }
                             if g.button(
                                 ui,
                                 "check",
@@ -927,24 +987,22 @@ impl RainApp {
                                                 compatible: enabled,
                                             });
                                         }
-                                        let label = if installed[selected.id()] {
-                                            selected.label().to_owned()
+                                        let title = at(line, 2., 0., 124., line.height());
+                                        if installed[selected.id()] {
+                                            g.text(ui, title, protocol, 14.);
                                         } else {
-                                            format!("{} · 待下载", selected.label())
-                                        };
-                                        stacked_label(
-                                            ui,
-                                            at(line, 2., 0., 124., line.height()),
-                                            (protocol, 14., g.ink),
-                                            (&label, 12., g.muted),
-                                            7.,
-                                        );
+                                            stacked_label(
+                                                ui,
+                                                title,
+                                                (protocol, 14., g.ink),
+                                                ("待下载", 12., g.muted),
+                                                7.,
+                                            );
+                                        }
                                     }
                                     g.engine_grid(ui, grid, pitch);
                                 });
                             edges = Some(list_edges);
-                            let foot = row(ui, 22.);
-                            g.sub(ui, foot, "下次连接生效");
                         }
                         Details(id) => {
                             if let Some(s) = self.p.subs.iter().find(|s| s.id == id).cloned() {
@@ -1125,121 +1183,94 @@ impl RainApp {
             let r = row(ui, 22.);
             g.text(ui, r, name, 14.);
         }
-        fn grid(ui: &mut Ui, g: &Glass, specs: &[(&str, String, f32)]) -> Vec<Rect> {
-            let columns = if ui.available_width() >= 640. { 2 } else { 1 };
-            let mut controls = Vec::new();
-            for chunk in specs.chunks(columns) {
-                let line = row(ui, 60.);
-                for (i, (label, desc, control)) in chunk.iter().enumerate() {
-                    let r = tile(line, i, chunk.len(), 12.);
-                    g.inset(ui, card_surface(r, g.card_phase), 12.);
-                    let tw = (r.width() - control - 38.).max(1.);
-                    let details = stacked_label(
-                        ui,
-                        at(r, 14., 0., tw, r.height()),
-                        (label, 13., g.ink),
-                        (
-                            desc,
-                            12.,
-                            if *label == "协议指定内核" {
-                                g.ink
-                            } else {
-                                g.muted
-                            },
-                        ),
-                        7.,
-                    );
-                    ui.interact(
-                        details,
-                        ui.id().with(("setting-description", label)),
-                        Sense::hover(),
-                    )
-                    .on_hover_text(desc);
-                    controls.push(right(r, 12., (r.height() - 34.) * 0.5, *control, 34.));
-                }
-            }
-            controls
+        fn setting(ui: &Ui, g: &Glass, r: Rect, title: &str, width: f32) -> Rect {
+            g.inset(ui, card_surface(r, g.card_phase), 12.);
+            g.text(
+                ui,
+                at(r, 14., 0., r.width() - width - 36., r.height()),
+                title,
+                13.,
+            );
+            right(r, 12., (r.height() - 34.) * 0.5, width, 34.)
         }
         if section == 0 {
-            group(ui, g, "通用");
-            let r = grid(ui, g, &[("关闭到托盘", "关闭窗口后保持连接".into(), 54.)]);
-            if g.switch(ui, "close-to-tray", r[0], self.p.close_to_tray) {
-                self.p.close_to_tray = !self.p.close_to_tray;
-                self.dirty = true;
-            }
-            ui.add_space(8.);
-            group(ui, g, "网络端口");
-            let r = grid(
-                ui,
-                g,
-                &[
-                    ("SOCKS5 本地端口", "127.0.0.1".into(), 88.),
-                    ("HTTP 本地端口", "127.0.0.1".into(), 88.),
-                    ("端口配置", "下次连接生效".into(), 88.),
-                    (
-                        "备用节点",
-                        format!("已选 {} / 5", self.p.backups.len()),
-                        88.,
-                    ),
-                ],
-            );
-            field(g, ui, r[0], &mut self.socks, "10808", Align::Center);
-            field(g, ui, r[1], &mut self.http, "10809", Align::Center);
-            if g.button(ui, "save-ports", r[2], "保存端口", false) {
+            let wide = ui.available_width() >= 500.;
+            let line = row(ui, 48.);
+            let fields = if wide {
+                at(line, 0., 0., line.width() - 110., 48.)
+            } else {
+                line
+            };
+            let socks = setting(ui, g, tile(fields, 0, 2, 12.), "SOCKS5", 78.);
+            let http = setting(ui, g, tile(fields, 1, 2, 12.), "HTTP", 78.);
+            field(g, ui, socks, &mut self.socks, "10808", Align::Center);
+            field(g, ui, http, &mut self.http, "10809", Align::Center);
+            let save = if wide {
+                right(line, 0., 7., 98., 34.)
+            } else {
+                row(ui, 34.)
+            };
+            if g.button(ui, "save-ports", save, "保存端口", false) {
                 self.save_ports();
             }
-            if g.button(ui, "backup", r[3], "选择节点", false) {
-                self.open(Backup);
-            }
+
             ui.add_space(8.);
-            group(ui, g, "内核管理");
+            group(ui, g, "内核更新");
             if !cfg!(test) {
                 self.inventory.refresh(ui.ctx());
             }
+            self.scan_kernel_cache();
             let installed = self.installed_engines();
-            let specs: Vec<_> = crate::engine::Engine::ALL
-                .iter()
-                .map(|engine| {
-                    let running = self.core.as_ref().is_some_and(|c| c.name == engine.file());
-                    let state = if running {
-                        "运行中"
-                    } else if installed[engine.id()] {
-                        "已安装"
-                    } else {
-                        "按需下载"
-                    };
-                    let caption = match self.inventory.get(*engine) {
-                        Some(v) if running => format!("{state} · {v}"),
-                        Some(v) if installed[engine.id()] => v.to_owned(),
-                        _ => state.to_owned(),
-                    };
-                    (engine.label(), caption, 88.)
-                })
-                .chain(std::iter::once((
-                    "协议指定内核",
-                    "兼容内核由你选择".into(),
-                    88.,
-                )))
-                .collect();
-            let r = grid(ui, g, &specs);
-            for (i, engine) in crate::engine::Engine::ALL.iter().enumerate() {
-                self.kernel_control(ui, g, r[i], *engine, installed[engine.id()]);
-            }
-            if g.button(ui, "map", r[3], "选择内核", false) {
-                self.open(Mapping);
+            let columns = if ui.available_width() >= 580. { 2 } else { 1 };
+            for engines in crate::engine::Engine::ALL.chunks(columns) {
+                let height = engines
+                    .iter()
+                    .map(|&e| self.kernel_tile_height(e, installed[e.id()]))
+                    .fold(52., f32::max);
+                let line = row(ui, height);
+                for (i, &e) in engines.iter().enumerate() {
+                    self.kernel_tile(
+                        ui,
+                        g,
+                        tile(line, i, engines.len(), 12.),
+                        e,
+                        installed[e.id()],
+                    );
+                }
             }
             self.kernel_progress(ui, g);
+
             ui.add_space(8.);
             group(ui, g, "连接选项");
-            let r = grid(
+            let actions = row(ui, 38.);
+            if g.button(ui, "backup", tile(actions, 0, 3, 12.), "备用节点", false) {
+                self.open(Backup);
+            }
+            if g.button(ui, "map", tile(actions, 1, 3, 12.), "协议内核", false) {
+                self.open(Mapping);
+            }
+            if g.button(
                 ui,
-                g,
-                &[
-                    ("仅测 TCP", "关闭时验证代理 HTTPS".into(), 54.),
-                    ("内核异常重启", "异常退出最多重试三次".into(), 54.),
-                    ("修复系统代理", "只恢复 Rain 自己的开关".into(), 54.),
-                ],
-            );
+                "rule-editor",
+                tile(actions, 2, 3, 12.),
+                "分流规则",
+                self.p.rules_pending(),
+            ) {
+                self.open(Routing);
+            }
+            let mut r = [Rect::NOTHING; 4];
+            let titles = ["仅测 TCP", "内核异常重启", "修复系统代理", "关闭到托盘"];
+            let cols = if ui.available_width() >= 392. { 2 } else { 1 };
+            for (index, labels) in titles.chunks(cols).enumerate() {
+                let line = row(ui, 48.);
+                for (i, label) in labels.iter().enumerate() {
+                    r[index * cols + i] = setting(ui, g, tile(line, i, cols, 12.), label, 54.);
+                }
+            }
+            if g.switch(ui, "close-to-tray", r[3], self.p.close_to_tray) {
+                self.p.close_to_tray = !self.p.close_to_tray;
+                self.dirty = true;
+            }
             for (i, value) in [
                 &mut self.p.tcp_only,
                 &mut self.p.restart_kernel,
@@ -1250,31 +1281,51 @@ impl RainApp {
             {
                 if g.switch(ui, ("network-setting", i), r[i], *value) {
                     *value = !*value;
+                    if i == 2
+                        && let Some(net) = &self.network
+                    {
+                        net.set_proxy_repair(*value);
+                    }
                     self.dirty = true;
                 }
             }
         } else {
-            group(ui, g, "关于");
-            let (label, subtitle) = self
+            let (label, status) = self
                 .update_job
                 .as_ref()
-                .map_or(("检查更新", "Windows".into()), |u| u.button());
-            let r = grid(
+                .map_or(("检查更新", String::new()), |u| u.button());
+            let line = row(ui, 50.);
+            let update = setting(
                 ui,
                 g,
-                &[
-                    (
-                        "Rain",
-                        concat!("版本 ", env!("CARGO_PKG_VERSION")).into(),
-                        0.,
-                    ),
-                    ("渲染设备", self.gpu.clone(), 0.),
-                    ("配置目录", "本地独立配置".into(), 88.),
-                    ("版本发布", "GitHub".into(), 88.),
-                    ("软件更新", subtitle, 88.),
-                ],
+                line,
+                concat!("Rain  ", env!("CARGO_PKG_VERSION")),
+                98.,
             );
-            if g.button(ui, "open-dir", r[2], "打开目录", false) {
+            if !status.is_empty() && status != "Windows" {
+                fit(
+                    ui,
+                    right(line, 122., 0., line.width() - 242., 50.),
+                    &status,
+                    12.,
+                    g.muted,
+                    Align2::RIGHT_CENTER,
+                );
+            }
+            if g.button(ui, "app-update", update, label, false) {
+                self.update_action(ui.ctx())
+            }
+            if !self.gpu.is_empty() {
+                let line = row(ui, 40.);
+                g.text(
+                    ui,
+                    at(line, 14., 0., line.width() - 28., 40.),
+                    &self.gpu,
+                    13.,
+                );
+            }
+            let actions = row(ui, 38.);
+            if g.button(ui, "open-dir", tile(actions, 0, 2, 12.), "配置目录", false) {
                 if let Some(dir) = self.path.parent() {
                     if std::fs::create_dir_all(dir)
                         .and_then(|_| std::process::Command::new("explorer.exe").arg(dir).spawn())
@@ -1284,10 +1335,7 @@ impl RainApp {
                     }
                 }
             }
-            if g.button(ui, "app-update", r[4], label, false) {
-                self.update_action(ui.ctx())
-            }
-            if g.button(ui, "releases", r[3], "发布记录", false) {
+            if g.button(ui, "releases", tile(actions, 1, 2, 12.), "发布记录", false) {
                 ui.ctx().open_url(OpenUrl::new_tab(format!(
                     "https://github.com/{}/releases",
                     crate::update::REPO

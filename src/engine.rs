@@ -21,36 +21,31 @@ pub const PROTOCOLS: &[&str] = &[
 pub enum Engine {
     Xray,
     SingBox,
-    Mihomo,
 }
 impl Engine {
-    pub const ALL: [Self; 3] = [Self::Xray, Self::SingBox, Self::Mihomo];
+    pub const ALL: [Self; 2] = [Self::Xray, Self::SingBox];
     pub fn id(self) -> usize {
         match self {
             Self::Xray => 0,
             Self::SingBox => 1,
-            Self::Mihomo => 2,
         }
     }
     pub fn file(self) -> &'static str {
         match self {
             Self::Xray => "xray",
             Self::SingBox => "sing-box",
-            Self::Mihomo => "mihomo",
         }
     }
     pub fn label(self) -> &'static str {
         match self {
             Self::Xray => "Xray",
             Self::SingBox => "sing-box",
-            Self::Mihomo => "Mihomo",
         }
     }
     pub fn repo(self) -> &'static str {
         match self {
             Self::Xray => "XTLS/Xray-core",
             Self::SingBox => "SagerNet/sing-box",
-            Self::Mihomo => "MetaCubeX/mihomo",
         }
     }
     pub fn supports(self, protocol: &str) -> bool {
@@ -98,32 +93,50 @@ impl Engine {
         if !self.supports(&n.proto) {
             return Err(format!("{} 不支持 {}", self.label(), n.proto));
         }
-        if self == Self::Xray {
-            return crate::core::config(p, n, probe, stats);
-        }
         if n.proto == "WireGuard" {
             let wg = crate::wireguard::WireGuard::parse(&n.link)?;
-            return if self == Self::SingBox {
-                let mut config = sing_config(p, probe, stats, secret, None);
-                wg.sing_box(n, &mut config)?;
-                Ok(config)
-            } else {
-                Ok(mihomo_config(p, probe, stats, secret, wg.mihomo(n)?))
+            let mut config = match self {
+                Self::Xray => crate::core::config(p, wg.xray(n), probe, stats),
+                Self::SingBox => {
+                    let mut v = sing_config(p, probe, stats, secret, None);
+                    wg.sing_box(n, &mut v)?;
+                    v
+                }
             };
+            if p.route != 2 {
+                crate::routing::wireguard_routes(self, &mut config, &wg.private_routes());
+            }
+            return Ok(config);
+        }
+        if self == Self::Xray {
+            return Ok(crate::core::config(p, xray_outbound(n)?, probe, stats));
         }
         let spec = NodeSpec::parse(n)?;
         if !spec.pin.is_empty() || !spec.ports.is_empty() || !spec.spider_x.is_empty() {
             return Err("此节点使用证书指纹、端口跳跃或 REALITY 路径，请选择 Xray".into());
         }
-        if self == Self::SingBox {
-            spec.sing_box(p, n, probe, stats, secret)
-        } else {
-            spec.mihomo(p, n, probe, stats, secret)
-        }
+        spec.sing_box(p, n, probe, stats, secret)
     }
 }
 
 impl ProxyNode {
+    pub(crate) fn has_hop_range(&self) -> bool {
+        self.proto == "Hysteria2"
+            && NodeSpec::parse(self).is_ok_and(|s| {
+                let Some(first) = s
+                    .ports
+                    .split([',', '-'])
+                    .next()
+                    .and_then(|v| v.parse::<u16>().ok())
+                else {
+                    return false;
+                };
+                s.ports
+                    .split([',', '-'])
+                    .any(|v| v.parse::<u16>().is_ok_and(|port| port != first))
+            })
+    }
+
     // Derive the description from the very same decoded fields the cores use.
     // Do this on import/load, never while drawing the list.
     pub(crate) fn refresh_transport(&mut self) {
@@ -628,13 +641,15 @@ impl NodeSpec {
         })
     }
     fn xray(&self, n: &ProxyNode) -> Result<Value, String> {
+        // Xray 26.12.22 removed the old outbound arrays. Flat settings also
+        // work with 26.11.9. The importer continues to accept both formats.
         let server = json!({"address":n.server,"port":n.port});
         let mut out = match n.proto.as_str() {
             "VLESS" => {
-                json!({"protocol":"vless","settings":{"vnext":[{"address":n.server,"port":n.port,"users":[{"id":self.user,"encryption":"none","flow":self.flow}]}]}})
+                json!({"protocol":"vless","settings":{"address":n.server,"port":n.port,"id":self.user,"encryption":"none","flow":self.flow}})
             }
             "VMess" => {
-                json!({"protocol":"vmess","settings":{"vnext":[{"address":n.server,"port":n.port,"users":[{"id":self.user,"security":self.cipher,"alterId":self.alter_id}]}]}})
+                json!({"protocol":"vmess","settings":{"address":n.server,"port":n.port,"id":self.user,"security":self.cipher,"alterId":self.alter_id}})
             }
             "Hysteria2" => {
                 json!({"protocol":"hysteria","settings":{"version":2,"address":n.server,"port":n.port}})
@@ -645,14 +660,15 @@ impl NodeSpec {
                 if n.proto == "Shadowsocks" {
                     server["method"] = json!(self.method);
                 }
-                json!({"protocol":if n.proto=="Trojan" {"trojan"} else {"shadowsocks"},"settings":{"servers":[server]}})
+                json!({"protocol":if n.proto=="Trojan" {"trojan"} else {"shadowsocks"},"settings":server})
             }
             "HTTP" | "SOCKS5" => {
                 let mut server = server;
                 if !self.user.is_empty() {
-                    server["users"] = json!([{"user":self.user,"pass":self.password}]);
+                    server["user"] = json!(self.user);
+                    server["pass"] = json!(self.password);
                 }
-                json!({"protocol":if n.proto=="HTTP" {"http"} else {"socks"},"settings":{"servers":[server]}})
+                json!({"protocol":if n.proto=="HTTP" {"http"} else {"socks"},"settings":server})
             }
             _ => return Err("当前 Xray 适配器尚未支持此协议".into()),
         };
@@ -719,7 +735,16 @@ impl NodeSpec {
             if stream["finalmask"].is_null() {
                 stream["finalmask"] = json!({"udp":[]})
             }
-            stream["finalmask"]["udp"].as_array_mut().unwrap().push(json!({"type":"udphop","settings":{"mode":"intervallocal","interval":"30","remotePorts":self.ports}}));
+            // Local rotation alone leaves the server fixed at n.port, ignoring mport.
+            let hop = json!({
+                "type": "udphop",
+                "settings": {
+                    "mode": "intervallocal,intervalremote",
+                    "interval": "30",
+                    "remotePorts": self.ports,
+                }
+            });
+            stream["finalmask"]["udp"].as_array_mut().unwrap().push(hop);
         }
         out["streamSettings"] = stream;
         out["tag"] = json!("proxy");
@@ -734,7 +759,7 @@ impl NodeSpec {
         secret: &str,
     ) -> Result<Value, String> {
         if self.network == "xhttp" {
-            return Err("此 sing-box 适配器未支持 XHTTP，请选择 Xray 或 Mihomo".into());
+            return Err("此 sing-box 适配器未支持 XHTTP，请选择 Xray".into());
         }
         if !self.extra.is_null() {
             return Err("sing-box 的扩展参数尚未适配".into());
@@ -743,7 +768,7 @@ impl NodeSpec {
             return Err("sing-box 的此传输模式尚未适配".into());
         }
         if n.proto == "SOCKS5" && self.tls {
-            return Err("此 SOCKS5 TLS 配置请选 Xray 或 Mihomo".into());
+            return Err("此 SOCKS5 TLS 配置请选 Xray".into());
         }
         let typ = match n.proto.as_str() {
             "VLESS" => "vless",
@@ -832,122 +857,9 @@ impl NodeSpec {
         }
         Ok(sing_config(p, probe, stats, secret, Some(out)))
     }
-    fn mihomo(
-        &self,
-        p: &Profile,
-        n: &ProxyNode,
-        probe: u16,
-        stats: u16,
-        secret: &str,
-    ) -> Result<Value, String> {
-        if !self.extra.is_null() {
-            return Err("Mihomo 的 XHTTP 扩展参数尚未适配，请选择 Xray".into());
-        }
-        let typ = match n.proto.as_str() {
-            "VLESS" => "vless",
-            "VMess" => "vmess",
-            "Trojan" => "trojan",
-            "Hysteria2" => "hysteria2",
-            "Shadowsocks" => "ss",
-            "TUIC" => "tuic",
-            "AnyTLS" => "anytls",
-            "SOCKS5" => "socks5",
-            "HTTP" => "http",
-            _ => return Err("协议未适配".into()),
-        };
-        let mut out = json!({"name":"proxy","type":typ,"server":n.server,"port":n.port,"udp":true});
-        match n.proto.as_str() {
-            "VLESS" | "VMess" | "TUIC" => out["uuid"] = json!(self.user),
-            "SOCKS5" | "HTTP" => {
-                out["username"] = json!(self.user);
-                out["password"] = json!(self.password);
-            }
-            _ => out["password"] = json!(self.password),
-        }
-        if n.proto == "TUIC" {
-            out["password"] = json!(self.password);
-            out["congestion-controller"] = json!(self.congestion);
-            out["udp-relay-mode"] = json!(self.relay);
-        }
-        if n.proto == "VMess" {
-            out["alterId"] = json!(self.alter_id);
-            out["cipher"] = json!(self.cipher);
-        }
-        if n.proto == "Shadowsocks" {
-            out["cipher"] = json!(self.method);
-        }
-        if !self.flow.is_empty() {
-            out["flow"] = json!(self.flow);
-        }
-        if !self.obfs.is_empty() {
-            if n.proto != "Hysteria2" || self.obfs != "salamander" || self.obfs_password.is_empty()
-            {
-                return Err("混淆参数不完整或未适配".into());
-            }
-            out["obfs"] = json!(self.obfs);
-            out["obfs-password"] = json!(self.obfs_password);
-        }
-        if self.tls {
-            if matches!(n.proto.as_str(), "VLESS" | "VMess" | "SOCKS5" | "HTTP") {
-                out["tls"] = json!(true);
-            }
-            out["servername"] = json!(self.sni);
-            out["sni"] = json!(self.sni);
-            out["skip-cert-verify"] = json!(false);
-            if self.explicit_fp {
-                out["client-fingerprint"] = json!(self.fp);
-            }
-            if !self.alpn.is_empty() {
-                out["alpn"] = json!(self.alpn);
-            }
-            if self.reality {
-                if self.public_key.is_empty() {
-                    return Err("Reality 缺少公钥".into());
-                }
-                out["client-fingerprint"] = json!(self.fp);
-                out["reality-opts"] =
-                    json!({"public-key":self.public_key,"short-id":self.short_id});
-            }
-        }
-        if self.network != "tcp" {
-            out["network"] = json!(if self.network == "http" {
-                "h2"
-            } else if self.network == "httpupgrade" {
-                "ws"
-            } else {
-                &self.network
-            });
-            match self.network.as_str() {
-                "ws" => {
-                    out["ws-opts"] = json!({"path":if self.path.is_empty(){"/"}else{&self.path}});
-                    if !self.host.is_empty() {
-                        out["ws-opts"]["headers"] = json!({"Host":self.host});
-                    }
-                }
-                "grpc" => out["grpc-opts"] = json!({"grpc-service-name":self.service}),
-                "httpupgrade" => {
-                    out["ws-opts"] = json!({"path":self.path,"headers":{"Host":self.host},"v2ray-http-upgrade":true})
-                }
-                "xhttp" => {
-                    out["xhttp-opts"] = json!({"path":self.path,"host":self.host,"mode":if self.mode.is_empty(){"auto"}else{&self.mode}})
-                }
-                _ => out["h2-opts"] = json!({"host":[self.host],"path":self.path}),
-            }
-        }
-        if !self.packet.is_empty() {
-            out["packet-encoding"] = json!(self.packet);
-        }
-        Ok(mihomo_config(p, probe, stats, secret, out))
-    }
 }
 fn sing_config(p: &Profile, probe: u16, stats: u16, secret: &str, out: Option<Value>) -> Value {
-    let mut rules = vec![json!({"inbound":["probe"],"outbound":"proxy"})];
-    if p.route == 0 {
-        rules.extend([
-            json!({"ip_is_private":true,"outbound":"direct"}),
-            json!({"domain_suffix":["local","lan","home.arpa","msftconnecttest.com","msftncsi.com"],"outbound":"direct"}),
-        ]);
-    }
+    let rules = crate::routing::sing(p);
     let mut outbounds = Vec::with_capacity(2);
     if let Some(proxy) = out {
         outbounds.push(proxy);
@@ -955,31 +867,6 @@ fn sing_config(p: &Profile, probe: u16, stats: u16, secret: &str, out: Option<Va
     outbounds.push(json!({"type":"direct","tag":"direct"}));
     json!({"log":{"level":"warn"},"inbounds":[{"type":"socks","listen":"127.0.0.1","listen_port":p.socks},{"type":"http","listen":"127.0.0.1","listen_port":p.http},{"type":"http","tag":"probe","listen":"127.0.0.1","listen_port":probe}],"outbounds":outbounds,"route":{"rules":rules,"final":if p.route==2{"direct"}else{"proxy"}},"experimental":{"clash_api":{"external_controller":format!("127.0.0.1:{stats}"),"secret":secret}}})
 }
-fn mihomo_config(p: &Profile, probe: u16, stats: u16, secret: &str, out: Value) -> Value {
-    let mut rules = vec![format!("IN-PORT,{probe},proxy")];
-    if p.route == 0 {
-        rules.extend([
-            "IP-CIDR,127.0.0.0/8,DIRECT,no-resolve".into(),
-            "IP-CIDR,10.0.0.0/8,DIRECT,no-resolve".into(),
-            "IP-CIDR,172.16.0.0/12,DIRECT,no-resolve".into(),
-            "IP-CIDR,192.168.0.0/16,DIRECT,no-resolve".into(),
-            "DOMAIN-SUFFIX,lan,DIRECT".into(),
-            "DOMAIN-SUFFIX,local,DIRECT".into(),
-        ]);
-    }
-    if p.route == 0 && p.bypass_china {
-        rules.extend([
-            "GEOSITE,cn,DIRECT".into(),
-            "GEOIP,CN,DIRECT,no-resolve".into(),
-        ]);
-    }
-    rules.push(format!(
-        "MATCH,{}",
-        if p.route == 2 { "DIRECT" } else { "proxy" }
-    ));
-    json!({"geodata-mode":true,"geo-auto-update":false,"port":p.http,"socks-port":p.socks,"allow-lan":false,"bind-address":"127.0.0.1","mode":"rule","log-level":"warning","external-controller":format!("127.0.0.1:{stats}"),"secret":secret,"listeners":[{"name":"probe","type":"http","listen":"127.0.0.1","port":probe}],"proxies":[out],"rules":rules,"profile":{"store-selected":false,"store-fake-ip":false}})
-}
-
 // Errors from NodeSpec may contain arbitrary provider-supplied keys. Only
 // return fixed, non-secret categories to update history and notifications.
 pub(crate) fn subscription_issue(n: &ProxyNode) -> Result<(), &'static str> {

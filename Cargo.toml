@@ -1,6 +1,6 @@
 [package]
 name = "rain-native"
-version = "0.3.2"
+version = "0.3.3"
 edition = "2024"
 description = "Rain Native — Zero-WebView Rust + Vulkan 1.3 (wgpu) Liquid Glass Proxy Client"
 
@@ -34,6 +34,7 @@ raw-window-handle = "0.6"
 windows-sys = { version = "0.59", features = [
     "Win32_Foundation",
     "Win32_Networking_WinInet",
+    "Win32_Networking_WinHttp",
     "Win32_NetworkManagement_IpHelper",
     "Win32_NetworkManagement_Ndis",
     "Win32_Networking_WinSock",

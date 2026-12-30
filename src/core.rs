@@ -1,4 +1,4 @@
-use crate::{model::*, parser::ProxyNode};
+use crate::{kernel_process::LaunchLimit, model::*, parser::ProxyNode};
 use serde_json::{Value, json};
 use std::{
     io::{Read, Write},
@@ -24,8 +24,16 @@ pub(crate) fn validate_until(
     cfg: &Value,
     stop: Option<&std::sync::atomic::AtomicBool>,
 ) -> Result<(), String> {
-    let child = crate::kernel_process::KernelProcess::start(engine, true, false, cfg, stop, None)
-        .map_err(|_| format!("{} 无法运行或配置写入失败", engine.label()))?;
+    validate_limited(engine, cfg, LaunchLimit { stop, until: None })
+}
+fn validate_limited(
+    engine: crate::engine::Engine,
+    cfg: &Value,
+    limit: LaunchLimit<'_>,
+) -> Result<(), String> {
+    let child =
+        crate::kernel_process::KernelProcess::start_limited(engine, true, false, cfg, limit, None)
+            .map_err(|_| format!("{} 无法运行或配置写入失败", engine.label()))?;
     let start = Instant::now();
     loop {
         match child.try_wait() {
@@ -39,22 +47,22 @@ pub(crate) fn validate_until(
             Err(_) => return Err("内核兼容检查异常".into()),
             _ => {}
         }
-        if cancelled(stop) {
+        if limit.stopped() {
             return Err("已取消".into());
         }
         if start.elapsed() > Duration::from_secs(6) {
             return Err("内核兼容检查超时".into());
         }
-        std::thread::sleep(Duration::from_millis(15));
+        std::thread::sleep(limit.remaining(Duration::from_millis(15)));
     }
 }
 pub struct Core {
-    _running: crate::kernels::Running,
     pub relay: Option<crate::relay::Relay>,
     pub name: &'static str,
     pub start: Instant,
     pub http: u16,
     pub socks: u16,
+    pub(crate) named: Option<u16>,
     pub probe: u16,
     pub stats: u16,
     pub secret: String,
@@ -62,6 +70,8 @@ pub struct Core {
     pub node: String,
     pub totals: [u64; 2],
     pub sample: Instant,
+    // Drop the process and its relay before releasing the publication guard.
+    _running: crate::kernels::Running,
 }
 struct Meter {
     pid: u32,
@@ -219,19 +229,39 @@ fn socks_slot_rejects_udp_only_conflict() {
     let (tcp, udp) = socks_slot(port).unwrap();
     assert_eq!(tcp.local_addr().unwrap(), udp.local_addr().unwrap());
 }
-pub fn config(p: &Profile, n: &ProxyNode, probe: u16, stats: u16) -> Result<Value, String> {
-    let mut rules = vec![json!({"type":"field","inboundTag":["probe"],"outboundTag":"proxy"})];
-    match p.route {
-        0 if p.bypass_china => {
-            rules.extend([json!({"type":"field","ip":["127.0.0.0/8","10.0.0.0/8","172.16.0.0/12","192.168.0.0/16","169.254.0.0/16","::1/128","fc00::/7","fe80::/10"],"outboundTag":"direct"}),json!({"type":"field","domain":["full:localhost","domain:local","domain:lan","domain:home.arpa","domain:msftconnecttest.com","domain:msftncsi.com","domain:steamserver.net","domain:steamcontent.com","geosite:cn"],"outboundTag":"direct"}),json!({"type":"field","ip":["geoip:cn"],"outboundTag":"direct"})]);
-        }
-        0 => rules.push(json!({"type":"field","ip":["geoip:private"],"outboundTag":"direct"})),
-        2 => rules.push(json!({"type":"field","network":"tcp,udp","outboundTag":"direct"})),
-        _ => {}
-    }
-    Ok(
-        json!({"log":{"loglevel":"warning"},"dns":{"servers":[p.dns]},"stats":{},"policy":{"system":{"statsOutboundUplink":true,"statsOutboundDownlink":true,"statsInboundUplink":true,"statsInboundDownlink":true}},"metrics":{"tag":"metrics","listen":format!("127.0.0.1:{stats}")},"inbounds":[{"tag":"local","listen":"127.0.0.1","port":p.socks,"protocol":"socks","settings":{"udp":true}},{"tag":"http","listen":"127.0.0.1","port":p.http,"protocol":"http"},{"tag":"probe","listen":"127.0.0.1","port":probe,"protocol":"http"}],"outbounds":[crate::engine::xray_outbound(n)?,{"protocol":"freedom","tag":"direct"}],"routing":{"domainStrategy":"AsIs","rules":rules}}),
-    )
+pub(crate) fn config(p: &Profile, proxy: Value, probe: u16, stats: u16) -> Value {
+    let rules = crate::routing::xray(p);
+    // A client can finish writing its request while a reply is still in flight.
+    // With Xray's one-second default even a 1.25 s delayed response was lost.
+    // Keep the grace bounded so abandoned requests don't pin an old engine.
+    json!({
+        "log": {"loglevel":"warning"},
+        "dns": {"servers":[p.dns]},
+        "stats": {},
+        "policy": {
+            "levels": {"0": {"downlinkOnly": 2}},
+            "system": {
+                "statsOutboundUplink":true, "statsOutboundDownlink":true,
+                "statsInboundUplink":true, "statsInboundDownlink":true
+            }
+        },
+        "metrics": {"tag":"metrics","listen":format!("127.0.0.1:{stats}")},
+        "inbounds": [
+            {"tag":"local","listen":"127.0.0.1","port":p.socks,"protocol":"socks","settings":{"udp":true}},
+            {"tag":"http","listen":"127.0.0.1","port":p.http,"protocol":"http"},
+            {"tag":"probe","listen":"127.0.0.1","port":probe,"protocol":"http"}
+        ],
+        "outbounds": [proxy,{"protocol":"freedom","tag":"direct"}],
+        "routing": {"domainStrategy":"AsIs","rules":rules}
+    })
+}
+
+#[test]
+fn xray_waits_briefly_for_the_response_after_a_half_close() {
+    let cfg = config(&Profile::default(), json!({"tag":"proxy"}), 1, 2);
+    assert_eq!(cfg["policy"]["levels"]["0"], json!({"downlinkOnly": 2}));
+    assert_eq!(cfg["policy"]["system"]["statsInboundDownlink"], true);
+    assert_eq!(cfg["policy"]["system"]["statsOutboundUplink"], true);
 }
 #[cfg(test)]
 pub fn spawn(p: &Profile, n: &ProxyNode) -> Result<Core, String> {
@@ -260,18 +290,46 @@ pub fn prepare(
     let mut slot = p.session();
     slot.http = 0;
     slot.socks = 0;
-    spawn_inner(&slot, n, Some(stop), true, None)
+    spawn_inner(
+        &slot,
+        n,
+        LaunchLimit {
+            stop: Some(stop),
+            until: None,
+        },
+        true,
+        None,
+    )
 }
+#[cfg(test)]
 pub(crate) fn prepare_engine(
     p: &Profile,
     n: &ProxyNode,
     engine: crate::engine::Engine,
     stop: &std::sync::atomic::AtomicBool,
 ) -> Result<Core, String> {
+    prepare_engine_until(p, n, engine, stop, None)
+}
+pub(crate) fn prepare_engine_until(
+    p: &Profile,
+    n: &ProxyNode,
+    engine: crate::engine::Engine,
+    stop: &std::sync::atomic::AtomicBool,
+    until: Option<Instant>,
+) -> Result<Core, String> {
     let mut slot = p.session();
     slot.http = 0;
     slot.socks = 0;
-    spawn_inner(&slot, n, Some(stop), true, Some(engine))
+    spawn_inner(
+        &slot,
+        n,
+        LaunchLimit {
+            stop: Some(stop),
+            until,
+        },
+        true,
+        Some(engine),
+    )
 }
 fn cancelled(stop: Option<&std::sync::atomic::AtomicBool>) -> bool {
     stop.is_some_and(|c| c.load(std::sync::atomic::Ordering::Acquire))
@@ -324,7 +382,16 @@ fn probe_node<T>(
         if cancelled(Some(stop)) || Instant::now() >= until {
             break;
         }
-        let Ok(core) = spawn_inner(&session, n, Some(stop), false, Some(engine)) else {
+        let Ok(core) = spawn_inner(
+            &session,
+            n,
+            LaunchLimit {
+                stop: Some(stop),
+                until: Some(until),
+            },
+            false,
+            Some(engine),
+        ) else {
             continue;
         };
         let result = query(core.probe, stop, until);
@@ -343,22 +410,52 @@ fn probe_node<T>(
     }
     None
 }
+/// Private, bounded launch for an explicitly requested kernel update.
+/// No relay, network owner, fixed listener, TUN, statistics or system changes.
+pub(crate) fn for_update(
+    mut p: Profile,
+    n: &ProxyNode,
+    stop: &std::sync::atomic::AtomicBool,
+) -> Result<Core, String> {
+    p.http = 0;
+    p.socks = 0;
+    p.route = 1;
+    p.tun = false;
+    p.system_proxy = false;
+    spawn_inner(
+        &p,
+        n,
+        LaunchLimit {
+            stop: Some(stop),
+            until: Some(Instant::now() + Duration::from_secs(10)),
+        },
+        false,
+        None,
+    )
+}
+
 #[cfg(test)]
 pub fn spawn_until(
     p: &Profile,
     n: &ProxyNode,
     stop: Option<&std::sync::atomic::AtomicBool>,
 ) -> Result<Core, String> {
-    spawn_inner(p, n, stop, p.http != 0 || p.socks != 0, None)
+    spawn_inner(
+        p,
+        n,
+        LaunchLimit { stop, until: None },
+        p.http != 0 || p.socks != 0,
+        None,
+    )
 }
 fn spawn_inner(
     p: &Profile,
     n: &ProxyNode,
-    stop: Option<&std::sync::atomic::AtomicBool>,
+    limit: LaunchLimit<'_>,
     need_stats: bool,
     exact: Option<crate::engine::Engine>,
 ) -> Result<Core, String> {
-    if cancelled(stop) {
+    if limit.stopped() {
         return Err("已取消".into());
     }
     let http_lock = free(p.http)?;
@@ -373,6 +470,13 @@ fn spawn_inner(
     } else {
         p
     };
+    let named_lock =
+        (need_stats && p.route == 0 && (p.bypass_china || !p.route_overrides.is_empty()))
+            .then(|| socks_slot(0))
+            .transpose()?;
+    let named = named_lock
+        .as_ref()
+        .map(|(s, _)| s.local_addr().unwrap().port());
     let probe = locks[2].local_addr().unwrap().port();
     let stats = locks[3].local_addr().unwrap().port();
     use std::hash::BuildHasher;
@@ -383,23 +487,28 @@ fn spawn_inner(
         random.hash_one((stats, probe, std::process::id()))
     );
     let mut error = None;
+    // The same running core may acquire TUN later via its independent
+    // switch. Resolve the upstream route before that first takeover.
+    let interface = crate::tun::upstream_interface(&n.server);
     let (engine, cfg, running) = crate::engine::Engine::ordered(p, n)
         .filter(|e| exact.is_none_or(|target| target == *e))
         .find_map(|engine| {
-            if cancelled(stop) || !binary(engine.file()).is_file() {
+            if limit.stopped() || !binary(engine.file()).is_file() {
                 return None;
             }
             let running = crate::kernels::Running::reserve(engine);
             let result = (|| {
                 let mut cfg = engine.config(p, n, probe, stats, &secret)?;
-                if engine == crate::engine::Engine::SingBox && p.route == 0 && p.bypass_china {
-                    crate::geo::attach(&mut cfg, true)?;
-                    cfg["route"]["rules"]
-                        .as_array_mut()
-                        .unwrap()
-                        .push(json!({"rule_set":["rain-cn","rain-cn-ip"],"outbound":"direct"}));
+                if let Some(name) = interface.as_deref() {
+                    crate::tun::bind_upstream(&mut cfg, engine, name);
                 }
-                validate_until(engine, &cfg, stop)?;
+                if engine == crate::engine::Engine::SingBox && p.route == 0 && p.bypass_china {
+                    crate::routing::finish_sing(&mut cfg)?;
+                }
+                if let Some(port) = named {
+                    crate::routing::named_inbound(engine, &mut cfg, port);
+                }
+                validate_limited(engine, &cfg, limit)?;
                 Ok::<_, String>(cfg)
             })();
             match result {
@@ -419,7 +528,7 @@ fn spawn_inner(
         }
         cfg
     };
-    if cancelled(stop) {
+    if limit.stopped() {
         return Err("已取消".into());
     }
     let name = engine.file();
@@ -429,6 +538,7 @@ fn spawn_inner(
     }
     drop(locks);
     drop(udp_lock);
+    drop(named_lock);
     #[cfg(test)]
     let debug_log = (n.server == "127.0.0.1")
         .then(|| {
@@ -442,9 +552,10 @@ fn spawn_inner(
         .flatten();
     #[cfg(not(test))]
     let debug_log = None;
-    let child =
-        crate::kernel_process::KernelProcess::start(engine, false, false, &cfg, stop, debug_log)
-            .map_err(|_| "无法启动内核或写入配置")?;
+    let child = crate::kernel_process::KernelProcess::start_limited(
+        engine, false, false, &cfg, limit, debug_log,
+    )
+    .map_err(|_| "无法启动内核或写入配置")?;
     let core = Core {
         _running: running,
         relay: None,
@@ -452,6 +563,7 @@ fn spawn_inner(
         start: Instant::now(),
         http: p.http,
         socks: p.socks,
+        named,
         probe,
         stats,
         secret,
@@ -462,26 +574,31 @@ fn spawn_inner(
     };
     let mut listening = false;
     while core.start.elapsed() < Duration::from_secs(7) {
-        if cancelled(stop) {
+        if limit.stopped() {
             return Err("已取消".into());
         }
         if !matches!(core.child.try_wait(), Ok(None)) {
             return Err("内核启动失败，请检查节点配置".into());
         }
         listening = listening
-            || [p.http, p.socks, probe].iter().all(|&port| {
-                TcpStream::connect_timeout(
-                    &([127, 0, 0, 1], port).into(),
-                    Duration::from_millis(50),
-                )
-                .is_ok()
-            });
-        // The API can become available after all three proxy listeners.
+            || [p.http, p.socks, probe]
+                .into_iter()
+                .chain(named)
+                .all(|port| {
+                    let remaining = limit.remaining(Duration::from_millis(50));
+                    !remaining.is_zero()
+                        && TcpStream::connect_timeout(&([127, 0, 0, 1], port).into(), remaining)
+                            .is_ok()
+                });
+        // The API can become available after the proxy listeners.
         // Only a real session needs it; short-lived latency probes do not.
-        if listening && (!need_stats || counters(name, stats, &core.secret).is_some()) {
+        if listening
+            && (!need_stats || counters_before(name, stats, &core.secret, limit.until).is_some())
+            && !limit.stopped()
+        {
             return Ok(core);
         }
-        std::thread::sleep(Duration::from_millis(30));
+        std::thread::sleep(limit.remaining(Duration::from_millis(30)));
     }
     Err(if listening {
         "内核流量统计接口启动超时"
@@ -491,18 +608,44 @@ fn spawn_inner(
     .into())
 }
 pub fn counters(name: &str, port: u16, secret: &str) -> Option<[u64; 2]> {
-    let timeout = Duration::from_millis(350);
+    counters_before(name, port, secret, None)
+}
+fn counters_before(
+    name: &str,
+    port: u16,
+    secret: &str,
+    until: Option<Instant>,
+) -> Option<[u64; 2]> {
+    let max = Instant::now() + Duration::from_millis(350);
+    let deadline = until.map_or(max, |t| t.min(max));
+    let timeout = deadline.checked_duration_since(Instant::now())?;
     let mut socket = TcpStream::connect_timeout(&([127, 0, 0, 1], port).into(), timeout).ok()?;
-    socket.set_read_timeout(Some(timeout)).ok()?;
-    socket.set_write_timeout(Some(timeout)).ok()?;
+    socket
+        .set_write_timeout(Some(deadline.checked_duration_since(Instant::now())?))
+        .ok()?;
     let path = if name == "xray" {
         "/debug/vars"
     } else {
         "/connections"
     };
     write!(socket, "GET {path} HTTP/1.0\r\nHost: localhost\r\nAuthorization: Bearer {secret}\r\nConnection: close\r\n\r\n").ok()?;
+    // A socket timeout is per read. A slow but non-idle metrics endpoint
+    // must not hold startup, the sampler or a retiring kernel indefinitely.
     let mut b = Vec::new();
-    socket.take(4 * 1024 * 1024).read_to_end(&mut b).ok()?;
+    let mut chunk = [0; 8192];
+    loop {
+        socket
+            .set_read_timeout(Some(deadline.checked_duration_since(Instant::now())?))
+            .ok()?;
+        let n = socket.read(&mut chunk).ok()?;
+        if n == 0 {
+            break;
+        }
+        if b.len() + n > 4 * 1024 * 1024 {
+            return None;
+        }
+        b.extend_from_slice(&chunk[..n]);
+    }
     parse_counters(name, &b)
 }
 fn parse_counters(name: &str, response: &[u8]) -> Option<[u64; 2]> {
@@ -529,7 +672,7 @@ fn parse_counters(name: &str, response: &[u8]) -> Option<[u64; 2]> {
     let Vars { stats } = serde_json::from_str(body).ok()?;
     if let Some(inbounds) = stats["inbound"].as_object() {
         let mut totals = [0u64; 2];
-        for tag in ["local", "http", "probe"] {
+        for tag in ["local", "http", "probe", "tun-named"] {
             if let Some(stat) = inbounds.get(tag) {
                 totals[0] = totals[0].saturating_add(stat["downlink"].as_u64()?);
                 totals[1] = totals[1].saturating_add(stat["uplink"].as_u64()?);
@@ -543,13 +686,42 @@ fn parse_counters(name: &str, response: &[u8]) -> Option<[u64; 2]> {
 
 #[cfg(test)]
 #[test]
+fn stalled_stats_stream_cannot_hold_startup_or_shutdown() {
+    let server = TcpListener::bind(("127.0.0.1", 0)).unwrap();
+    let port = server.local_addr().unwrap().port();
+    let sender = std::thread::spawn(move || {
+        let (mut s, _) = server.accept().unwrap();
+        s.set_read_timeout(Some(Duration::from_secs(2))).unwrap();
+        let mut request = [0; 512];
+        assert!(s.read(&mut request).unwrap() > 0);
+        s.write_all(b"HTTP/1.0 200 OK\r\n\r\n").unwrap();
+        // Each byte arrives within the socket timeout, but this never
+        // becomes a complete response within one sampling period.
+        for _ in 0..25 {
+            if s.write_all(b" ").is_err() {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(85));
+        }
+    });
+    let start = Instant::now();
+    assert!(counters("sing-box", port, "fixture").is_none());
+    let elapsed = start.elapsed();
+    sender.join().unwrap();
+    println!("incomplete stats elapsed={elapsed:?}");
+    assert!(elapsed < Duration::from_secs(1));
+}
+
+#[cfg(test)]
+#[test]
 fn counters_require_success_and_skip_large_connection_lists() {
     let list = r#"{"metadata":{"host":"test.invalid","process":"fixture"}},"#.repeat(12_000);
     let data = format!(
         "HTTP/1.0 200 OK\r\n\r\n{{\"connections\":[{list}null],\"downloadTotal\":8589934592,\"uploadTotal\":42}}"
     );
     assert!(data.len() > 512 * 1024);
-    for kernel in ["sing-box", "mihomo"] {
+    {
+        let kernel = "sing-box";
         assert_eq!(
             parse_counters(kernel, data.as_bytes()),
             Some([8589934592, 42])

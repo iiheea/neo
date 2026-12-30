@@ -75,15 +75,20 @@ mod tests {
         use windows_sys::Win32::{
             Foundation::CloseHandle, System::JobObjects::AssignProcessToJobObject,
         };
+        // Both local children wait for EOF. Only one belongs to this job.
+        let idle = || {
+            let root = std::env::var_os("SystemRoot").unwrap();
+            Command::new(std::path::PathBuf::from(root).join("System32/sort.exe"))
+                .creation_flags(0x08000000)
+                .stdin(Stdio::piped())
+                .stdout(Stdio::null())
+                .stderr(Stdio::null())
+                .spawn()
+                .unwrap()
+        };
+        let mut control = idle();
+        let mut child = idle();
         let job = super::child_job().unwrap();
-        let mut child = Command::new("ping.exe")
-            .args(["-n", "60", "127.0.0.1"])
-            .creation_flags(0x08000000)
-            .stdin(Stdio::null())
-            .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .spawn()
-            .unwrap();
         let assigned = unsafe { AssignProcessToJobObject(job as _, child.as_raw_handle()) };
         unsafe {
             CloseHandle(job as _);
@@ -102,6 +107,9 @@ mod tests {
             }
             std::thread::sleep(Duration::from_millis(10));
         }
+        assert!(control.try_wait().unwrap().is_none());
+        drop(control.stdin.take());
+        assert!(control.wait().unwrap().success());
     }
 }
 pub fn animations_enabled() -> bool {

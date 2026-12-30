@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod app;
+mod authority;
 mod catalog_import;
 #[cfg(test)]
 mod check;
@@ -36,8 +37,11 @@ mod probes;
 mod proxy;
 mod regions;
 mod relay;
+mod routing;
 mod runtime;
 mod scroll;
+mod steam;
+mod steam_client;
 mod subscription;
 #[cfg(test)]
 mod switch_checks;

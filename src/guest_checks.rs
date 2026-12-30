@@ -57,7 +57,7 @@ fn guest_rejected() {
         route: 0,
         from: tag(1),
         mapping: None,
-        expected: Engine::Mihomo,
+        expected: Engine::SingBox,
     };
     app.pending_engine = Some(waiting(&app));
     app.select_node(tag(1), &ctx);
@@ -69,7 +69,7 @@ fn guest_rejected() {
     app.p
         .nodes
         .push(source().nodes.into_iter().find(|n| n.id == tag(0)).unwrap());
-    app.resume_switch(Engine::Mihomo, &ctx);
+    app.resume_switch(Engine::SingBox, &ctx);
     assert!(app.switching.is_none());
     println!("reselect_cancelled=true stale_reintroduced_target_ignored=true");
     let t = Instant::now();
@@ -183,7 +183,7 @@ fn guest_independent_modes() {
 fn guest_speed() {
     let mut p = source();
     let ctx = egui::Context::default();
-    for pref in [Engine::SingBox, Engine::Xray, Engine::Mihomo] {
+    for pref in [Engine::SingBox, Engine::Xray] {
         p.choose_engine("VLESS", pref);
         p.tcp_only = false;
         let w = crate::runtime::Worker::start(
@@ -229,7 +229,7 @@ fn guest_mixed() {
             let (target, engine) = if n % 2 == 0 {
                 (1 - curr, preferred)
             } else {
-                (curr, Engine::ALL[(preferred.id() + 1) % 3])
+                (curr, Engine::ALL[(preferred.id() + 1) % Engine::ALL.len()])
             };
             if target != curr {
                 app.switch_to(tag(target), &ctx);
@@ -898,7 +898,7 @@ fn guest_round() {
         let t = Instant::now();
         app.switch_to(tag(b), &ctx);
         commit(&mut app, &ctx, t, b, Engine::Xray);
-        for e in [Engine::SingBox, Engine::Mihomo, Engine::Xray] {
+        for e in [Engine::SingBox, Engine::Xray] {
             let t = Instant::now();
             app.select_live_engine("VLESS", e, &ctx);
             commit(&mut app, &ctx, t, b, e);
@@ -1060,7 +1060,11 @@ fn guest_services_on_ready() {
     let ctx = egui::Context::default();
     let mut app = start(true, false, 1, Engine::Xray, &ctx);
     assert_eq!(app.exit_job.as_ref().map(|w| w.kind), Some("exit"));
-    assert!(app.service_job.is_some());
+    assert_eq!(
+        app.service_job.as_ref().unwrap().total,
+        crate::model::OVERVIEW_SITES
+    );
+    app.show_services(&ctx);
     let click = |app: &mut RainApp| {
         let mut clicked = false;
         let _ = ctx.run(Default::default(), |ctx| {
@@ -1084,6 +1088,7 @@ fn guest_services_on_ready() {
         start.elapsed().as_millis()
     );
     assert_eq!(complete, 12);
+    app.dialog = None;
     assert!(ok > 0);
     assert!(app.service_job.is_none());
     click(&mut app);

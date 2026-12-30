@@ -10,6 +10,122 @@ use crate::{
 };
 use egui::*;
 use std::sync::atomic::Ordering;
+use std::time::{Duration, Instant};
+
+const EXIT_TTL: Duration = Duration::from_secs(15 * 60);
+pub(crate) const SITE_TTL: Duration = Duration::from_secs(120);
+const SITE_COUNT: usize = crate::model::SITES.len();
+
+// Live observations stay in memory. A display name, country flag, or recycled
+// listener port alone never identifies a network path.
+#[derive(Default)]
+pub(crate) struct LiveCache(std::collections::VecDeque<Observation>);
+struct Observation {
+    key: [u8; 32],
+    exit: Option<(Instant, String, String)>,
+    sites: [[Option<(Instant, i32)>; SITE_COUNT]; 2],
+}
+impl LiveCache {
+    pub fn select(&mut self, p: &Profile, engine: &str, now: Instant) -> Option<(String, String)> {
+        use sha2::{Digest, Sha256};
+        let Some(node) = p.current() else {
+            self.0.clear();
+            return None;
+        };
+        let mut hash = Sha256::new();
+        for field in [
+            &node.id[..],
+            &node.link,
+            &node.proto,
+            &node.server,
+            engine,
+            &p.dns,
+        ] {
+            hash.update(field.len().to_le_bytes());
+            hash.update(field.as_bytes());
+        }
+        hash.update(node.port.to_le_bytes());
+        let (china, rules) = p.routing();
+        hash.update([
+            p.route as u8,
+            china as u8,
+            p.system_proxy as u8,
+            p.tun as u8,
+        ]);
+        for (host, path) in rules {
+            hash.update(host.len().to_le_bytes());
+            hash.update(host.as_bytes());
+            hash.update([*path as u8]);
+        }
+        let key = hash.finalize().into();
+        self.0.retain_mut(|o| {
+            if o.exit
+                .as_ref()
+                .is_some_and(|(at, _, _)| now.saturating_duration_since(*at) >= EXIT_TTL)
+            {
+                o.exit = None;
+            }
+            for site in o.sites.iter_mut().flatten() {
+                if site.is_some_and(|(at, _)| now.saturating_duration_since(at) >= SITE_TTL) {
+                    *site = None;
+                }
+            }
+            o.exit.is_some() || o.sites.iter().flatten().any(Option::is_some)
+        });
+        let entry = self
+            .0
+            .iter()
+            .position(|o| o.key == key)
+            .and_then(|i| self.0.remove(i))
+            .unwrap_or(Observation {
+                key,
+                exit: None,
+                sites: [[None; SITE_COUNT]; 2],
+            });
+        let hit = entry
+            .exit
+            .as_ref()
+            .map(|(_, ip, region)| (ip.clone(), region.clone()));
+        self.0.push_front(entry);
+        self.0.truncate(32);
+        hit
+    }
+    pub fn remember_exit(&mut self, now: Instant, ip: &str, country: &str) {
+        if let Some(o) = self.0.front_mut() {
+            o.exit = Some((now, ip.into(), country.into()));
+        }
+    }
+    pub fn forget_exit(&mut self) {
+        if let Some(o) = self.0.front_mut() {
+            o.exit = None;
+        }
+    }
+    pub fn forget_sites(&mut self) {
+        if let Some(o) = self.0.front_mut() {
+            o.sites = [[None; SITE_COUNT]; 2];
+        }
+    }
+    pub fn forget_mode(&mut self, mode: usize) {
+        if let Some(o) = self.0.front_mut() {
+            o.sites[mode] = [None; SITE_COUNT];
+        }
+    }
+    pub fn observed(&self, mode: usize) -> [Option<Instant>; SITE_COUNT] {
+        self.0.front().map_or([None; SITE_COUNT], |o| {
+            o.sites[mode].map(|v| v.map(|(at, _)| at))
+        })
+    }
+    pub fn sites(&self, mode: usize) -> [i32; SITE_COUNT] {
+        self.0.front().map_or([0; SITE_COUNT], |o| {
+            o.sites[mode].map(|v| v.map_or(0, |(_, ms)| ms))
+        })
+    }
+    pub fn remember_site(&mut self, mode: usize, i: usize, ms: i32, now: Instant) {
+        if let Some(o) = self.0.front_mut() {
+            o.sites[mode][i] = (ms > 0).then_some((now, ms));
+        }
+    }
+}
 
 #[derive(Default)]
 pub(crate) struct Batch {
@@ -416,6 +532,38 @@ mod tests {
         app.batch.prepare(&app.p, &indices, false);
     }
     #[test]
+    fn live_samples_expire_without_refreshing_on_cache_hits() {
+        let mut app = fixture();
+        let p = &mut app.p;
+        p.selected = Some(p.nodes[0].id.clone());
+        let now = Instant::now();
+        let mut cache = LiveCache::default();
+        assert!(cache.select(p, "sing-box", now).is_none());
+        cache.remember_exit(now, "192.0.2.1", "FR");
+        cache.remember_site(0, 1, 42, now);
+        cache.remember_site(0, 2, -1, now);
+        assert_eq!(cache.sites(0)[1], 42);
+        assert_eq!(cache.sites(0)[2], 0);
+        assert_eq!(cache.sites(1), [0; SITE_COUNT]);
+        assert!(cache.select(p, "xray", now).is_none());
+        p.route = 1;
+        assert!(cache.select(p, "sing-box", now).is_none());
+        p.route = 0;
+        p.selected = Some(p.nodes[2].id.clone());
+        assert!(cache.select(p, "sing-box", now).is_none());
+        p.selected = Some(p.nodes[0].id.clone());
+        assert_eq!(
+            cache.select(p, "sing-box", now + SITE_TTL).unwrap().0,
+            "192.0.2.1"
+        );
+        assert_eq!(cache.sites(0), [0; SITE_COUNT]);
+        assert!(cache.select(p, "sing-box", now + EXIT_TTL).is_none());
+        cache.remember_exit(now + EXIT_TTL, "192.0.2.2", "US");
+        p.nodes[0].link.push_str("#changed");
+        assert!(cache.select(p, "sing-box", now + EXIT_TTL).is_none());
+        assert!(!serde_json::to_string(p).unwrap().contains("192.0.2."));
+    }
+    #[test]
     fn loopback_exit_checks_only_skip_unused_ports() {
         let service = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
         let addr = service.local_addr().unwrap();
@@ -429,7 +577,7 @@ mod tests {
         let mut a = fixture();
         assert_eq!(a.exit_indices(), [0, 2, 3]);
         let job = Job::NodeExits(a.p.nodes().cloned().collect(), Box::new(a.p.session()));
-        assert_eq!(job.kernels(), [true; 3]);
+        assert_eq!(job.kernels(), [true; crate::engine::Engine::ALL.len()]);
         for (filter, index) in [(1, 0), (2, 2), (3, 3)] {
             a.p.node_filter = filter;
             assert_eq!(a.exit_indices(), [index]);

@@ -20,6 +20,26 @@ use windows_sys::Win32::{
     System::{Pipes::CreatePipe, Threading::*},
 };
 
+/// One deadline covers validation, startup and probing of a candidate.
+#[derive(Clone, Copy, Default)]
+pub(crate) struct LaunchLimit<'a> {
+    pub stop: Option<&'a AtomicBool>,
+    pub until: Option<Instant>,
+}
+impl LaunchLimit<'_> {
+    pub fn remaining(self, max: Duration) -> Duration {
+        self.until.map_or(max, |t| {
+            t.saturating_duration_since(Instant::now()).min(max)
+        })
+    }
+
+    pub fn stopped(self) -> bool {
+        self.stop.is_some_and(|s| s.load(Ordering::Acquire))
+            || self
+                .until
+                .is_some_and(|deadline| Instant::now() >= deadline)
+    }
+}
 struct Attributes(Vec<usize>);
 impl Attributes {
     fn new() -> io::Result<Self> {
@@ -54,8 +74,6 @@ pub(crate) struct KernelProcess {
     pid: u32,
 }
 impl KernelProcess {
-    /// The only arguments are fixed switches selected below. Configuration
-    /// (including node metadata) never appears in argv or a temporary file.
     pub fn start(
         engine: crate::engine::Engine,
         check: bool,
@@ -64,20 +82,63 @@ impl KernelProcess {
         stop: Option<&AtomicBool>,
         output: Option<File>,
     ) -> io::Result<Self> {
+        Self::start_limited(
+            engine,
+            check,
+            bridge,
+            cfg,
+            LaunchLimit { stop, until: None },
+            output,
+        )
+    }
+    /// The only arguments are fixed switches selected below. Configuration
+    /// (including node metadata) never appears in argv or a temporary file.
+    pub fn start_limited(
+        engine: crate::engine::Engine,
+        check: bool,
+        bridge: bool,
+        cfg: &serde_json::Value,
+        limit: LaunchLimit<'_>,
+        output: Option<File>,
+    ) -> io::Result<Self> {
+        Self::launch(
+            &crate::core::binary(engine.file()),
+            Self::arguments(engine, check),
+            bridge,
+            cfg,
+            limit,
+            output,
+        )
+    }
+    /// A pending update can only be checked. It never listens or takes over routes.
+    pub(crate) fn check_staged(
+        engine: crate::engine::Engine,
+        exe: &Path,
+        cfg: &serde_json::Value,
+        limit: LaunchLimit<'_>,
+    ) -> io::Result<Self> {
+        Self::launch(exe, Self::arguments(engine, true), false, cfg, limit, None)
+    }
+    fn arguments(engine: crate::engine::Engine, check: bool) -> &'static str {
         use crate::engine::Engine;
-        let exe = crate::core::binary(engine.file());
-        let cwd = exe.parent().unwrap();
-        let suffix = match (engine, check) {
+        match (engine, check) {
             (Engine::Xray, true) => "run -test -config stdin:",
             (Engine::Xray, false) => "run -config stdin:",
             (Engine::SingBox, true) => "check -c stdin",
             (Engine::SingBox, false) => "run -c stdin",
-            // The working directory is the runtime directory.
-            (Engine::Mihomo, true) => "-t -f - -d .",
-            (Engine::Mihomo, false) => "-f - -d .",
-        };
+        }
+    }
+    fn launch(
+        exe: &Path,
+        suffix: &str,
+        bridge: bool,
+        cfg: &serde_json::Value,
+        limit: LaunchLimit<'_>,
+        output: Option<File>,
+    ) -> io::Result<Self> {
+        let cwd = exe.parent().ok_or(io::ErrorKind::InvalidInput)?;
         let bytes = serde_json::to_vec(cfg)?;
-        if stop.is_some_and(|flag| flag.load(Ordering::Acquire)) {
+        if limit.stopped() {
             return Err(io::ErrorKind::Interrupted.into());
         }
         let output = match output {
@@ -91,7 +152,7 @@ impl KernelProcess {
             }
             (OwnedHandle::from_raw_handle(r), File::from_raw_handle(w))
         };
-        let mut child = Self::create(&exe, cwd, suffix, bridge, reader, output)?;
+        let mut child = Self::create(exe, cwd, suffix, bridge, reader, output)?;
         // Keep the usual small configuration fast. A larger configuration
         // must stay cancellable even if an unhealthy kernel never reads it.
         if bytes.len() <= 4096 {
@@ -102,9 +163,7 @@ impl KernelProcess {
                     .spawn_scoped(scope, move || writer.write_all(&bytes))?;
                 let start = Instant::now();
                 while !task.is_finished() {
-                    if stop.is_some_and(|s| s.load(Ordering::Acquire))
-                        || start.elapsed() >= Duration::from_secs(6)
-                    {
+                    if limit.stopped() || start.elapsed() >= Duration::from_secs(6) {
                         child.kill()?;
                         break;
                     }

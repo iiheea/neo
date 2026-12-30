@@ -1,6 +1,14 @@
-//! On-demand, cancellable official kernel downloads. No network work at startup.
+//! On-demand kernel transfers and atomic replacement. Independent version
+//! checks only run after a healthy session, or on an explicit user request.
+#[path = "kernel_paths.rs"]
+mod paths;
+#[path = "kernel_preflight.rs"]
+pub(crate) mod preflight;
+#[path = "kernel_updates.rs"]
+mod updates;
 use crate::{app::RainApp, engine::Engine, glass::*};
 use egui::{Context, Rect, Ui};
+use paths::{Access, Plan};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{
@@ -17,35 +25,55 @@ use std::{
     thread::JoinHandle,
     time::{Duration, Instant},
 };
+pub(crate) use updates::{Center, Preferences};
 
 const MAX_ARCHIVE: u64 = 128 * 1024 * 1024;
 const MAX_EXE: u64 = 256 * 1024 * 1024;
 #[derive(Clone, Debug)]
-pub enum State {
+pub(crate) enum State {
     Preparing,
+    Via(Access),
+    Limited(usize, u64),
+    Fallback(String),
+    Found(Manifest),
     Downloading(u64, u64),
     Verifying,
+    Installing,
+    Checked,
+    Listed(String),
+    Cached(Manifest),
     Installed(String),
     Current(String),
     Paused,
     Failed(String),
     Cancelled,
 }
-pub struct Download {
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Purpose {
+    Check { automatic: bool },
+    Fetch,
+    Install,
+}
+
+pub(crate) struct Download {
     pub engine: Engine,
     pub state: State,
     pub running: bool,
+    purpose: Purpose,
     cache: PathBuf,
+    known: Option<Manifest>,
+    access: Option<Access>,
+    fallback: Option<String>,
+    retry: [u64; 2],
     command: Arc<AtomicU8>,
+    halt: Arc<std::sync::atomic::AtomicBool>,
     receiver: Receiver<State>,
     thread: Option<JoinHandle<()>>,
 }
 impl Drop for Download {
     fn drop(&mut self) {
-        // Closing the window/process is a pause, not an explicit discard.
-        let _ = self
-            .command
-            .compare_exchange(0, 1, Ordering::AcqRel, Ordering::Acquire);
+        // Only an explicit discard clears a checkpoint.
+        self.pause();
         if let Some(thread) = self.thread.take() {
             let _ = thread.join();
         }
@@ -58,43 +86,69 @@ impl Download {
             engine: Engine::Xray,
             running: matches!(
                 state,
-                State::Preparing | State::Downloading(..) | State::Verifying
+                State::Preparing | State::Downloading(..) | State::Verifying | State::Installing
             ),
+            purpose: if matches!(state, State::Installing) {
+                Purpose::Install
+            } else {
+                Purpose::Fetch
+            },
             state,
+            known: None,
+            access: None,
+            fallback: None,
+            retry: [0; 2],
             cache: PathBuf::new(),
             command: Arc::new(AtomicU8::new(0)),
+            halt: Arc::new(std::sync::atomic::AtomicBool::new(false)),
             receiver: mpsc::channel().1,
             thread: None,
         }
     }
-    pub fn start(
+    fn start(
         engine: Engine,
         cache: PathBuf,
         target: PathBuf,
         ctx: Context,
-        proxy: Option<u16>,
+        purpose: Purpose,
+        plan: Plan,
+        trusted: Option<Manifest>,
     ) -> Self {
         let (tx, receiver) = mpsc::channel();
         let command = Arc::new(AtomicU8::new(0));
+        let halt = Arc::new(std::sync::atomic::AtomicBool::new(false));
         let stop = command.clone();
+        let cancel = halt.clone();
         let work = cache.clone();
         let thread = std::thread::spawn(move || {
-            let result = install(engine, &work, &target, &stop, &tx, &ctx, proxy);
-            // Replacement is a commit point. A cancel arriving after that point
-            // must not claim the completed install was cancelled.
-            let state = match result {
-                Ok(state) => state,
-                Err(e) => match stop.load(Ordering::Acquire) {
-                    1 => State::Paused,
-                    2 => State::Cancelled,
-                    _ => State::Failed(e),
-                },
+            let result = {
+                let mut job = paths::Session {
+                    engine,
+                    plan,
+                    temporary: None,
+                    command: &stop,
+                    halt: &cancel,
+                    tx: &tx,
+                    ctx: &ctx,
+                };
+                run(&mut job, purpose, &work, &target, trusted)
             };
-            if matches!(
-                state,
-                State::Cancelled | State::Installed(_) | State::Current(_)
-            ) {
-                let _ = fs::remove_dir_all(&work);
+            // The borrowed process and its reservation are gone before the
+            // main thread sees Cached, including self-updates.
+            let state = match (result, stop.load(Ordering::Acquire)) {
+                (Ok(v @ (State::Installed(_) | State::Current(_))), _) => v,
+                (_, 2) => State::Cancelled,
+                (_, 1) => State::Paused,
+                (Ok(v), _) => v,
+                (Err(e), _) => State::Failed(e),
+            };
+            if !matches!(purpose, Purpose::Check { .. })
+                && matches!(
+                    state,
+                    State::Cancelled | State::Installed(_) | State::Current(_)
+                )
+            {
+                clear_cache(&work);
             }
             let _ = tx.send(state);
             ctx.request_repaint();
@@ -102,36 +156,84 @@ impl Download {
         Self {
             engine,
             cache,
-            state: State::Preparing,
+            state: match purpose {
+                Purpose::Install => State::Installing,
+                _ => State::Preparing,
+            },
             running: true,
+            purpose,
+            known: None,
+            access: None,
+            fallback: None,
+            retry: [0; 2],
             command,
+            halt,
             receiver,
             thread: Some(thread),
         }
     }
+    pub(crate) fn installing(&self) -> bool {
+        self.running && self.purpose == Purpose::Install
+    }
     pub fn pause(&self) {
-        self.command.store(1, Ordering::Release);
+        let _ = self
+            .command
+            .compare_exchange(0, 1, Ordering::AcqRel, Ordering::Acquire);
+        self.halt.store(true, Ordering::Release);
     }
     pub fn cancel(&self) {
         self.command.store(2, Ordering::Release);
+        self.halt.store(true, Ordering::Release);
     }
     pub fn poll(&mut self) -> Option<State> {
-        let mut terminal = None;
-        while let Ok(state) = self.receiver.try_recv() {
-            if !matches!(
-                state,
-                State::Preparing | State::Downloading(..) | State::Verifying
-            ) {
-                self.running = false;
-                terminal = Some(state.clone());
-            }
-            self.state = state;
+        if !self.running {
+            return None;
         }
-        terminal
+        loop {
+            let state = match self.receiver.try_recv() {
+                Ok(v) => v,
+                Err(mpsc::TryRecvError::Disconnected) if self.thread.is_some() => {
+                    State::Failed("更新任务中断，请重试".into())
+                }
+                Err(_) => return None,
+            };
+            match state {
+                State::Via(access) => self.access = Some(access),
+                State::Fallback(reason) => self.fallback = Some(reason),
+                State::Limited(i, until) => self.retry[i] = until,
+                State::Found(m) => self.known = Some(m),
+                State::Preparing
+                | State::Downloading(..)
+                | State::Verifying
+                | State::Installing => self.state = state,
+                terminal => {
+                    self.running = false;
+                    self.state = terminal.clone();
+                    return Some(terminal);
+                }
+            }
+        }
     }
 }
-#[derive(Serialize, Deserialize, PartialEq, Debug)]
-struct Manifest {
+fn clear_cache(cache: &Path) {
+    // Never recursively remove a directory supplied by the profile path.
+    if cache.as_os_str().is_empty() {
+        return;
+    }
+    for name in [
+        "manifest.json",
+        "release.json",
+        "archive.zip.part",
+        "archive.zip.slice",
+        "archive.zip.curl-error",
+        "release.curl-error",
+    ] {
+        let _ = fs::remove_file(cache.join(name));
+    }
+    let _ = fs::remove_dir(cache);
+}
+#[derive(Clone, Serialize, Deserialize, PartialEq, Debug)]
+pub(crate) struct Manifest {
     version: String,
     url: String,
     #[serde(default)]
@@ -193,6 +295,11 @@ pub(crate) fn transfer(
 ) -> Result<(), String> {
     stopped(stop)?;
     let mut command = curl();
+    if resume && max > 4 * 1024 * 1024 {
+        // Do not strand a multi-megabyte update for half an hour on an
+        // unusable link. Keep its actual offset for the other official path.
+        command.args(["--speed-limit", "4096", "--speed-time", "18"]);
+    }
     if url.starts_with("https://api.github.com/repos/") && url.contains("/releases/assets/") {
         command.args(["--header", "Accept: application/octet-stream"]);
     }
@@ -227,13 +334,11 @@ pub(crate) fn transfer(
     if resume {
         command.args(["--continue-at", "-"]);
     }
-    let errors = file.with_extension("curl-error");
-    let stderr = fs::File::create(&errors).map_err(|_| "无法创建下载日志")?;
     let mut child = command
         .arg(url)
         .stdin(Stdio::null())
         .stdout(Stdio::null())
-        .stderr(stderr)
+        .stderr(Stdio::null())
         .spawn()
         .map_err(|_| "系统下载组件不可用")?;
     crate::win32::track_child(&mut child)?;
@@ -262,16 +367,21 @@ pub(crate) fn transfer(
             Ok(Some(status)) if resume && status.code() == Some(33) => {
                 // A server that does not support Range cannot append to the
                 // partial file. Restart cleanly; keep resumable errors intact.
-                let _ = fs::remove_file(&errors);
                 return transfer(url, file, false, max, stop, proxy, progress);
             }
             Ok(Some(status)) => {
-                let detail = fs::read_to_string(&errors).unwrap_or_default();
-                break Err(format!(
-                    "下载失败（{}）：{}",
-                    status.code().unwrap_or(-1),
-                    detail.chars().take(300).collect::<String>()
-                ));
+                let code = status.code().unwrap_or(-1);
+                let why = match code {
+                    6 => "域名解析失败",
+                    7 => "连接失败",
+                    18 => "传输中断",
+                    22 => "下载源拒绝请求",
+                    28 => "超时或速度过低",
+                    35 | 60 => "安全连接失败",
+                    63 => "文件过大",
+                    _ => "传输失败",
+                };
+                break Err(format!("{why}（{code}）"));
             }
             Err(_) => {
                 let _ = child.kill();
@@ -281,7 +391,6 @@ pub(crate) fn transfer(
             _ => std::thread::sleep(Duration::from_millis(40)),
         }
     };
-    let _ = fs::remove_file(errors);
     result
 }
 // Read only the final response's status and range, ignoring any proxy CONNECT
@@ -428,30 +537,9 @@ fn ranged_asset(
     let _ = fs::remove_file(part);
     result
 }
-fn manifest(
-    engine: Engine,
-    cache: &Path,
-    stop: &AtomicU8,
-    proxy: Option<u16>,
-) -> Result<Manifest, String> {
+fn checkpoint(cache: &Path, m: &Manifest) -> Result<(), String> {
+    fs::create_dir_all(cache).map_err(|_| "下载缓存不可写")?;
     let file = cache.join("manifest.json");
-    let release = cache.join("release.json");
-    transfer(
-        &format!(
-            "https://api.github.com/repos/{}/releases/latest",
-            engine.repo()
-        ),
-        &release,
-        false,
-        4 * 1024 * 1024,
-        stop,
-        proxy,
-        |_| {},
-    )?;
-    let value: serde_json::Value =
-        serde_json::from_slice(&fs::read(&release).map_err(|_| "无法读取版本信息")?)
-            .map_err(|_| "版本信息无效")?;
-    let m = release_manifest(engine, &value)?;
     // The local checkpoint only identifies the partial body. Never treat it
     // as release authority: always check the current official metadata first.
     let previous = fs::read(&file)
@@ -469,6 +557,18 @@ fn manifest(
         serde_json::to_vec(&m).map_err(|_| "版本信息保存失败")?,
     )
     .map_err(|_| "无法保存断点信息")?;
+    Ok(())
+}
+
+#[cfg(test)]
+fn manifest(
+    engine: Engine,
+    cache: &Path,
+    stop: &AtomicU8,
+    proxy: Option<u16>,
+) -> Result<Manifest, String> {
+    let m = paths::read_release(engine, proxy, stop).map_err(|e| e.text)?;
+    checkpoint(cache, &m)?;
     Ok(m)
 }
 fn asset_name(engine: Engine, tag: &str) -> String {
@@ -484,10 +584,6 @@ fn asset_name(engine: Engine, tag: &str) -> String {
         Engine::SingBox => format!(
             "sing-box-{}-windows-{arch}.zip",
             tag.trim_start_matches('v')
-        ),
-        Engine::Mihomo => format!(
-            "mihomo-windows-{arch}-{}{tag}.zip",
-            if arm { "" } else { "compatible-" }
         ),
     }
 }
@@ -546,7 +642,6 @@ pub(crate) fn parse_version(engine: Engine, output: &str) -> Option<String> {
     }
     match engine {
         Engine::SingBox if parts.next()? != "version" => return None,
-        Engine::Mihomo if parts.next()? != "Meta" => return None,
         _ => {}
     }
     let raw = parts.next()?;
@@ -557,11 +652,7 @@ pub(crate) fn parse_version(engine: Engine, output: &str) -> Option<String> {
 fn binary_version(engine: Engine, path: &Path, stop: &AtomicU8) -> Result<String, String> {
     stopped(stop)?;
     let mut child = Command::new(path)
-        .arg(if engine == Engine::Mihomo {
-            "-v"
-        } else {
-            "version"
-        })
+        .arg("version")
         .creation_flags(0x08000000)
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
@@ -609,9 +700,14 @@ type Stamp = Option<(u64, std::time::SystemTime)>;
 #[derive(Default)]
 pub(crate) struct Inventory {
     next_check: Option<Instant>,
-    stamps: [Stamp; 3],
-    versions: [Option<String>; 3],
-    reading: Option<JoinHandle<([Stamp; 3], [Option<String>; 3])>>,
+    stamps: [Stamp; Engine::ALL.len()],
+    versions: [Option<String>; Engine::ALL.len()],
+    reading: Option<
+        JoinHandle<(
+            [Stamp; Engine::ALL.len()],
+            [Option<String>; Engine::ALL.len()],
+        )>,
+    >,
 }
 impl Inventory {
     pub(crate) fn refresh(&mut self, ctx: &Context) {
@@ -650,6 +746,7 @@ impl Inventory {
                 let i = engine.id();
                 if stamps[i] != old[i] {
                     versions[i] = stamps[i].map(|_| {
+                        let _hold = Running::reserve(engine);
                         binary_version(
                             engine,
                             &crate::core::binary(engine.file()),
@@ -670,7 +767,8 @@ impl Inventory {
 // A backup probe can pick a different binary while a download is in flight.
 // Close the gap between validation, launch and publication with a guard that
 // travels with the actual process, including after a switch.
-static IN_USE: std::sync::Mutex<[usize; 3]> = std::sync::Mutex::new([0; 3]);
+static IN_USE: std::sync::Mutex<[usize; Engine::ALL.len()]> =
+    std::sync::Mutex::new([0; Engine::ALL.len()]);
 // These tests intentionally exercise opposite sides of the process-wide
 // Xray use guard. Do not let the loopback test lock the rotation fixture.
 #[cfg(test)]
@@ -687,22 +785,71 @@ impl Drop for Running {
         IN_USE.lock().unwrap()[self.0.id()] -= 1;
     }
 }
-fn publish(engine: Engine, staging: &Path, target: &Path) -> Result<(), String> {
-    let count = IN_USE.lock().unwrap();
-    if count[engine.id()] != 0 {
-        return Err("内核正在使用，已保留原版本".into());
+fn in_use(engine: Engine) -> bool {
+    IN_USE.lock().unwrap()[engine.id()] != 0
+}
+fn publish(
+    engine: Engine,
+    staging: &Path,
+    target: &Path,
+    stop: &AtomicU8,
+    candidate: &str,
+    previous: Option<&str>,
+) -> Result<(), String> {
+    use windows_sys::Win32::Foundation::{
+        ERROR_ACCESS_DENIED, ERROR_LOCK_VIOLATION, ERROR_SHARING_VIOLATION, ERROR_USER_MAPPED_FILE,
+    };
+    // A reader may still have the old Windows image open. Keep the backup,
+    // never unlink the destination, and never sleep with the launch lock held.
+    let mut delays = [180, 500, 1350].into_iter();
+    loop {
+        stopped(stop)?;
+        verify(staging, candidate, stop).map_err(|_| "待安装文件校验失败，请重新更新")?;
+        if let Some(digest) = previous {
+            verify(target, digest, stop).map_err(|_| "原内核已变化或无法读取，请重新检查")?;
+        } else if target.try_exists().map_err(|_| "无法确认内核文件状态")? {
+            return Err("已有其他版本，请重新检查".into());
+        }
+        let result = {
+            let count = IN_USE.lock().unwrap();
+            stopped(stop)?;
+            if count[engine.id()] != 0 {
+                return Err("内核正在使用，已保留原版本".into());
+            }
+            fs::rename(staging, target)
+        };
+        let Err(error) = result else { return Ok(()) };
+        if !matches!(
+            error.raw_os_error().map(|e| e as u32),
+            Some(
+                ERROR_ACCESS_DENIED
+                    | ERROR_SHARING_VIOLATION
+                    | ERROR_LOCK_VIOLATION
+                    | ERROR_USER_MAPPED_FILE
+            )
+        ) {
+            return Err(format!("无法安装内核：{error}"));
+        }
+        let Some(delay) = delays.next() else {
+            return Err("文件占用或无权限，处理后点继续".into());
+        };
+        let until = Instant::now() + Duration::from_millis(delay);
+        while let Some(left) = until.checked_duration_since(Instant::now()) {
+            stopped(stop)?;
+            std::thread::sleep(left.min(Duration::from_millis(40)));
+        }
     }
-    fs::rename(staging, target).map_err(|e| format!("无法安装内核：{e}"))
 }
 fn commit_binary(
     engine: Engine,
     target: &Path,
     staging: &Path,
     stop: &AtomicU8,
+    candidate: &str,
 ) -> Result<(), String> {
     stopped(stop)?;
-    if !target.exists() {
-        return publish(engine, staging, target);
+    if !target.try_exists().map_err(|_| "无法确认内核文件状态")? {
+        return publish(engine, staging, target, stop, candidate, None);
     }
     let backup = target.parent().ok_or("内核目录无效")?.join("backups");
     fs::create_dir_all(&backup).map_err(|_| "无法创建内核备份目录")?;
@@ -735,9 +882,9 @@ fn commit_binary(
         drop(previous);
         output.sync_all().map_err(|_| "写入内核备份失败")?;
         drop(output);
-        verify(&old, &format!("{:x}", hash.finalize()), stop)?;
-        stopped(stop)?;
-        publish(engine, staging, target)
+        let digest = format!("{:x}", hash.finalize());
+        verify(&old, &digest, stop)?;
+        publish(engine, staging, target, stop, candidate, Some(&digest))
     })();
     if let Err(e) = result {
         let _ = fs::remove_file(old);
@@ -783,12 +930,12 @@ pub fn verify(file: &Path, expected: &str, stop: &AtomicU8) -> Result<(), String
         Err("SHA256 校验失败，旧内核已保留".into())
     }
 }
-pub fn extract(
+fn extract(
     archive: &Path,
     staging: &Path,
     engine: Engine,
     stop: &AtomicU8,
-) -> Result<(), String> {
+) -> Result<String, String> {
     let file = fs::File::open(archive).map_err(|_| "压缩包不可用")?;
     let mut zip = zip::ZipArchive::new(file).map_err(|_| "压缩包无效")?;
     let expected = format!("{}.exe", engine.file());
@@ -800,11 +947,6 @@ pub fn extract(
             .rsplit('/')
             .next()
             .is_some_and(|name| name.eq_ignore_ascii_case(&expected))
-            || engine == Engine::Mihomo
-                && name
-                    .rsplit('/')
-                    .next()
-                    .is_some_and(|n| n.starts_with("mihomo-") && n.ends_with(".exe"))
         {
             if found.replace(i).is_some() {
                 return Err("压缩包存在重复内核".into());
@@ -817,9 +959,10 @@ pub fn extract(
     if entry.size() == 0 || entry.size() > MAX_EXE {
         return Err("内核文件大小无效".into());
     }
-    let mut out = fs::File::create(staging).map_err(|_| "安装目录不可写")?;
+    let mut out = fs::File::create_new(staging).map_err(|_| "安装目录不可写或暂存文件已存在")?;
     let mut bytes = [0u8; 65536];
     let mut total = 0u64;
+    let mut hash = Sha256::new();
     loop {
         stopped(stop)?;
         let n = entry.read(&mut bytes).map_err(|_| "内核解压失败")?;
@@ -831,6 +974,7 @@ pub fn extract(
             return Err("内核文件过大".into());
         }
         out.write_all(&bytes[..n]).map_err(|_| "内核写入失败")?;
+        hash.update(&bytes[..n]);
     }
     out.sync_all().map_err(|_| "内核写入失败")?;
     drop(out);
@@ -840,21 +984,117 @@ pub fn extract(
     if magic != *b"MZ" {
         return Err("内核不是 Windows 可执行文件".into());
     }
-    Ok(())
+    Ok(format!("{:x}", hash.finalize()))
 }
-fn install(
+fn installed(
+    engine: Engine,
+    target: &Path,
+    m: &Manifest,
+    stop: &AtomicU8,
+) -> Result<Option<String>, String> {
+    stopped(stop)?;
+    let wanted = crate::update::version(&m.version).ok_or("内核版本号无效")?;
+    if target.is_file() {
+        let _hold = Running::reserve(engine);
+        if let Ok(v) = binary_version(engine, target, stop)
+            && crate::update::version(&v).is_some_and(|local| local >= wanted)
+        {
+            return Ok(Some(v));
+        }
+    }
+    stopped(stop)?;
+    Ok(None)
+}
+fn verified(cache: &Path, m: &Manifest, stop: &AtomicU8) -> Result<PathBuf, String> {
+    let archive = cache.join("archive.zip.part");
+    if fs::metadata(&archive).map_or(0, |f| f.len()) != m.size {
+        return Err("下载未完成，可继续重试".into());
+    }
+    if let Err(e) = verify(&archive, &m.sha256, stop) {
+        if stopped(stop).is_ok() {
+            let _ = fs::remove_file(&archive);
+        }
+        return Err(e);
+    }
+    Ok(archive)
+}
+fn run(
+    job: &mut paths::Session<'_>,
+    purpose: Purpose,
+    cache: &Path,
+    target: &Path,
+    trusted: Option<Manifest>,
+) -> Result<State, String> {
+    let engine = job.engine;
+    if purpose == Purpose::Install {
+        let m = trusted.ok_or("请重新获取官方版本信息")?;
+        return install_cached(engine, cache, target, job.command, &m);
+    }
+    if matches!(purpose, Purpose::Check { automatic: true }) {
+        return job.version().map(State::Listed);
+    }
+    let m = match trusted {
+        Some(m) => m,
+        None => {
+            let m = job.check()?;
+            job.emit(State::Found(m.clone()));
+            m
+        }
+    };
+    if matches!(purpose, Purpose::Check { .. }) {
+        return Ok(State::Checked);
+    }
+    if let Some(v) = installed(engine, target, &m, job.command)? {
+        return Ok(State::Current(v));
+    }
+    checkpoint(cache, &m)?;
+    job.archive(cache, &m)?;
+    job.emit(State::Verifying);
+    verified(cache, &m, job.command)?;
+    Ok(State::Cached(m))
+}
+
+// Only authenticated metadata from this process reaches this point.
+// Revalidate after any wait, including a switch or an idle TUN teardown.
+fn install_cached(
     engine: Engine,
     cache: &Path,
     target: &Path,
     stop: &AtomicU8,
-    tx: &Sender<State>,
-    ctx: &Context,
-    proxy: Option<u16>,
+    m: &Manifest,
 ) -> Result<State, String> {
-    fs::create_dir_all(cache).map_err(|_| "下载缓存不可写")?;
-    let m = manifest(engine, cache, stop, proxy)?;
-    install_release(engine, cache, target, stop, tx, ctx, proxy, m)
+    if let Some(v) = installed(engine, target, m, stop)? {
+        return Ok(State::Current(v));
+    }
+    let wanted = crate::update::version(&m.version).ok_or("内核版本号无效")?;
+    let archive = verified(cache, m, stop)?;
+    let parent = target.parent().ok_or("安装目录无效")?;
+    fs::create_dir_all(parent).map_err(|_| "安装目录不可写")?;
+    let target = parent
+        .canonicalize()
+        .map_err(|_| "安装目录不可用")?
+        .join(target.file_name().ok_or("内核文件名无效")?);
+    let nonce = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_nanos();
+    let staging = target.with_extension(format!("{}.{nonce}.new.exe", std::process::id()));
+    let result = (|| {
+        let candidate = extract(&archive, &staging, engine, stop)?;
+        stopped(stop)?;
+        let actual = binary_version(engine, &staging, stop)?;
+        if crate::update::version(&actual) != Some(wanted) {
+            return Err("新内核版本与发布信息不符，已保留旧内核".into());
+        }
+        preflight::check(engine, &staging, stop)?;
+        commit_binary(engine, &target, &staging, stop, &candidate)?;
+        Ok(State::Installed(actual))
+    })();
+    let _ = fs::remove_file(staging);
+    result
 }
+
+#[cfg(test)]
 fn install_release(
     engine: Engine,
     cache: &Path,
@@ -865,290 +1105,45 @@ fn install_release(
     proxy: Option<u16>,
     m: Manifest,
 ) -> Result<State, String> {
-    let wanted = crate::update::version(&m.version).ok_or("内核版本号无效")?;
-    if target.is_file()
-        && let Ok(v) = binary_version(engine, target, stop)
-        && crate::update::version(&v).is_some_and(|local| local >= wanted)
-    {
-        return Ok(State::Current(v));
-    }
-    stopped(stop)?;
-    let archive = cache.join("archive.zip.part");
-    if fs::metadata(&archive).is_ok_and(|f| f.len() > m.size) {
-        fs::remove_file(&archive).map_err(|_| "无法重置下载缓存")?;
-    }
-    if !fs::metadata(&archive).is_ok_and(|f| f.len() == m.size) {
-        let progress = |n| {
-            let _ = tx.send(State::Downloading(n, m.size));
-            ctx.request_repaint();
-        };
-        // Both official endpoints refer to the same asset and digest. A
-        // short read can continue from its actual offset on the other one.
-        let mut outcome = if let Some(api) = &m.asset {
-            ranged_asset(api, &archive, m.size, stop, proxy, progress)
-        } else {
-            transfer(&m.url, &archive, true, m.size, stop, proxy, progress)
-        };
-        if outcome.is_err() && m.asset.is_some() && stopped(stop).is_ok() {
-            let bytes = fs::metadata(&archive).map_or(0, |f| f.len());
-            if bytes < m.size {
-                outcome = transfer(&m.url, &archive, true, m.size, stop, proxy, progress);
-            }
-        }
-        outcome?;
-    }
-    if fs::metadata(&archive).map_or(0, |f| f.len()) != m.size {
-        return Err("下载未完成，可继续重试".into());
-    }
-    let _ = tx.send(State::Verifying);
-    ctx.request_repaint();
-    if let Err(e) = verify(&archive, &m.sha256, stop) {
-        if stop.load(Ordering::Acquire) == 0 {
-            let _ = fs::remove_file(&archive);
-        }
-        return Err(e);
-    }
-    let parent = target.parent().ok_or("安装目录无效")?;
-    fs::create_dir_all(parent).map_err(|_| "安装目录不可写")?;
-    let staging = target.with_extension("new.exe");
-    let result = (|| {
-        extract(&archive, &staging, engine, stop)?;
-        stopped(stop)?;
-        let actual = binary_version(engine, &staging, stop)?;
-        if crate::update::version(&actual) != Some(wanted) {
-            return Err("新内核版本与发布信息不符，已保留旧内核".into());
-        }
-        commit_binary(engine, target, &staging, stop)?;
-        Ok(State::Installed(actual))
-    })();
-    let _ = fs::remove_file(staging);
-    result
-}
-
-impl RainApp {
-    pub(crate) fn updating(&self, engine: Engine) -> bool {
-        self.download
-            .as_ref()
-            .is_some_and(|d| d.running && d.engine == engine)
-    }
-
-    pub(crate) fn updating_route(&self, engine: Engine) -> bool {
-        self.updating(engine) || (self.p.tun && self.updating(Engine::SingBox))
-    }
-
-    pub fn kernel_busy(&self, engine: Engine) -> bool {
-        self.stopping.is_some()
-            || self.switching.is_some()
-            || self.job.as_ref().is_some_and(|j| j.kernels[engine.id()])
-            || self.core.as_ref().is_some_and(|c| {
-                c.name == engine.file()
-                    || c.relay.as_ref().is_some_and(|r| r.busy(engine.file()))
-                    || engine == Engine::SingBox
-                        && (self.p.tun || self.network.as_ref().is_some_and(|n| n.active.tun))
-            })
-    }
-    pub fn request_kernel(&mut self, ctx: &Context, engine: Engine) {
-        if self.download.as_ref().is_some_and(|d| d.running) {
-            self.notice("已有内核下载进行中", true);
-            return;
-        }
-        if self.kernel_busy(engine) || self.launching.is_some() {
-            self.notice("内核正在使用，请稍后更新", true);
-            return;
-        }
-        let cache = self
-            .path
-            .parent()
-            .unwrap_or(Path::new("."))
-            .join("downloads")
-            .join(engine.file());
-        if self
-            .after_download
-            .as_ref()
-            .is_some_and(|(_, expected)| *expected != engine)
-        {
-            self.after_download = None;
-        }
-        if self
-            .pending_engine
-            .as_ref()
-            .is_some_and(|w| w.expected != engine)
-        {
-            self.pending_engine = None;
-        }
-        self.download = Some(Download::start(
-            engine,
-            cache,
-            crate::core::binary(engine.file()),
-            ctx.clone(),
-            self.core.as_ref().map(|c| c.http),
-        ));
-    }
-    pub fn poll_download(&mut self, ctx: &Context) {
-        let outcome = self.download.as_mut().and_then(Download::poll);
-        if let Some(state) = outcome {
-            let engine = self.download.as_ref().unwrap().engine;
-            match state {
-                State::Current(version) => {
-                    self.installed_hint = None;
-                    self.inventory.next_check = None;
-                    self.notice(&format!("{} {version} 无需更新", engine.label()), false);
-                    self.download = None;
-                    self.after_download = None;
-                    self.resume_switch(engine, ctx);
-                }
-                State::Installed(version) => {
-                    self.installed_hint = None;
-                    self.inventory.next_check = None;
-                    self.log(1, format!("{} {version} 已安装", engine.label()));
-                    self.notice(&format!("{} {version} 已安装", engine.label()), false);
-                    self.download = None;
-                    self.resume_switch(engine, ctx);
-                    if let Some((id, expected)) = self.after_download.take()
-                        && expected == engine
-                        && self.p.current().is_some_and(|n| {
-                            n.id == id && Engine::selected(&self.p, n).ok() == Some(engine)
-                        })
-                        && self.core.is_none()
-                        && self.launching.is_none()
-                        && self.stopping.is_none()
-                    {
-                        self.start_connection(ctx);
-                    }
-                }
-                State::Failed(error) => {
-                    self.pending_engine = None;
-                    self.after_download = None;
-                    self.notice(&format!("{} 下载失败，可重试", engine.label()), true);
-                    self.log(3, format!("{} 内核下载：{error}", engine.label()));
-                }
-                State::Paused => {
-                    self.log(1, format!("{} 下载已暂停", engine.label()));
-                }
-                State::Cancelled => {
-                    self.pending_engine = None;
-                    self.after_download = None;
-                    self.download = None;
-                }
-                _ => {}
-            }
-        }
-        if self.download.as_ref().is_some_and(|d| d.running) {
-            ctx.request_repaint_after(Duration::from_millis(250));
-        }
-    }
-    /// Display only. Launch and download still check the current executable.
-    pub(crate) fn installed_engines(&mut self) -> [bool; 3] {
-        if let Some((when, values)) = self.installed_hint {
-            if (0. ..1.).contains(&(self.tick - when)) {
-                return values;
-            }
-        }
-        let values = Engine::ALL.map(|e| crate::core::binary(e.file()).is_file());
-        self.installed_hint = Some((self.tick, values));
-        values
-    }
-    pub fn kernel_control(
-        &mut self,
-        ui: &mut Ui,
-        g: &Glass,
-        r: Rect,
-        engine: Engine,
-        installed: bool,
-    ) {
-        let busy = self.download.as_ref().is_some_and(|d| d.running);
-        let active = self.kernel_busy(engine);
-        // The grid has already reserved this cell. A scope here would
-        // advance the parent's cursor again for every kernel.
-        let id = ("kernel-download", engine.id());
-        let mut button = ui.new_child(egui::UiBuilder::new().id_salt(id).max_rect(r));
-        if busy || active || self.launching.is_some() {
-            button.disable();
-        }
-        if g.button(
-            &button,
-            id,
-            r,
-            if installed {
-                "检查更新"
-            } else {
-                "下载内核"
-            },
-            false,
-        ) {
-            self.request_kernel(ui.ctx(), engine);
-        }
-    }
-    pub fn kernel_progress(&mut self, ui: &mut Ui, g: &Glass) {
-        let Some(d) = self.download.as_ref() else {
-            return;
-        };
-        let engine = d.engine;
-        let running = d.running;
-        let text = match &d.state {
-            State::Preparing => "读取官方版本…".into(),
-            State::Downloading(n, total) => format!(
-                "{} / {}",
-                crate::model::bytes(*n),
-                crate::model::bytes(*total)
-            ),
-            State::Verifying => "校验并安装…".into(),
-            State::Paused => "已暂停".into(),
-            State::Failed(_) => "更新失败".into(),
-            _ => String::new(),
-        };
-        let line = row(ui, 48.);
-        g.text(
-            ui,
-            at(line, 0., 0., line.width() - 175., 48.),
-            format!("{}  {text}", engine.label()),
-            13.,
-        );
-        if g.button(
-            ui,
-            "kernel-resume",
-            right(line, 83., 7., 78., 34.),
-            if running {
-                "暂停"
-            } else if matches!(d.state, State::Failed(_)) {
-                "重试"
-            } else {
-                "继续"
-            },
-            false,
-        ) {
-            if running {
-                self.download.as_ref().unwrap().pause();
-                self.pending_engine = None;
-                self.after_download = None;
-            } else {
-                self.request_kernel(ui.ctx(), engine);
-            }
-        }
-        if g.button(
-            ui,
-            "kernel-cancel",
-            right(line, 0., 7., 72., 34.),
-            "取消",
-            false,
-        ) {
-            if running {
-                self.download.as_ref().unwrap().cancel();
-                self.pending_engine = None;
-                self.after_download = None;
-            } else {
-                let cache = self.download.take().unwrap().cache.clone();
-                let _ = fs::remove_dir_all(cache);
-                self.pending_engine = None;
-                self.after_download = None;
-            }
-        }
+    let halt = std::sync::atomic::AtomicBool::new(false);
+    let plan = Plan {
+        active: proxy,
+        system: proxy.is_none(),
+        ..Plan::empty()
+    };
+    let mut job = paths::Session {
+        engine,
+        plan,
+        command: stop,
+        halt: &halt,
+        temporary: None,
+        tx,
+        ctx,
+    };
+    match run(&mut job, Purpose::Fetch, cache, target, Some(m))? {
+        State::Cached(m) => install_cached(engine, cache, target, stop, &m),
+        state => Ok(state),
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn interrupted_update_releases_the_busy_state() {
+        let mut d = Download::for_layout(State::Preparing);
+        let (tx, rx) = mpsc::channel();
+        d.receiver = rx;
+        d.thread = Some(std::thread::spawn(move || {
+            tx.send(State::Downloading(8, 100)).unwrap();
+        }));
+        while !d.thread.as_ref().unwrap().is_finished() {
+            std::thread::yield_now();
+        }
+        assert!(matches!(d.poll(), Some(State::Failed(_))));
+        assert!(!d.running && d.poll().is_none());
+    }
+
     #[test]
     fn range_pause_resume_after_a_real_partial_response() {
         use std::net::TcpListener;
@@ -1229,6 +1224,77 @@ mod tests {
         }
     }
     #[test]
+    fn replacement_recovers_from_a_brief_reader_and_rechecks_changes() {
+        use std::os::windows::fs::OpenOptionsExt;
+        let _fixture = XRAY_FIXTURE.lock().unwrap();
+        let dir = directory("reader");
+        let target = dir.join("xray.exe");
+        let staging = dir.join("xray.new.exe");
+        let digest = format!("{:x}", Sha256::digest([2]));
+        for scenario in ["released", "changed", "staged", "cancelled", "in_use"] {
+            fs::write(&target, [1]).unwrap();
+            fs::write(&staging, [2]).unwrap();
+            let stop = AtomicU8::new(0);
+            let reader = fs::OpenOptions::new()
+                .read(true)
+                .share_mode(3)
+                .open(&target)
+                .unwrap();
+            let start = Instant::now();
+            std::thread::scope(|scope| {
+                let install =
+                    scope.spawn(|| commit_binary(Engine::Xray, &target, &staging, &stop, &digest));
+                while !dir.join("backups").is_dir()
+                    || fs::read_dir(dir.join("backups")).unwrap().next().is_none()
+                {
+                    assert!(!install.is_finished() && start.elapsed() < Duration::from_secs(5));
+                    std::thread::sleep(Duration::from_millis(5));
+                }
+                std::thread::sleep(Duration::from_millis(75));
+                assert!(!install.is_finished());
+                let mut in_use = None;
+                match scenario {
+                    "released" => {}
+                    "changed" => fs::write(&target, [3]).unwrap(),
+                    "staged" => fs::write(&staging, [4]).unwrap(),
+                    "cancelled" => stop.store(2, Ordering::Release),
+                    "in_use" => in_use = Some(Running::reserve(Engine::Xray)),
+                    _ => unreachable!(),
+                }
+                drop(reader);
+                let result = install.join().unwrap();
+                assert_eq!(
+                    result.is_ok(),
+                    scenario == "released",
+                    "{scenario} {result:?}"
+                );
+                drop(in_use);
+            });
+            let expected = match scenario {
+                "released" => 2,
+                "changed" => 3,
+                _ => 1,
+            };
+            assert_eq!(fs::read(&target).unwrap(), [expected]);
+            assert_eq!(staging.is_file(), scenario != "released");
+            let saved: Vec<_> = fs::read_dir(dir.join("backups"))
+                .unwrap()
+                .map(|f| f.unwrap().path())
+                .collect();
+            assert_eq!(saved.len(), usize::from(scenario == "released"));
+            for path in saved {
+                assert_eq!(fs::read(&path).unwrap(), [1]);
+                fs::remove_file(path).unwrap();
+            }
+        }
+        let stop = AtomicU8::new(0);
+        fs::write(&staging, [2]).unwrap();
+        assert!(publish(Engine::Xray, &staging, &target, &stop, &digest, None).is_err());
+        assert_eq!(fs::read(&target).unwrap(), [1]);
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
     fn locked_kernel_and_backup_rotation() {
         let _fixture = super::XRAY_FIXTURE.lock().unwrap();
         use std::os::windows::fs::OpenOptionsExt;
@@ -1243,13 +1309,16 @@ mod tests {
             .share_mode(1)
             .open(&target)
             .unwrap();
-        assert!(commit_binary(Engine::Xray, &target, &staging, &stop).is_err());
+        let digest = |byte: u8| format!("{:x}", Sha256::digest([byte]));
+        let start = Instant::now();
+        let err = commit_binary(Engine::Xray, &target, &staging, &stop, &digest(1)).unwrap_err();
+        assert!(err.contains("点继续") && start.elapsed() >= Duration::from_secs(2));
         assert_eq!(fs::read(&target).unwrap(), [0]);
         drop(lock);
         assert_eq!(fs::read_dir(dir.join("backups")).unwrap().count(), 0);
         for i in 1..=8 {
             fs::write(&staging, [i]).unwrap();
-            commit_binary(Engine::Xray, &target, &staging, &stop).unwrap();
+            commit_binary(Engine::Xray, &target, &staging, &stop, &digest(i)).unwrap();
             assert_eq!(fs::read(&target).unwrap(), [i]);
         }
         let mut saved = fs::read_dir(dir.join("backups"))
@@ -1273,11 +1342,6 @@ mod tests {
                 Engine::SingBox,
                 "sing-box version 1.14.3\nEnvironment: go1.26.4 windows/amd64",
                 "1.14.3",
-            ),
-            (
-                Engine::Mihomo,
-                "Mihomo Meta v1.19.35 windows amd64 with go1.26.12",
-                "1.19.35",
             ),
         ] {
             assert_eq!(parse_version(engine, line).as_deref(), Some(version));
@@ -1316,7 +1380,7 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "Downloads the three official Windows kernels to an isolated temporary directory"]
+    #[ignore = "Downloads both official Windows kernels to an isolated temporary directory"]
     fn official_update_cycle() {
         let root = directory("official-cycle");
         let ctx = Context::default();
@@ -1571,7 +1635,7 @@ mod tests {
         let f = fs::File::create(&archive).unwrap();
         let mut writer = zip::ZipWriter::new(f);
         writer
-            .start_file("../../mihomo-test.exe", SimpleFileOptions::default())
+            .start_file("../../sing-box.exe", SimpleFileOptions::default())
             .unwrap();
         writer.write_all(b"MZ-invalid-executable").unwrap();
         writer.finish().unwrap();
@@ -1579,18 +1643,18 @@ mod tests {
         let m = Manifest {
             version: "v1.18.2".into(),
             asset: None,
-            url: "https://github.com/MetaCubeX/mihomo/releases/download/test/archive.zip".into(),
+            url: "https://github.com/SagerNet/sing-box/releases/download/test/archive.zip".into(),
             size: bytes.len() as u64,
             sha256: format!("{:x}", Sha256::digest(&bytes)),
         };
         fs::write(cache.join("manifest.json"), serde_json::to_vec(&m).unwrap()).unwrap();
-        let target = dir.join("mihomo.exe");
+        let target = dir.join("sing-box.exe");
         fs::write(&target, b"old-working-kernel").unwrap();
         let (tx, _rx) = mpsc::channel();
         let stop = AtomicU8::new(0);
         assert!(
             install_release(
-                Engine::Mihomo,
+                Engine::SingBox,
                 &cache,
                 &target,
                 &stop,
@@ -1603,7 +1667,7 @@ mod tests {
         );
         assert_eq!(fs::read(&target).unwrap(), b"old-working-kernel");
         assert!(!target.with_extension("new.exe").exists());
-        assert!(!dir.parent().unwrap().join("mihomo-test.exe").exists());
+        assert!(!dir.parent().unwrap().join("sing-box.exe").exists());
         fs::remove_dir_all(dir).unwrap();
     }
 }

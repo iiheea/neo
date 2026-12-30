@@ -46,7 +46,9 @@ fn socks(mut c: TcpStream, cmd: u8) -> io::Result<(TcpStream, SocketAddr)> {
     let mut ack = [0; 2];
     c.read_exact(&mut ack)?;
     assert_eq!(ack, [5, 0]);
-    let mut req = [5, cmd, 0, 1, 127, 0, 0, 1, 0x21, 0x35];
+    // The fake SOCKS server answers this documentation address locally.
+    // A loopback destination would test the LAN bypass instead of handoff.
+    let mut req = [5, cmd, 0, 1, 192, 0, 2, 14, 0x21, 0x35];
     if cmd == 3 {
         req[4..].fill(0)
     }
@@ -64,7 +66,7 @@ fn connect(p: u16, socks5: bool) -> io::Result<TcpStream> {
     if socks5 {
         return socks(s, 1).map(|(s, _)| s);
     }
-    s.write_all(b"CONNECT 127.0.0.1:8501 HTTP/1.1\r\nHost: 127.0.0.1:8501\r\n\r\n")?;
+    s.write_all(b"CONNECT 192.0.2.14:8501 HTTP/1.1\r\nHost: 192.0.2.14:8501\r\n\r\n")?;
     let h = header(&mut s)?;
     if !h.starts_with(b"HTTP/1.1 200") && !h.starts_with(b"HTTP/1.0 200") {
         return Err(io::ErrorKind::ConnectionRefused.into());
@@ -139,7 +141,7 @@ impl Fixture {
                         };
                         let mut target=vec![0;len+2];
                         s.read_exact(&mut target)?;
-                        if req[1]==1 && target==[127,0,0,1,0x21,0x36] {
+                        if req[1]==1 && target==[192,0,2,14,0x21,0x36] {
                             s.write_all(&[5,0,0,1,127,0,0,1,0,1])?;
                             let h=header(&mut s)?;
                             assert!(String::from_utf8_lossy(&h).contains("/replacement"));
@@ -200,14 +202,14 @@ fn datagram(p: u16) -> io::Result<u8> {
     let (_control, addr) = socks(stream(p)?, 3)?;
     let udp = UdpSocket::bind("127.0.0.1:0")?;
     udp.set_read_timeout(Some(Duration::from_secs(2)))?;
-    udp.send_to(&[0, 0, 0, 1, 127, 0, 0, 1, 0x21, 0x35, 21, 22, 0], addr)?;
+    udp.send_to(&[0, 0, 0, 1, 192, 0, 2, 14, 0x21, 0x35, 21, 22, 0], addr)?;
     let mut buf = [0u8; 2000];
     let (n, _) = udp.recv_from(&mut buf)?;
     assert!(n >= 13 && buf[n - 3..n - 1] == [21, 22]);
     Ok(buf[n - 1])
 }
 #[test]
-#[ignore = "isolated HTTP, SOCKS and UDP cross-kernel handoff; needs three runtime binaries"]
+#[ignore = "isolated HTTP, SOCKS and UDP cross-kernel handoff; needs both runtime binaries"]
 fn live_handoff() {
     let a = Fixture::new(0x21);
     let b = Fixture::new(0x63);
@@ -239,6 +241,7 @@ fn live_handoff() {
         start.elapsed().as_millis(),
         c.name
     );
+    assert_eq!(c.name, Engine::Xray.file());
     let mut persistent = connect(http, false).unwrap();
     assert_eq!(send(&mut persistent, 0).unwrap(), 0x21);
     assert_eq!(datagram(socks).unwrap(), 0x21);
@@ -277,18 +280,11 @@ fn live_handoff() {
             });
         }
         let mut current = 0;
-        for (i, engine) in [
-            Engine::Xray,
-            Engine::SingBox,
-            Engine::SingBox,
-            Engine::Mihomo,
-            Engine::Mihomo,
-            Engine::Xray,
-        ]
-        .into_iter()
-        .cycle()
-        .take(12)
-        .enumerate()
+        for (i, engine) in [Engine::Xray, Engine::SingBox, Engine::SingBox, Engine::Xray]
+            .into_iter()
+            .cycle()
+            .take(12)
+            .enumerate()
         {
             let next = 1 - current;
             let mark = [0x21, 0x63];
@@ -307,6 +303,13 @@ fn live_handoff() {
             let t = Instant::now();
             c.activate(candidate).unwrap();
             let commit = t.elapsed();
+            assert!(
+                c.relay
+                    .as_ref()
+                    .unwrap()
+                    .old_connections(Engine::Xray.file())
+                    >= 1
+            );
             assert_eq!((c.http, c.socks), (http, socks));
             assert_eq!(
                 send(&mut connect(socks, true).unwrap(), i).unwrap(),
@@ -363,7 +366,7 @@ fn live_handoff() {
 }
 
 #[test]
-#[ignore = "three real local engines, controlled loopback upstream only"]
+#[ignore = "both real local engines, controlled loopback upstream only"]
 fn subscription_replacement_keeps_established_stream() {
     use crate::{app::RainApp, model::Subscription};
     let source = Fixture::new(0x21);
@@ -384,7 +387,7 @@ fn subscription_replacement_keeps_established_stream() {
         p.subs.push(Subscription {
             id: "first".into(),
             name: "fixture".into(),
-            url: "http://127.0.0.1:8502/replacement".into(),
+            url: "http://192.0.2.14:8502/replacement".into(),
             enabled: true,
             updated: 0,
             attempted: 0,

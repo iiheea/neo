@@ -168,9 +168,18 @@ fn measured_profile() {
             println!("node={i} exit_unavailable");
         }
         if !compared {
-            let work = Worker::start(Job::Services(port), egui::Context::default());
+            let work = Worker::start(
+                Job::Services {
+                    port,
+                    pending: [true; SITES.len()],
+                    stagger: false,
+                },
+                egui::Context::default(),
+            );
             let mut seen = BTreeSet::new();
-            while let Ok(Event::Site(i, ms)) = work.receiver.recv_timeout(Duration::from_secs(15)) {
+            while let Ok(Event::Site(i, ms, _)) =
+                work.receiver.recv_timeout(Duration::from_secs(15))
+            {
                 println!("service={} outcome={}", SITES[i].0, service_label(ms));
                 assert!(seen.insert(i));
             }
@@ -413,7 +422,7 @@ fn batch_exit_and_service_switch() {
         std::thread::sleep(Duration::from_millis(10));
     };
 
-    let ready = |a: &mut RainApp| {
+    let ready = |a: &mut RainApp, cached: bool| {
         a.connect_ctx(&ctx);
         while !a.network.as_ref().is_some_and(|n| n.healthy) {
             pump(a);
@@ -426,10 +435,19 @@ fn batch_exit_and_service_switch() {
             elapsed_hms(a.core.as_ref().unwrap().start.elapsed().as_secs()),
             "00:00:00"
         );
-        assert!(a.service_job.is_some() && a.exit_job.is_some() && a.job.is_none());
+        assert_eq!(a.exit_job.is_none(), cached);
+        assert_eq!(a.exit.is_some(), cached);
+        assert!(a.job.is_none());
+        if !cached {
+            assert_eq!(
+                a.service_job.as_ref().unwrap().total,
+                crate::model::OVERVIEW_SITES
+            );
+        }
     };
     let finish = |a: &mut RainApp, label: &str| {
         let t = Instant::now();
+        a.show_services(&ctx);
         while a.service_job.is_some() || a.exit_job.is_some() {
             pump(a);
             assert!(t.elapsed() < Duration::from_secs(48));
@@ -442,6 +460,7 @@ fn batch_exit_and_service_switch() {
             t.elapsed().as_millis()
         );
         assert_eq!(received, 12);
+        a.dialog = None;
         assert!(ok > 0 && a.exit.is_some());
         for (index, &ms) in a.sites.iter().enumerate().filter(|(_, ms)| **ms < 0) {
             let (name, url) = SITES[index];
@@ -463,7 +482,7 @@ fn batch_exit_and_service_switch() {
             );
         }
     };
-    ready(&mut app);
+    ready(&mut app, false);
     let initial = app.core.as_ref().unwrap().start;
     let initial_pid = app.core.as_ref().unwrap().child.id();
     // Start while automatic discovery and service checks are still active.
@@ -506,7 +525,8 @@ fn batch_exit_and_service_switch() {
         }
         assert!(a.p.selected.as_ref() == Some(&id));
         assert_eq!(a.core.as_ref().unwrap().start, initial);
-        assert!(a.service_job.is_some() && a.exit_job.is_some());
+        assert_eq!(a.exit_job.is_some(), id != selected);
+        assert_eq!(a.exit.is_some(), id == selected);
         println!(
             "switch_ms={} preserved_runtime=true",
             t.elapsed().as_millis()
@@ -515,15 +535,15 @@ fn batch_exit_and_service_switch() {
     switch(&mut app, other);
     finish(&mut app, "switched");
     switch(&mut app, selected.clone());
-    let stale = app.service_job.as_ref().unwrap().cancel.clone();
+    let stale = app.service_job.as_ref().map(|w| w.cancel.clone());
     app.disconnect();
-    assert!(stale.load(Ordering::Acquire));
+    assert!(stale.is_none_or(|flag| flag.load(Ordering::Acquire)));
     assert!(app.exit_job.is_none() && app.service_job.is_none());
     while app.stopping.is_some() {
         pump(&mut app);
     }
     assert!(app.sites == [0; 12] && app.exit.is_none());
-    ready(&mut app);
+    ready(&mut app, true);
     assert_ne!(initial, app.core.as_ref().unwrap().start);
     finish(&mut app, "reconnected");
     eframe::App::on_exit(&mut app);

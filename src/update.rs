@@ -245,22 +245,29 @@ impl RainApp {
 #[cfg(test)]
 #[test]
 fn pinned_release() {
+    let current = env!("CARGO_PKG_VERSION");
+    let [major, minor, patch] = version(current).unwrap();
+    let next = format!("{major}.{minor}.{}", patch + 1);
+    let name = format!("Rain-setup-{next}.exe");
     let mut j = serde_json::json!({
-        "draft":false, "prerelease":false, "tag_name":"v0.3.3",
+        "draft":false, "prerelease":false, "tag_name":format!("v{next}"),
         "assets":[{
-            "name":"Rain-setup-0.3.3.exe", "size":4096,
+            "name":name, "size":4096,
             "digest":format!("sha256:{}", "a".repeat(64)),
-            "browser_download_url":"https://github.com/iiheea/neo/releases/download/v0.3.3/Rain-setup-0.3.3.exe"
+            "browser_download_url":format!("https://github.com/iiheea/neo/releases/download/v{next}/{name}")
         }]
     });
-    assert!(release(&j).unwrap().is_some());
+    assert_eq!(release(&j).unwrap().unwrap().version, next);
+    j["tag_name"] = format!("v{current}").into();
+    assert!(release(&j).unwrap().is_none());
+    j["tag_name"] = format!("v{next}").into();
     j["assets"][0]["browser_download_url"] =
-        "https://github.com/other/neo/releases/download/v0.3.3/Rain-setup-0.3.3.exe".into();
+        format!("https://github.com/other/neo/releases/download/v{next}/{name}").into();
     assert!(release(&j).is_err());
     j["assets"][0]["browser_download_url"] = "https://example.org/Rain.exe".into();
     assert!(release(&j).is_err());
     j["tag_name"] = "v0.3.1".into();
     assert!(release(&j).unwrap().is_none());
-    j["tag_name"] = "v0.3.3-beta".into();
+    j["tag_name"] = format!("v{next}-beta").into();
     assert!(release(&j).is_err());
 }

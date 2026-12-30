@@ -5,6 +5,8 @@ use crate::{
 use serde::{Deserialize, Serialize};
 use std::{fs, io, path::Path};
 
+pub const SUBSCRIPTION_HISTORY: usize = 50;
+
 #[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq, Eq)]
 pub enum Background {
     #[default]
@@ -103,10 +105,16 @@ pub struct Profile {
     pub http: u16,
     pub dns: String,
     pub bypass_china: bool,
+    pub(crate) route_overrides: crate::routing::Overrides,
+    #[serde(skip)]
+    pub(crate) bridge_port: Option<u16>,
+    #[serde(skip)]
+    pub(crate) active_rules: Option<(bool, crate::routing::Overrides)>,
     pub system_proxy: bool,
     pub tun: bool,
     pub close_to_tray: bool,
     pub restart_kernel: bool,
+    pub(crate) kernel_updates: crate::kernels::Preferences,
     pub repair_proxy: bool,
     pub tcp_only: bool,
     pub interval: u16,
@@ -115,6 +123,8 @@ pub struct Profile {
     pub daily: Vec<(u64, u64)>,
     pub engines: [usize; LEGACY.len()],
     pub extra_engines: std::collections::BTreeMap<String, usize>,
+    #[serde(default)]
+    pub sing_box_defaults: bool,
 }
 impl Default for Profile {
     fn default() -> Self {
@@ -133,18 +143,23 @@ impl Default for Profile {
             http: 10809,
             dns: "223.5.5.5".into(),
             bypass_china: true,
+            route_overrides: Default::default(),
+            bridge_port: None,
+            active_rules: None,
             system_proxy: false,
             tun: false,
             close_to_tray: false,
             restart_kernel: false,
+            kernel_updates: Default::default(),
             repair_proxy: false,
             tcp_only: false,
             interval: 12,
             automatic: false,
             records: vec![],
             daily: vec![],
-            engines: [0, 0, 0, 1, 0],
+            engines: [Engine::SingBox.id(); LEGACY.len()],
             extra_engines: Default::default(),
+            sing_box_defaults: true,
         }
     }
 }
@@ -157,13 +172,24 @@ pub(crate) struct NodeGroupSummary<'a> {
 }
 
 impl Profile {
+    pub(crate) fn routing(&self) -> (bool, &crate::routing::Overrides) {
+        self.active_rules.as_ref().map_or(
+            (self.bypass_china, &self.route_overrides),
+            |(enabled, list)| (*enabled, list),
+        )
+    }
+    pub(crate) fn rules_pending(&self) -> bool {
+        self.routing() != (self.bypass_china, &self.route_overrides)
+    }
     pub fn session(&self) -> Self {
+        let (china, rules) = self.routing();
         Self {
             http: self.http,
             socks: self.socks,
             dns: self.dns.clone(),
             route: self.route,
-            bypass_china: self.bypass_china,
+            bypass_china: china,
+            route_overrides: rules.clone(),
             engines: self.engines,
             extra_engines: self.extra_engines.clone(),
             tcp_only: self.tcp_only,
@@ -180,10 +206,8 @@ impl Profile {
             .map(|i| self.engines[i])
             .or_else(|| self.extra_engines.get(protocol).copied());
         id.and_then(|id| Engine::ALL.get(id).copied())
-            .unwrap_or_else(|| match protocol {
-                "Hysteria2" | "TUIC" | "AnyTLS" => Engine::SingBox,
-                _ => Engine::Xray,
-            })
+            .filter(|engine| engine.supports(protocol))
+            .unwrap_or(Engine::SingBox)
     }
     pub fn choose_engine(&mut self, protocol: &str, engine: Engine) -> bool {
         if !PROTOCOLS.contains(&protocol) || !engine.supports(protocol) {
@@ -215,9 +239,17 @@ impl Profile {
             return Err(io::ErrorKind::InvalidData.into());
         }
         p.interval = p.interval.clamp(1, 720);
-        for (i, engine) in p.engines.iter_mut().enumerate() {
-            if *engine > 2 {
-                *engine = if i == 3 { 1 } else { 0 };
+        // Native defaults, or the all-Xray preset written by the 0.3.1
+        // importer. Once saved, explicit choices survive the next launch.
+        if !p.sing_box_defaults
+            && (p.engines == [0, 0, 0, 1, 0] || (p.engines == [0; 5] && p.extra_engines.is_empty()))
+        {
+            p.engines.fill(Engine::SingBox.id());
+        }
+        p.sing_box_defaults = true;
+        for engine in &mut p.engines {
+            if *engine >= Engine::ALL.len() {
+                *engine = Engine::SingBox.id();
             }
         }
         p.extra_engines.retain(|name, id| {
@@ -225,7 +257,7 @@ impl Profile {
                 && (!PROTOCOLS.contains(&name.as_str())
                     || Engine::ALL.get(*id).is_some_and(|e| e.supports(name)))
         });
-        p.records.truncate(2000);
+        p.records.truncate(SUBSCRIPTION_HISTORY);
         for node in &mut p.nodes {
             node.restore_endpoint();
         }
@@ -341,6 +373,7 @@ impl Profile {
             .unwrap_or_default()
     }
     pub fn normalize(&mut self) {
+        crate::routing::normalize(&mut self.route_overrides);
         if self.session_only.as_ref().is_some_and(|n| {
             self.selected.as_ref() != Some(&n.id)
                 || !self.visible(n)
@@ -543,6 +576,7 @@ pub fn bytes(b: u64) -> String {
     }
 }
 pub const ROUTES: [&str; 3] = ["规则分流", "全局代理", "全部直连"];
+pub const OVERVIEW_SITES: usize = 4;
 pub const SITES: [(&str, &str); 12] = [
     ("Google", "https://www.google.com/generate_204"),
     ("YouTube", "https://www.youtube.com/"),
@@ -551,7 +585,7 @@ pub const SITES: [(&str, &str); 12] = [
     ("Microsoft", "https://www.microsoft.com/"),
     ("Apple", "https://www.apple.com/library/test/success.html"),
     ("维基百科", "https://www.wikipedia.org/"),
-    ("Steam", "https://store.steampowered.com/"),
+    ("Steam 商店", "https://store.steampowered.com/"),
     ("百度", "https://www.baidu.com/"),
     ("哔哩哔哩", "https://www.bilibili.com/"),
     ("腾讯", "https://www.qq.com/"),

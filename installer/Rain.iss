@@ -4,9 +4,9 @@
 [Setup]
 AppId={{D4660AB3-A63E-4615-8359-C12702AC7588}
 AppName=Rain
-AppVersion=0.3.2
-AppVerName=Rain 0.3.2
-VersionInfoVersion=0.3.2.0
+AppVersion=0.3.3
+AppVerName=Rain 0.3.3
+VersionInfoVersion=0.3.3.0
 VersionInfoDescription=Rain Setup
 VersionInfoProductName=Rain
 DefaultDirName={localappdata}\Programs\Rain
@@ -19,8 +19,8 @@ DisableProgramGroupPage=yes
 DisableDirPage=no
 UsePreviousAppDir=yes
 UninstallDisplayIcon={app}\Rain.exe
-OutputBaseFilename=Rain-setup-0.3.2
-OutputDir=..\output\Rain-0.3.2
+OutputBaseFilename=Rain-setup-0.3.3
+OutputDir=..\output\Rain-0.3.3
 SetupIconFile={#RainSource}\Rain.ico
 Compression=lzma2/fast
 SolidCompression=yes

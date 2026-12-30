@@ -188,6 +188,7 @@ impl State {
             reg,
         })
     }
+    #[cfg(test)]
     fn write(&self) -> Result<()> {
         self.write_changes(None)
     }
@@ -396,6 +397,96 @@ pub(crate) fn guest_external_restore(journal: &Path) {
     assert!(State::read().unwrap() == j.owned);
     j.original.write().unwrap();
 }
+// The active connection can have different settings from the LAN (e.g. a VPN).
+// This view is diagnostic only. Never overwrite it to force a match.
+#[derive(Clone, Copy, Default, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub(crate) enum Check {
+    #[default]
+    Confirmed,
+    Repaired,
+    Unavailable,
+    DifferentConnection,
+    Disabled,
+    AddressChanged,
+    PolicyChanged,
+}
+impl Check {
+    pub(crate) fn released(self) -> bool {
+        matches!(
+            self,
+            Self::Disabled | Self::AddressChanged | Self::PolicyChanged
+        )
+    }
+    pub(crate) fn uncertain(self) -> bool {
+        matches!(self, Self::Unavailable | Self::DifferentConnection)
+    }
+    pub(crate) fn message(self) -> &'static str {
+        match self {
+            Self::Confirmed => "系统代理已核实",
+            Self::Repaired => "系统代理开关已恢复，地址和自动配置未变",
+            Self::Unavailable => "系统代理读取失败，暂时无法确认接管",
+            Self::DifferentConnection => "当前网络与局域网代理设置不一致，部分应用可能直连",
+            Self::Disabled => "系统代理已关闭，Rain 已释放接管",
+            Self::AddressChanged => "代理地址已更改，已保留外部设置",
+            Self::PolicyChanged => "自动配置或例外列表有变化，已保留外部设置",
+        }
+    }
+}
+
+fn connection_matches(server: &str) -> Result<bool> {
+    use windows_sys::Win32::Networking::WinHttp::{
+        WINHTTP_CURRENT_USER_IE_PROXY_CONFIG, WinHttpGetIEProxyConfigForCurrentUser,
+    };
+    #[cfg(test)]
+    if tests::simulating() {
+        return Ok(true);
+    }
+    let expected = wide(server);
+    // SAFETY: WinHTTP fills this structure with separately GlobalAlloc'd
+    // null-terminated strings. Compare up to the terminator and release all three.
+    unsafe {
+        let mut cfg: WINHTTP_CURRENT_USER_IE_PROXY_CONFIG = std::mem::zeroed();
+        if WinHttpGetIEProxyConfigForCurrentUser(&mut cfg) == 0 {
+            return Err(io::Error::last_os_error());
+        }
+        let same = cfg.fAutoDetect == 0
+            && (cfg.lpszAutoConfigUrl.is_null() || *cfg.lpszAutoConfigUrl == 0)
+            && !cfg.lpszProxy.is_null()
+            && expected
+                .iter()
+                .enumerate()
+                .all(|(i, &unit)| *cfg.lpszProxy.add(i) == unit);
+        for ptr in [cfg.lpszAutoConfigUrl, cfg.lpszProxy, cfg.lpszProxyBypass] {
+            if !ptr.is_null() {
+                GlobalFree(ptr.cast());
+            }
+        }
+        Ok(same)
+    }
+}
+
+impl State {
+    fn difference(&self, owned: &Self) -> Check {
+        if self == owned {
+            return Check::Confirmed;
+        }
+        if self.values[0] != owned.values[0] || self.reg[1] != owned.reg[1] {
+            return Check::AddressChanged;
+        }
+        let switch = self.reg[0].as_ref().is_some_and(|(kind, bytes)| {
+            *kind == REG_DWORD && (bytes == &0u32.to_le_bytes() || bytes == &1u32.to_le_bytes())
+        });
+        if self.values[1..] != owned.values[1..]
+            || self.reg[2..] != owned.reg[2..]
+            || !matches!(self.flags, 1 | 3)
+            || !switch
+        {
+            return Check::PolicyChanged;
+        }
+        Check::Disabled
+    }
+}
+
 pub struct Lease {
     log: Journal,
     path: PathBuf,
@@ -413,7 +504,14 @@ impl Lease {
         check_cancel()?;
         let _lock = Lock::get()?;
         check_cancel()?;
-        fs::create_dir_all(path.parent().unwrap())?;
+        let dir = path.parent().ok_or(io::ErrorKind::InvalidInput)?;
+        fs::create_dir_all(dir)?;
+        // A packaged parent can virtualize new AppData directories to
+        // another volume. Keep the journal and staging file on one volume.
+        let resolved = dir
+            .canonicalize()?
+            .join(path.file_name().ok_or(io::ErrorKind::InvalidInput)?);
+        let path = resolved.as_path();
         let owner = exclusive(path)?;
         rollback(path)?;
         let log = Journal {
@@ -452,21 +550,26 @@ impl Lease {
             _owner: owner,
         })
     }
-    pub fn active(&self, repair: bool) -> Result<bool> {
+    pub(crate) fn inspect(&self, repair: bool) -> Result<Check> {
         let _lock = Lock::get()?;
         let now = State::read()?;
-        if now == self.log.owned {
-            return Ok(true);
-        }
-        if repair
-            && now.values == self.log.owned.values
-            && now.reg[1..] == self.log.owned.reg[1..]
-            && now.flags & !3 == 0
-        {
-            self.log.owned.write()?;
-            return Ok(true);
-        }
-        Ok(false)
+        let owned = &self.log.owned;
+        let change = now.difference(owned);
+        let status = match change {
+            Check::Confirmed => Check::Confirmed,
+            Check::Disabled if repair => {
+                // Re-read immediately before the write. An external change
+                // between inspection and repair must always win.
+                owned.write_changes(Some(&now))?;
+                Check::Repaired
+            }
+            other => return Ok(other),
+        };
+        Ok(if connection_matches(&owned.values[0])? {
+            status
+        } else {
+            Check::DifferentConnection
+        })
     }
     pub fn close(&self) -> Result<()> {
         let _lock = Lock::get()?;
@@ -488,6 +591,9 @@ mod tests {
     // journal, owner/EOF and recovery code stays on its normal path.
     thread_local! {
         static SIM: std::cell::RefCell<Option<PathBuf>> = const { std::cell::RefCell::new(None) };
+    }
+    pub(super) fn simulating() -> bool {
+        SIM.with_borrow(Option::is_some)
     }
     pub(super) fn simulated_read() -> Option<Result<State>> {
         SIM.with_borrow(|p| {
@@ -632,6 +738,67 @@ mod tests {
             owned: State::for_port(18892),
         }
     }
+    #[test]
+    fn only_a_disabled_owned_switch_can_be_repaired() {
+        let root = std::env::temp_dir().join(format!("rain-inspect-{}", std::process::id()));
+        fs::create_dir_all(&root).unwrap();
+        let path = root.join("system-proxy.json");
+        let view = root.join("views");
+        let observed = |v: &State| fs::write(&view, serde_json::to_vec(v).unwrap()).unwrap();
+        observed(&off());
+        SIM.set(Some(root.clone()));
+        let mine = State::for_port(18892);
+        let other = State::for_port(18999);
+        let l = Lease::enable(&path, 18892, &std::sync::atomic::AtomicBool::new(false)).unwrap();
+        for (lan, reg) in [(false, true), (true, false), (false, false)] {
+            let mut now = mine.clone();
+            if !lan {
+                now.flags = 1;
+            }
+            if !reg {
+                now.reg[0] = Some((REG_DWORD, 0u32.to_le_bytes().to_vec()));
+            }
+            observed(&now);
+            assert_eq!(l.inspect(false).unwrap(), Check::Disabled);
+            assert!(State::read().unwrap() == now);
+            assert_eq!(l.inspect(true).unwrap(), Check::Repaired);
+            assert!(State::read().unwrap() == mine);
+            assert_eq!(l.inspect(true).unwrap(), Check::Confirmed);
+        }
+        for i in 0..8 {
+            let mut now = mine.clone();
+            match i {
+                0 => now.reg[1] = other.reg[1].clone(),
+                1 => now.values[0] = other.values[0].clone(),
+                2 => now.flags |= PROXY_TYPE_AUTO_DETECT,
+                3 => now.values[2] = "https://config.invalid/proxy.pac".into(),
+                4 => now.reg[3] = None,
+                5 => now.reg[0] = None,
+                6 => now.reg[0] = Some((REG_DWORD, 7u32.to_le_bytes().to_vec())),
+                _ => now.values[1] = "example.invalid".into(),
+            }
+            observed(&now);
+            let result = l.inspect(true).unwrap();
+            assert_eq!(
+                result,
+                if i < 2 {
+                    Check::AddressChanged
+                } else {
+                    Check::PolicyChanged
+                }
+            );
+            assert!(result.released() && State::read().unwrap() == now);
+        }
+        fs::remove_file(&view).unwrap();
+        assert!(l.inspect(true).is_err() && path.exists());
+        observed(&other);
+        drop(l);
+        assert!(State::read().unwrap() == other && !path.exists());
+        SIM.set(None);
+        fs::remove_file(&view).unwrap();
+        fs::remove_dir(&root).unwrap();
+    }
+
     #[test]
     fn independent_windows_views_release_only_owned_addresses() {
         let j = sample();

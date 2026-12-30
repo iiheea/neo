@@ -63,8 +63,7 @@ def certificates():
 
 @contextmanager
 def core(engine, config, work):
-    args = {"xray": ["run", "-config", "stdin:"], "sing-box": ["run", "-c", "stdin"],
-            "mihomo": ["-d", str(work), "-f", "-"]}[engine]
+    args = {"xray": ["run", "-config", "stdin:"], "sing-box": ["run", "-c", "stdin"]}[engine]
     with tempfile.TemporaryFile() as log:
         proc = subprocess.Popen([RUNTIME / (engine+".exe"), *args], cwd=work, stdin=subprocess.PIPE,
                                 stdout=log, stderr=log, creationflags=subprocess.CREATE_NO_WINDOW)
@@ -184,7 +183,7 @@ def get(http, host, dest):
     return PAYLOAD in data
 
 
-def run(proto, dest, dns_port, ca, certificate, key):
+def run(proto, dest, dns_port, ca, certificate, key, *, silent=None):
     with ExitStack() as stack:
         def reserve(udp=False):
             sock = stack.enter_context(socket.socket(type=socket.SOCK_DGRAM if udp else socket.SOCK_STREAM))
@@ -204,6 +203,11 @@ def run(proto, dest, dns_port, ca, certificate, key):
         ports = [http, socks, reserve(), reserve()]
         port = reserve(proto in ("wireguard", "tuic", "hysteria2"))
         link, engine, cfg = wg(port,dest,dns_port) if proto=="wireguard" else tls_server(proto,port,certificate,key)
+        if silent is not None:
+            # Only the port advertised by mport reaches our fixture. The base
+            # address stays bound but silent so using it cannot pass this test.
+            pin = x509.load_pem_x509_certificate(certificate.encode()).fingerprint(hashes.SHA256()).hex()
+            link = link.replace(f":{port}?", f":{silent.getsockname()[1]}?") + f"&mport={port}&pinSHA256={pin}"
         print(json.dumps([link,ports]),flush=True)
         configs = json.loads(input())
     passed=0
@@ -211,24 +215,28 @@ def run(proto, dest, dns_port, ca, certificate, key):
         bound(server,port,proto in ('wireguard','tuic','hysteria2'))
         assert server.poll() is None, f"{proto} server rejected fixture"
         for name, config in configs.items():
-            if proto != "wireguard":
+            if silent is not None:
+                assert name == "xray"
+                tls = config["outbounds"][0]["streamSettings"]["tlsSettings"]
+                assert not tls["allowInsecure"] and tls["pinnedPeerCertSha256"] == pin
+            elif proto != "wireguard":
                 trust(name,config,ca,certificate)
             with core(name,config,tmp) as client:
                 for listen in ports:
                     bound(client,listen)
-                if name == 'mihomo':
-                    bound(client,ports[1],udp=True)
                 if proto=="wireguard":
+                    # An explicit /32 peer must work through the public entry.
+                    # Force the negative case through the peer, never onto the LAN.
                     assert get(http,"10.47.0.1",dest), f"{name} allowed target failed"
                     assert get(http,"rain.invalid",dest), f"{name} remote DNS resolution failed"
                     try:
-                        blocked=not get(http,"10.47.0.3",dest)
+                        blocked=not get(ports[2],"10.47.0.3",dest)
                     except OSError:
                         blocked=True
                     assert blocked, f"{name} allowed forbidden address"
-                    assert get(http,"10.47.0.1",dest), "peer died during negative test"
+                    assert get(ports[2],"10.47.0.1",dest), "peer died during negative test"
                 else:
-                    assert get(http,HOST,dest), f"{name} {proto} failed"
+                    assert get(ports[2],HOST,dest), f"{name} {proto} failed"
                 passed+=1
             print(proto, name, "transfer OK", file=sys.stderr, flush=True)
     return passed
@@ -243,7 +251,10 @@ if __name__ == "__main__":
         worker.start()
         try:
             total=sum(run(p,web.server_port,dns.server_address[1],*certs) for p in ("wireguard", "tuic", "http", "trojan", "hysteria2"))
-            assert total==14
+            assert total==9
+            with socket.socket(type=socket.SOCK_DGRAM) as silent:
+                silent.bind((HOST, 0))
+                assert run("hysteria2", web.server_port, 0, *certs, silent=silent) == 1
         finally:
             dns.shutdown()
             dns_worker.join()

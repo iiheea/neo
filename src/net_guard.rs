@@ -22,8 +22,15 @@ pub(crate) enum Action {
     Route(usize),
     Inspect(Option<bool>),
 }
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+pub(crate) struct Verification {
+    pub system: crate::proxy::Check,
+    pub tun_unverified: bool,
+}
 #[derive(Serialize, Deserialize)]
 struct Response {
+    #[serde(default)]
+    verification: Option<Verification>,
     private_mib: Option<f32>,
     system: bool,
     tun: bool,
@@ -32,14 +39,38 @@ struct Response {
 const PREFIX: &str = "RAIN-NET:";
 const LIMIT: u64 = 1024 * 1024;
 
+#[cfg(test)]
+#[test]
+fn largest_domain_list_fits_tunnel_request() {
+    let mut p = crate::model::Profile {
+        bypass_china: false,
+        bridge_port: Some(41235),
+        ..Default::default()
+    };
+    let label = "a".repeat(63);
+    for i in 0..crate::routing::MAX_OVERRIDES {
+        let name = format!("{i:061}.{label}.{label}.{label}");
+        assert_eq!(name.len(), 253);
+        p.route_overrides.insert(name, crate::routing::Path::Proxy);
+    }
+    crate::routing::normalize(&mut p.route_overrides);
+    assert_eq!(p.route_overrides.len(), crate::routing::MAX_OVERRIDES);
+    let n = crate::parser::parse_share_links("socks5://192.0.2.8:8443", None, "").remove(0);
+    let cfg = crate::tun::bridge_config(&p, &n, "xray", true).unwrap();
+    let request = serde_json::to_vec(&Action::Tunnel(Some(cfg))).unwrap();
+    assert!(request.len() as u64 + 1 < LIMIT);
+}
+
 pub(crate) struct Guard {
     pub private_mib: f32,
     reservation: Option<crate::kernels::Running>,
+    bridge_ports: Option<crate::relay::BridgePorts>,
     child: Child,
     replies: mpsc::Receiver<Response>,
     journal: std::path::PathBuf,
     closed: bool,
     pub modes: Modes,
+    pub verification: Option<Verification>,
 }
 impl Guard {
     pub fn launch(journal: &Path) -> Result<Self, String> {
@@ -98,19 +129,42 @@ impl Guard {
         Ok(Self {
             private_mib: 0.,
             reservation: None,
+            bridge_ports: None,
             child,
             replies,
             journal: journal.to_owned(),
             closed: false,
+            verification: None,
             modes: Modes::default(),
         })
+    }
+    pub fn open_tunnel(
+        &mut self,
+        config: serde_json::Value,
+        ports: Option<crate::relay::BridgePorts>,
+        stop: &AtomicBool,
+    ) -> Result<(), String> {
+        if self.modes.tun {
+            return Err("TUN 已启用".into());
+        }
+        let result = self.request(Action::Tunnel(Some(config)), stop);
+        if self.modes.tun {
+            self.bridge_ports = ports;
+        }
+        result
     }
     pub fn request(&mut self, action: Action, stop: &AtomicBool) -> Result<(), String> {
         if stop.load(Ordering::Acquire) {
             self.child.stdin.take();
             return Err("已取消".into());
         }
-        if matches!(action, Action::Tunnel(Some(_))) && self.reservation.is_none() {
+        let starting = matches!(action, Action::Tunnel(Some(_)));
+        let timeout = if starting {
+            crate::tun::START_TIMEOUT
+        } else {
+            Duration::from_secs(13)
+        };
+        if starting && self.reservation.is_none() {
             self.reservation = Some(crate::kernels::Running::reserve(
                 crate::engine::Engine::SingBox,
             ));
@@ -134,10 +188,14 @@ impl Guard {
             }
             match self.replies.recv_timeout(Duration::from_millis(20)) {
                 Ok(r) => {
+                    self.verification = r.verification;
                     if let Some(m) = r.private_mib {
                         self.private_mib = m;
                     }
                     if !r.tun {
+                        // Every reply reports actual ownership, including loss
+                        // during a proxy change or a background inspection.
+                        self.bridge_ports = None;
                         self.reservation = None;
                     }
                     self.modes = Modes {
@@ -146,8 +204,7 @@ impl Guard {
                     };
                     return r.error.map_or(Ok(()), Err);
                 }
-                Err(mpsc::RecvTimeoutError::Timeout)
-                    if start.elapsed() < Duration::from_secs(13) => {}
+                Err(mpsc::RecvTimeoutError::Timeout) if start.elapsed() < timeout => {}
                 _ => {
                     self.child.stdin.take();
                     return Err("网络管理任务无响应".into());
@@ -230,6 +287,7 @@ pub fn run(journal: &Path) -> bool {
             error = Some("TUN 桥接意外退出".into());
         }
         let sample = !matches!(op, Action::Inspect(None));
+        let mut verification = None;
         match op {
             Action::Proxy(Some(port)) if lease.is_none() => {
                 match Lease::enable(journal, port, &stop) {
@@ -255,20 +313,31 @@ pub fn run(journal: &Path) -> bool {
                 }
             }
             Action::Inspect(Some(repair)) => {
+                let mut status = Verification {
+                    tun_unverified: bridge.as_ref().is_some_and(|b| !b.routed()),
+                    ..Default::default()
+                };
                 if let Some(l) = &lease {
-                    match l.active(repair) {
-                        Ok(true) => {}
-                        Ok(false) => {
-                            lease = None;
-                            error = Some("Windows 代理已被更改".into());
-                        }
-                        Err(_) => error = Some("读取系统代理状态失败".into()),
+                    status.system = l
+                        .inspect(repair)
+                        .unwrap_or(crate::proxy::Check::Unavailable);
+                    if status.system.released() {
+                        let why = status.system.message();
+                        error = Some(if l.close().is_ok() {
+                            why.into()
+                        } else {
+                            format!("{why}，请检查系统设置和恢复记录")
+                        });
+                        lease = None;
+                        status.system = crate::proxy::Check::Confirmed;
                     }
                 }
+                verification = Some(status);
             }
             _ => {}
         }
         let response = Response {
+            verification,
             private_mib: if sample {
                 crate::win32::private_memory()
             } else {

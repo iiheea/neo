@@ -15,7 +15,7 @@ use url::Url;
 
 pub enum Event {
     Ping(String, i32, bool),
-    Site(usize, i32),
+    Site(usize, i32, Instant),
     Exit(String, Result<(String, String), String>),
     NodeExit(usize, Option<(String, String)>),
     Sub(String, Record, Result<crate::subscription::Update, String>),
@@ -23,15 +23,19 @@ pub enum Event {
 pub enum Job {
     Test(Vec<ProxyNode>, Box<Profile>),
     NodeExits(Vec<ProxyNode>, Box<Profile>),
-    Services(u16),
+    Services {
+        port: u16,
+        pending: [bool; SITES.len()],
+        stagger: bool,
+    },
     Refresh(Subscription, bool, Option<u16>),
     Exit(u16, String),
 }
 impl Job {
     // A config check can reject the preferred engine. Reserve every compatible
     // fallback for the lifetime of a real probe; TCP-only probes use none.
-    pub fn kernels(&self) -> [bool; 3] {
-        let mut used = [false; 3];
+    pub fn kernels(&self) -> [bool; crate::engine::Engine::ALL.len()] {
+        let mut used = [false; crate::engine::Engine::ALL.len()];
         let (nodes, profile) = match self {
             Job::Test(nodes, profile) if !profile.tcp_only => (nodes, profile),
             Job::NodeExits(nodes, profile) => (nodes, profile),
@@ -41,7 +45,7 @@ impl Job {
             for engine in crate::engine::Engine::ordered(profile, n) {
                 used[engine.id()] = true;
             }
-            if used == [true; 3] {
+            if used == [true; crate::engine::Engine::ALL.len()] {
                 break;
             }
         }
@@ -49,7 +53,7 @@ impl Job {
     }
 }
 pub struct Worker {
-    pub kernels: [bool; 3],
+    pub kernels: [bool; crate::engine::Engine::ALL.len()],
     pub receiver: Receiver<Event>,
     pub ping_indices: Option<std::collections::HashMap<String, usize>>,
     pub cancel: Arc<AtomicBool>,
@@ -69,7 +73,11 @@ impl Worker {
         let (total, kind, scope) = match &job {
             Job::Test(nodes, _) => (nodes.len(), "test", String::new()),
             Job::NodeExits(nodes, _) => (nodes.len(), "node-exits", String::new()),
-            Job::Services(_) => (SITES.len(), "service", String::new()),
+            Job::Services { pending, .. } => (
+                pending.iter().filter(|&&needed| needed).count(),
+                "service",
+                String::new(),
+            ),
             Job::Refresh(s, ..) => (1, "sub", s.id.clone()),
             Job::Exit(..) => (1, "exit", String::new()),
         };
@@ -122,16 +130,35 @@ impl Worker {
                         }
                     });
                 }
-                Job::Services(port) => {
-                    let pending = std::sync::Mutex::new(SITES.into_iter().enumerate());
+                Job::Services {
+                    port,
+                    pending,
+                    stagger,
+                } => {
+                    let pending = std::sync::Mutex::new(
+                        SITES.into_iter().enumerate().filter(|(i, _)| pending[*i]),
+                    );
                     std::thread::scope(|scope| {
-                        for _ in 0..3 {
-                            scope.spawn(|| {
+                        for lane in 0..total.min(2) {
+                            let pending = &pending;
+                            let stop = &stop;
+                            let send = &send;
+                            scope.spawn(move || {
+                                // Let TUN setup and the live IP request settle first.
+                                if stagger {
+                                    for _ in 0..(20 + lane * 8) {
+                                        if stop.load(Ordering::Acquire) {
+                                            return;
+                                        }
+                                        std::thread::sleep(Duration::from_millis(50));
+                                    }
+                                }
+                                let mut probe = crate::probes::ServiceProbe::new(port);
                                 while !stop.load(Ordering::Acquire) {
                                     let Some((i, (_, url))) = pending.lock().unwrap().next() else {
                                         break;
                                     };
-                                    send(Event::Site(i, crate::probes::service(url, port, &stop)));
+                                    send(Event::Site(i, probe.check(url, stop), Instant::now()));
                                 }
                             });
                         }
@@ -230,7 +257,7 @@ mod result_tests {
     fn pending(app: &mut crate::app::RainApp, total: usize) -> mpsc::Sender<Event> {
         let (tx, receiver) = mpsc::channel();
         app.job = Some(Worker {
-            kernels: [false; 3],
+            kernels: [false; crate::engine::Engine::ALL.len()],
             receiver,
             ping_indices: None,
             cancel: Arc::new(AtomicBool::new(false)),
@@ -240,6 +267,34 @@ mod result_tests {
             scope: String::new(),
         });
         tx
+    }
+
+    #[test]
+    fn late_latencies_do_not_overwrite_disabled_subscriptions() {
+        for count in [1, 48] {
+            let mut a =
+                crate::app::RainApp::load(std::env::temp_dir().join("rain-disabled-delay.json"));
+            a.p.subs.push(Subscription {
+                id: "s".into(),
+                name: "source".into(),
+                url: String::new(),
+                enabled: true,
+                partial: false,
+                usage: Default::default(),
+                attempted: 0,
+                updated: 0,
+            });
+            a.p.nodes = parse_share_links("socks5://192.0.2.10:1234", Some("s".into()), "source");
+            a.p.nodes[0].real_ms = 51;
+            let tx = pending(&mut a, count);
+            let id = a.p.nodes[0].id.clone();
+            a.p.subs[0].enabled = false;
+            a.check_scope();
+            tx.send(Event::Ping(id, -1, false)).unwrap();
+            a.poll(&egui::Context::default());
+            assert_eq!(a.p.nodes[0].real_ms, 51);
+            a.stop_job();
+        }
     }
 
     #[test]
@@ -447,7 +502,7 @@ mod result_tests {
                 .unwrap();
             let cancel = Arc::new(AtomicBool::new(false));
             app.job = Some(Worker {
-                kernels: [true, false, false],
+                kernels: [false, true],
                 receiver: rx,
                 ping_indices: None,
                 cancel: cancel.clone(),
@@ -502,7 +557,7 @@ mod result_tests {
         }
         drop(tx);
         app.job = Some(Worker {
-            kernels: [true, false, false],
+            kernels: [false, true],
             receiver: rx,
             ping_indices: None,
             cancel: Arc::new(AtomicBool::new(false)),

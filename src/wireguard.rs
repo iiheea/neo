@@ -163,6 +163,33 @@ impl WireGuard {
             reserved,
         })
     }
+    // Only subnets wholly inside one RFC 1918 range or IPv6 ULA qualify.
+    // A default or split-default tunnel is not permission to forward a LAN.
+    pub(crate) fn private_routes(&self) -> Vec<String> {
+        self.allowed
+            .iter()
+            .filter(|net| {
+                let Some((address, bits)) = net.split_once('/') else {
+                    return false;
+                };
+                let Ok(bits) = bits.parse::<u8>() else {
+                    return false;
+                };
+                match address.parse::<IpAddr>() {
+                    Ok(IpAddr::V4(ip)) if ip.is_private() => {
+                        bits > match ip.octets()[0] {
+                            10 => 8,
+                            172 => 12,
+                            _ => 16,
+                        }
+                    }
+                    Ok(IpAddr::V6(ip)) => ip.is_unique_local() && bits > 7,
+                    _ => false,
+                }
+            })
+            .cloned()
+            .collect()
+    }
     pub fn xray(&self, n: &ProxyNode) -> Value {
         let endpoint = if n.server.contains(':') {
             format!("[{}]:{}", n.server, n.port)
@@ -201,7 +228,7 @@ impl WireGuard {
         endpoint["domain_resolver"] = json!("local");
         cfg["route"]["default_domain_resolver"] = json!("local");
         if self.dns.len() > 1 {
-            return Err("此 WireGuard 多 DNS 配置请选 Xray 或 Mihomo".into());
+            return Err("此 WireGuard 多 DNS 配置请选 Xray".into());
         }
         if let Some(ip) = self.dns.first() {
             servers.push(json!({"type":"udp","tag":"wg-dns","server":ip,"detour":"proxy"}));
@@ -210,30 +237,6 @@ impl WireGuard {
             json!({"servers":servers,"final":if self.dns.is_empty(){"local"}else{"wg-dns"}});
         cfg["endpoints"] = json!([endpoint]);
         Ok(())
-    }
-    pub fn mihomo(&self, n: &ProxyNode) -> Result<Value, String> {
-        // In the shorthand form Mihomo creates catch-all routes for each
-        // configured address family. Only explicit peers honor AllowedIPs.
-        let mut peer = json!({"server":n.server,"port":n.port,"public-key":self.public,"allowed-ips":self.allowed});
-        if let Some(psk) = &self.shared {
-            peer["pre-shared-key"] = json!(psk);
-        }
-        if let Some(bytes) = self.reserved {
-            peer["reserved"] = json!(bytes);
-        }
-        let mut out = json!({"name":"proxy","type":"wireguard","server":n.server,"port":n.port,"private-key":self.private,"peers":[peer],"mtu":self.mtu,"persistent-keepalive":self.keepalive,"udp":true});
-        for addr in &self.addresses {
-            let field = if addr.contains(':') { "ipv6" } else { "ip" };
-            if !out[field].is_null() {
-                return Err("同一地址族的多个接口地址请选 Xray 或 sing-box".into());
-            }
-            out[field] = json!(addr);
-        }
-        if !self.dns.is_empty() {
-            out["dns"] = json!(self.dns);
-            out["remote-dns-resolve"] = json!(true);
-        }
-        Ok(out)
     }
 }
 

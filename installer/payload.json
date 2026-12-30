@@ -1,5 +1,5 @@
 {
-  "BUILD.json": "09da0de32de119dc1cd081ee1cb52e0f94145b11fbfeff90837a9f6e53b3e9d2",
+  "BUILD.json": "aaa7698cd625af95d192eb1f951c4d3da7c478b738097239d792fdeb57456d56",
   "licenses/Chromium-BSD-3-Clause.txt": "368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b",
   "licenses/Go-BSD.txt": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
   "licenses/GPL-3.0.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
@@ -8,18 +8,18 @@
   "licenses/sing-box-GPL-3.0.txt": "650d5e3b99a446fb38e820fa87a49562e0c79eab868fff58618ac487a58e554c",
   "licenses/Wintun-License.txt": "624fe2613ad475b6f312635bc712b82100c49d9f2f8280e1e732fefbffaa9ec6",
   "licenses/Xray-MPL-2.0.txt": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
-  "Rain.exe": "b26ba074946795ae683504e2b12728ce6f66361d8fa8ac6203757884ece41196",
+  "Rain.exe": "ed09e9b929c458e217c5eb8f2e7d60e245339233009360ed39a72399327f8782",
   "Rain.ico": "210373c24cded7ab74668998274ebc1fe946cb7f86e8aa6c44418bc89accad30",
-  "Rain.installed": "653d69a4116e95011cd5a565181a4967e2e300deb54e793a1e35066f8e3a4b28",
-  "README.md": "770dd3691cffec7f9ddb93db0b90406ea7ff94a0447926d406593d32f51d39c2",
-  "runtime/cn-ip.sha256": "67ffa3b46cabed9adfb7a86e549332976a1ead4fde80701d5a734e0a8680999b",
+  "Rain.installed": "44919006fb7aff92e5c31d5d94bc563d9b3b16a00646d4c1831cc32b538b599b",
+  "README.md": "f21b06869c4d51337b9ef9d5cb5ec127a18647d7892027f858d01647e4e1740a",
+  "runtime/cn-ip.sha256": "376dfe1bc63914e207f28ed4feb7e586db699c6be8ed0479a44ac1404c7667d1",
   "runtime/cn-ip.srs": "5aec4efe8eeab66d8038ec5739c1f8fffbe19145f67dda6f2e016a7c6ee1ca13",
-  "runtime/cn-site.sha256": "876177ed4f96df54d788dc6568f837854412824a456da5943e28bfd3bcc11bbc",
+  "runtime/cn-site.sha256": "be1b5bacb25be601cd943f7e980073b4459fe365bd996397f7894c4191ca32e5",
   "runtime/cn-site.srs": "3dac65c9b3fdeaaa2dca04d899c7d230c39f89fe466a2d545fdaca782664a13f",
   "runtime/geoip.dat": "4a1b1eddabf5614fa51dd93ac0498856cb82dd65933cd6d6d5890d8c7bb5e902",
   "runtime/geosite.dat": "77cc7cc99d8a6f606a8c266308501e26fd7038b9c0508db0e551b933c41cdedf",
   "runtime/libcronet.dll": "3217c6260fbca5f16072e0b79735742f40109a63bb0ff88fd6b96dd6b54a2928",
-  "runtime/sing-box.exe": "5c19bb3f8c12d4e85b3d47fe63123a7624b314b58dd7a8e32f51004f1c4d2faf",
+  "runtime/sing-box.exe": "a6537f3611a5b3859569d4669cc25668d6989d90b2345782e8b94754a7fd168c",
   "runtime/wintun.dll": "e5da8447dc2c320edc0fc52fa01885c103de8c118481f683643cacc3220dafce",
-  "runtime/xray.exe": "1ca7a2cf61ba2c5d20b21a80d405b57933939751081cb289f07bd8ddf7cc3185"
+  "runtime/xray.exe": "ae822a90c80378365c4656b6606b3f226d36aa7cd4c1255c37fb8f031fcab3eb"
 }

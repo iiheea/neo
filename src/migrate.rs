@@ -205,8 +205,6 @@ pub fn convert(root: &Path) -> io::Result<Profile> {
     if !field(a, "dns").is_empty() {
         p.dns = field(a, "dns").to_owned()
     }
-    // All supported legacy protocols used Xray, even when the mapping was implicit.
-    p.choose_engine("Hysteria2", Engine::Xray);
     let mut subs = HashMap::new();
     for v in array(&s["subscriptions"])? {
         let (id, name) = (field(v, "id").to_owned(), field(v, "name").to_owned());
@@ -241,7 +239,8 @@ pub fn convert(root: &Path) -> io::Result<Profile> {
         {
             return Err(bad());
         }
-        Engine::Xray
+        Engine::selected(&p, &n)
+            .map_err(|_| bad())?
             .config(&p, &n, 24001, 24002, "")
             .map_err(|_| bad())?;
         p.nodes.push(n);
@@ -254,7 +253,10 @@ pub fn convert(root: &Path) -> io::Result<Profile> {
         .collect();
     p.normalize();
 
-    for r in array(&s["subscriptionRecords"])?.iter().take(2000) {
+    for r in array(&s["subscriptionRecords"])?
+        .iter()
+        .take(crate::model::SUBSCRIPTION_HISTORY)
+    {
         p.records.push(Record {
             name: field(r, "name").into(),
             when: time(field(r, "start")),
