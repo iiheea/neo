@@ -2538,13 +2538,14 @@ checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
 
 [[package]]
 name = "rain-native"
-version = "0.3.3"
+version = "0.3.5"
 dependencies = [
  "base64 0.22.1",
  "bytemuck",
  "chrono",
  "eframe",
  "egui",
+ "hyper-util",
  "image",
  "memmap2",
  "pollster",
@@ -2555,6 +2556,7 @@ dependencies = [
  "serde_json",
  "serde_yaml",
  "sha2",
+ "socket2",
  "tokio",
  "url",
  "wgpu",

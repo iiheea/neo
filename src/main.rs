@@ -19,6 +19,7 @@ mod gpu_fx;
 #[cfg(test)]
 mod guest_checks;
 mod icons;
+mod ingress;
 mod kernel_process;
 mod kernels;
 mod layout;
@@ -35,13 +36,12 @@ mod pages;
 mod parser;
 mod probes;
 mod proxy;
+mod recovery;
 mod regions;
 mod relay;
 mod routing;
 mod runtime;
 mod scroll;
-mod steam;
-mod steam_client;
 mod subscription;
 #[cfg(test)]
 mod switch_checks;
@@ -203,6 +203,14 @@ fn load_app_icon() -> Option<Arc<egui::IconData>> {
 }
 
 fn main() -> eframe::Result<()> {
+    if std::env::args_os()
+        .nth(1)
+        .is_some_and(|a| a == "--restore-network")
+    {
+        let journal = parser::isolated_data_path().with_file_name("system-proxy.json");
+        let quiet = std::env::args_os().any(|a| a == "--quiet");
+        std::process::exit(recovery::command(&journal, quiet));
+    }
     if std::env::args_os()
         .nth(1)
         .is_some_and(|a| a == "--network-owner")

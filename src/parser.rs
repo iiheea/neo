@@ -25,6 +25,12 @@ pub struct ExitInfo {
     pub matches: bool,
 }
 
+// Older Rain builds require both fields. Always write the legacy "untested"
+// value so downgrading remains possible without persisting a measurement.
+fn untested<S: serde::Serializer>(_: &i32, serializer: S) -> Result<S::Ok, S::Error> {
+    serializer.serialize_i32(0)
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct ProxyNode {
     pub link: String,
@@ -36,7 +42,9 @@ pub struct ProxyNode {
     pub transport: String,
     pub server: String,
     pub port: u16,
+    #[serde(default, serialize_with = "untested")]
     pub real_ms: i32, // 0 = untested, <0 = timeout/fail, >0 = latency
+    #[serde(default, serialize_with = "untested")]
     pub tcp_ms: i32,
     pub src_id: Option<String>,
     pub src_name: String,

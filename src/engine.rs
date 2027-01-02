@@ -76,6 +76,18 @@ impl Engine {
         }
         missing.ok_or_else(|| reason.unwrap_or_else(|| format!("没有适配 {} 的内核", n.proto)))
     }
+    // A connection must honor the protocol mapping the user chose. The
+    // compatibility selector above is still useful for imports and other
+    // migrations, but silently launching a different engine here made a
+    // configured sing-box appear as Xray and hid the real reason.
+    pub(crate) fn chosen(p: &Profile, n: &ProxyNode) -> Result<Self, String> {
+        let engine = p.engine_for(&n.proto);
+        if !engine.supports(&n.proto) {
+            return Err(format!("{} 不支持 {}", engine.label(), n.proto));
+        }
+        engine.config(p, n, 1, 2, "check")?;
+        Ok(engine)
+    }
     pub fn ordered(p: &Profile, n: &ProxyNode) -> impl Iterator<Item = Self> + use<> {
         let mut engines = Self::ALL;
         engines[..=p.engine_for(&n.proto).id()].rotate_right(1);
@@ -913,4 +925,28 @@ pub(crate) fn xray_outbound(n: &ProxyNode) -> Result<Value, String> {
         return Ok(crate::wireguard::WireGuard::parse(&n.link)?.xray(n));
     }
     NodeSpec::parse(n)?.xray(n)
+}
+
+#[cfg(test)]
+mod selection_tests {
+    use super::*;
+    use crate::model::Profile;
+    use crate::parser::parse_share_links;
+
+    #[test]
+    fn explicit_engine_is_never_silently_replaced() {
+        let pin = "a".repeat(64);
+        let node = parse_share_links(
+            &format!("hysteria2://secret@example.com:443?pinSHA256={pin}&sni=example.com#pinned"),
+            None,
+            "",
+        )
+        .remove(0);
+        let mut profile = Profile::default();
+        assert_eq!(profile.engine_for("Hysteria2"), Engine::SingBox);
+        assert!(Engine::chosen(&profile, &node).is_err());
+
+        assert!(profile.choose_engine("Hysteria2", Engine::Xray));
+        assert_eq!(Engine::chosen(&profile, &node).unwrap(), Engine::Xray);
+    }
 }

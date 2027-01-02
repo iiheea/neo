@@ -180,9 +180,9 @@ pub fn convert(root: &Path) -> io::Result<Profile> {
     }
     let mut p = Profile::default();
     let flag = |k: &str| a[k].as_bool().unwrap_or(false);
-    if !p.ports(&a["socksPort"].to_string(), &a["httpPort"].to_string()) {
-        return Err(bad());
-    }
+    LocalPorts::parse(&a["socksPort"].to_string(), &a["httpPort"].to_string())
+        .map_err(|_| bad())?
+        .apply(&mut p);
     p.route = match field(a, "routingMode") {
         "global" => 1,
         "direct" => 2,

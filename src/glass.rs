@@ -398,12 +398,26 @@ pub fn field(
     hint: &str,
     align: Align,
 ) -> Response {
+    named_field(g, ui, r, text, hint, hint, align)
+}
+pub fn named_field(
+    g: &Glass,
+    ui: &mut Ui,
+    r: Rect,
+    text: &mut String,
+    id: &str,
+    hint: &str,
+    align: Align,
+) -> Response {
+    #[cfg(test)]
+    ui.ctx()
+        .data_mut(|d| d.insert_temp(Id::new(("test-hit", id)), r));
     let margins = edit_margin(ui, if text.is_empty() { hint } else { text }, 13.5, align);
     let text_color = Color32::WHITE;
     let frame = ui.painter().add(Shape::Noop);
     let mut field = ui.new_child(
         UiBuilder::new()
-            .id_salt(("field", hint))
+            .id_salt(("field", id))
             .max_rect(r)
             .layout(Layout::left_to_right(Align::Center)),
     );

@@ -68,6 +68,7 @@ pub fn paint_flag(painter: &Painter, rect: Rect, code: &str) -> bool {
 pub enum IconKind {
     Wallpaper,
     Refresh,
+    Stop,
     ChevronRight,
     Close,
 }
@@ -118,6 +119,13 @@ pub fn paint_icon(painter: &Painter, center: Pos2, size: f32, kind: IconKind, co
                 painter.line_segment([p(x + 0.22, y), p(0.77, y)], st);
                 painter.circle_stroke(p(x, y), s * 0.22, st);
             }
+        }
+        IconKind::Stop => {
+            painter.rect_filled(
+                Rect::from_center_size(center, Vec2::splat(size * 0.56)),
+                2.,
+                color,
+            );
         }
         IconKind::Refresh => {
             let center = arrow_center(painter, center);

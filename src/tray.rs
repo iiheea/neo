@@ -1,4 +1,4 @@
-//! The two original Rain actions use a native menu, anchored to the cursor.
+//! Native tray menu, anchored to the cursor.
 use std::{
     ptr::null,
     sync::atomic::{AtomicBool, Ordering},
@@ -60,6 +60,7 @@ unsafe extern "system" fn procedure(
                         return 0;
                     }
                     AppendMenuW(menu, MF_STRING, 1, wide("打开软件").as_ptr());
+                    AppendMenuW(menu, MF_STRING, 3, wide("断开并恢复网络").as_ptr());
                     AppendMenuW(menu, MF_STRING, 2, wide("退出软件").as_ptr());
                     let mut pt: POINT = std::mem::zeroed();
                     GetCursorPos(&mut pt);
@@ -83,6 +84,12 @@ unsafe extern "system" fn procedure(
                             QUIT.store(true, Ordering::Release);
                             ShowWindow(hwnd, SW_SHOWNA);
                             PostMessageW(hwnd, WM_CLOSE, 0, 0);
+                        }
+                        3 => {
+                            let path = crate::parser::isolated_data_path()
+                                .with_file_name("system-proxy.json");
+                            std::thread::spawn(move || crate::recovery::command(&path, false));
+                            PostMessageW(hwnd, WM_NULL, 0, 0);
                         }
                         _ => {}
                     }

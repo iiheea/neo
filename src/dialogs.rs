@@ -332,7 +332,7 @@ impl RainApp {
                     244.
                 } else if dialog == Mapping {
                     472.
-                } else if matches!(dialog, Services | Steam | Routing) {
+                } else if matches!(dialog, Services | Routing) {
                     524.
                 } else if dialog == Exit {
                     (ctx.screen_rect().width() - 68.).clamp(290., 508.)
@@ -435,8 +435,7 @@ impl RainApp {
                         Appearance => unreachable!(),
                         Kernel => "内核运行详情",
                         Routing => "分流规则",
-                        Steam => "Steam 分项诊断",
-                        Services => "站点首响应",
+                        Services => "连通性检测",
                         Import => "导入节点",
                         Exit => "出口地区检测",
                         Add => "添加订阅",
@@ -518,29 +517,26 @@ impl RainApp {
                             }
                         }
                         Routing => self.routing_dialog(ui, g),
-                        Steam => self.steam_dialog(ui, g),
                         Services => {
-                            let r = row(ui, 34.);
-                            let mut selected = usize::from(self.service_mode == 0);
-                            if g.tabs(
-                                ui,
-                                "method",
-                                at(r, 0., 0., 267., 34.),
-                                &["当前分流", "强制代理"],
-                                &mut selected,
-                            ) {
-                                self.service_mode = usize::from(selected == 0);
-                                self.change_service_mode(ui.ctx());
-                            }
-                            g.mid(
-                                ui,
-                                right(r, 0., 0., 125., 34.),
-                                format!(
-                                    "{} / 12 有响应",
-                                    self.sites.iter().filter(|&&v| v > 0).count()
-                                ),
-                                g.muted,
+                            let running = self.service_job.is_some();
+                            let count = self.service_job.as_ref().map_or_else(
+                                || self.sites.iter().filter(|&&v| v > 0).count(),
+                                |job| job.done,
                             );
+                            if self.network.as_ref().is_some_and(|n| n.verified()) {
+                                fit(
+                                    ui,
+                                    right(header, 44., 0., 140., 32.),
+                                    &if running {
+                                        format!("检测中 {count} / {}", SITES.len())
+                                    } else {
+                                        format!("{count} / {} 有响应", SITES.len())
+                                    },
+                                    13.,
+                                    g.muted,
+                                    Align2::RIGHT_CENTER,
+                                );
+                            }
                             for j in 0..6 {
                                 let line = row(ui, 43.);
                                 for i in 0..2 {
@@ -562,28 +558,17 @@ impl RainApp {
                                         ui,
                                         g,
                                         right(b, 7., 0., 85., 43.),
-                                        self.network.as_ref().is_some_and(|n| n.healthy),
+                                        self.network.as_ref().is_some_and(|n| n.verified()),
                                         v,
                                         13.,
                                     );
                                 }
                             }
                             let r = row(ui, 35.);
-                            if g.button(
-                                ui,
-                                "steam-check",
-                                at(r, 0., 0., 128., 35.),
-                                "Steam 诊断",
-                                false,
-                            ) {
-                                self.steam.local = false;
-                                self.steam.forced = self.service_mode == 0;
-                                self.open(Steam);
-                            }
                             if self.ingress_warning() {
                                 fit(
                                     ui,
-                                    at(r, 133., 0., r.width() - 252., 35.),
+                                    at(r, 0., 0., r.width() - 124., 35.),
                                     "接管异常",
                                     12.,
                                     GOLD,
@@ -594,10 +579,10 @@ impl RainApp {
                                 ui,
                                 "check",
                                 right(r, 0., 0., 112., 35.),
-                                if self.service_job.is_some() {
+                                if running {
                                     "停止检测"
                                 } else {
-                                    "开始检测"
+                                    "重新检测"
                                 },
                                 true,
                             ) {
@@ -1194,24 +1179,81 @@ impl RainApp {
             right(r, 12., (r.height() - 34.) * 0.5, width, 34.)
         }
         if section == 0 {
-            let wide = ui.available_width() >= 500.;
+            let wide = ui.available_width() >= 684.;
             let line = row(ui, 48.);
             let fields = if wide {
-                at(line, 0., 0., line.width() - 110., 48.)
+                at(line, 0., 0., line.width() - 320., 48.)
             } else {
                 line
             };
-            let socks = setting(ui, g, tile(fields, 0, 2, 12.), "SOCKS5", 78.);
-            let http = setting(ui, g, tile(fields, 1, 2, 12.), "HTTP", 78.);
-            field(g, ui, socks, &mut self.socks, "10808", Align::Center);
-            field(g, ui, http, &mut self.http, "10809", Align::Center);
-            let save = if wide {
-                right(line, 0., 7., 98., 34.)
+            let edit_width = if fields.width() < 356. { 68. } else { 78. };
+            let socks = setting(ui, g, tile(fields, 0, 2, 12.), "SOCKS5", edit_width);
+            let http = setting(ui, g, tile(fields, 1, 2, 12.), "HTTP", edit_width);
+            let edit_socks = named_field(
+                g,
+                ui,
+                socks,
+                &mut self.socks,
+                "socks-port",
+                "",
+                Align::Center,
+            );
+            let edit_http =
+                named_field(g, ui, http, &mut self.http, "http-port", "", Align::Center);
+            if edit_socks.changed() || edit_http.changed() {
+                self.cancel_port_search();
+                self.toast.1 = self.tick;
+            }
+            let buttons = if wide {
+                right(line, 0., 7., 308., 34.)
             } else {
                 row(ui, 34.)
             };
-            if g.button(ui, "save-ports", save, "保存端口", false) {
+            let random = if self.choosing_ports() {
+                "取消随机"
+            } else {
+                "随机端口"
+            };
+            if g.button(ui, "random-ports", tile(buttons, 0, 3, 10.), random, false) {
+                self.randomize_ports(ui.ctx());
+            }
+            if g.button(
+                ui,
+                "reset-ports",
+                tile(buttons, 1, 3, 10.),
+                "恢复默认",
+                false,
+            ) {
+                self.reset_ports();
+            }
+            let label = if self.saving_ports() {
+                "检查中…"
+            } else {
+                "保存端口"
+            };
+            if g.button(ui, "save-ports", tile(buttons, 2, 3, 10.), label, false) {
                 self.save_ports();
+            }
+            let (socks, http) = self.display_ports();
+            let saved = (self.p.socks, self.p.http);
+            let draft = LocalPorts::parse(&self.socks, &self.http).map(|p| (p.socks, p.http));
+            if draft != Ok(saved) && !self.saving_ports() {
+                let r = row(ui, 20.);
+                g.text(
+                    ui,
+                    r,
+                    format!("更改未保存　原配置 SOCKS5 {} · HTTP {}", saved.0, saved.1),
+                    12.,
+                );
+            }
+            if (socks, http) != saved {
+                let r = row(ui, 20.);
+                g.text(
+                    ui,
+                    r,
+                    format!("本次 SOCKS5 {socks} · HTTP {http}　新端口下次连接生效"),
+                    12.,
+                );
             }
 
             ui.add_space(8.);
@@ -1271,6 +1313,7 @@ impl RainApp {
                 self.p.close_to_tray = !self.p.close_to_tray;
                 self.dirty = true;
             }
+            let old_tcp_only = self.p.tcp_only;
             for (i, value) in [
                 &mut self.p.tcp_only,
                 &mut self.p.restart_kernel,
@@ -1288,6 +1331,9 @@ impl RainApp {
                     }
                     self.dirty = true;
                 }
+            }
+            if self.p.tcp_only != old_tcp_only {
+                self.delay_method_changed(ui.ctx());
             }
         } else {
             let (label, status) = self

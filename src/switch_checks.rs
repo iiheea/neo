@@ -13,7 +13,8 @@ use std::{
 };
 
 fn local() -> TcpListener {
-    TcpListener::bind((std::net::Ipv4Addr::LOCALHOST, 0)).unwrap()
+    // A fixture that can bind but cannot accept is not a usable upstream.
+    crate::ingress::test_listener()
 }
 fn port(l: &TcpListener) -> u16 {
     l.local_addr().unwrap().port()

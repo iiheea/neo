@@ -1062,9 +1062,8 @@ fn guest_services_on_ready() {
     assert_eq!(app.exit_job.as_ref().map(|w| w.kind), Some("exit"));
     assert_eq!(
         app.service_job.as_ref().unwrap().total,
-        crate::model::OVERVIEW_SITES
+        crate::model::SITES.len()
     );
-    app.show_services(&ctx);
     let click = |app: &mut RainApp| {
         let mut clicked = false;
         let _ = ctx.run(Default::default(), |ctx| {
@@ -1088,6 +1087,9 @@ fn guest_services_on_ready() {
         start.elapsed().as_millis()
     );
     assert_eq!(complete, 12);
+    app.show_services(&ctx);
+    assert!(app.service_job.is_none());
+    assert!(!app.sites.contains(&0));
     app.dialog = None;
     assert!(ok > 0);
     assert!(app.service_job.is_none());
@@ -1098,7 +1100,6 @@ fn guest_services_on_ready() {
     assert!(app.service_job.is_none());
     click(&mut app);
     let changed = app.service_job.as_ref().unwrap().cancel.clone();
-    app.service_mode = 1;
     app.reset_services();
     assert!(changed.load(std::sync::atomic::Ordering::Acquire));
     let t = Instant::now();

@@ -697,6 +697,32 @@ fn binary_version(engine: Engine, path: &Path, stop: &AtomicU8) -> Result<String
 }
 
 type Stamp = Option<(u64, std::time::SystemTime)>;
+const VERSION_UNKNOWN: &str = "版本未识别";
+
+// A transient version-read failure must not acquire the same stamp as a
+// successful read. Keeping its stamp empty makes the next refresh retry it.
+fn read_versions(
+    old: &[Stamp; Engine::ALL.len()],
+    stamps: &mut [Stamp; Engine::ALL.len()],
+    versions: &mut [Option<String>; Engine::ALL.len()],
+    retry: [bool; Engine::ALL.len()],
+    mut read: impl FnMut(Engine) -> Result<String, String>,
+) {
+    for engine in Engine::ALL {
+        let i = engine.id();
+        if stamps[i] == old[i] && !retry[i] {
+            continue;
+        }
+        versions[i] = stamps[i].and_then(|_| match read(engine) {
+            Ok(version) => Some(version),
+            Err(_) => {
+                stamps[i] = None;
+                Some(VERSION_UNKNOWN.to_owned())
+            }
+        });
+    }
+}
+
 #[derive(Default)]
 pub(crate) struct Inventory {
     next_check: Option<Instant>,
@@ -715,6 +741,13 @@ impl Inventory {
             if let Ok((stamps, versions)) = self.reading.take().unwrap().join() {
                 self.stamps = stamps;
                 self.versions = versions;
+                if self
+                    .versions
+                    .iter()
+                    .any(|version| version.as_deref() == Some(VERSION_UNKNOWN))
+                {
+                    self.next_check = Some(Instant::now() + Duration::from_secs(10));
+                }
             }
         }
         if self.reading.is_some() {
@@ -729,33 +762,36 @@ impl Inventory {
             let m = fs::metadata(crate::core::binary(engine.file())).ok()?;
             Some((m.len(), m.modified().ok()?))
         });
-        if stamps == self.stamps {
+        let old = self.stamps;
+        let unknown = Engine::ALL
+            .iter()
+            .any(|engine| self.versions[engine.id()].as_deref() == Some(VERSION_UNKNOWN));
+        if stamps == old && !unknown {
             return;
         }
         let mut versions = self.versions.clone();
-        let old = self.stamps;
         let notify = ctx.clone();
         for (i, stamp) in stamps.iter().enumerate() {
             if *stamp != old[i] {
                 self.versions[i] = None;
+                versions[i] = None;
             }
         }
+        let retry = Engine::ALL.map(|engine| {
+            let i = engine.id();
+            stamps[i] == old[i] && versions[i].as_deref() == Some(VERSION_UNKNOWN)
+        });
         ctx.request_repaint_after(Duration::from_millis(100));
         self.reading = Some(std::thread::spawn(move || {
-            for engine in Engine::ALL {
-                let i = engine.id();
-                if stamps[i] != old[i] {
-                    versions[i] = stamps[i].map(|_| {
-                        let _hold = Running::reserve(engine);
-                        binary_version(
-                            engine,
-                            &crate::core::binary(engine.file()),
-                            &AtomicU8::new(0),
-                        )
-                        .unwrap_or_else(|_| "版本未识别".into())
-                    });
-                }
-            }
+            let mut stamps = stamps;
+            read_versions(&old, &mut stamps, &mut versions, retry, |engine| {
+                let _hold = Running::reserve(engine);
+                binary_version(
+                    engine,
+                    &crate::core::binary(engine.file()),
+                    &AtomicU8::new(0),
+                )
+            });
             notify.request_repaint();
             (stamps, versions)
         }));
@@ -1129,6 +1165,51 @@ fn install_release(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn failed_version_read_is_retried_after_its_stamp_is_not_cached() {
+        let stamp = Some((7, std::time::UNIX_EPOCH));
+        let old = [None, None];
+        let mut stamps = [stamp, None];
+        let mut versions = [None, None];
+        let mut calls = Vec::new();
+        read_versions(&old, &mut stamps, &mut versions, [false, false], |engine| {
+            calls.push(engine);
+            Err("temporarily busy".into())
+        });
+        assert_eq!(calls, [Engine::Xray]);
+        assert_eq!(stamps[0], None, "a failed read must not consume the stamp");
+        assert_eq!(versions[0].as_deref(), Some(VERSION_UNKNOWN));
+
+        let old = stamps;
+        let retry = [true, false];
+        let mut stamps = [stamp, None];
+        calls.clear();
+        read_versions(&old, &mut stamps, &mut versions, retry, |engine| {
+            calls.push(engine);
+            Ok("Xray 26.12.22".into())
+        });
+        assert_eq!(calls, [Engine::Xray]);
+        assert_eq!(stamps[0], stamp);
+        assert_eq!(versions[0].as_deref(), Some("Xray 26.12.22"));
+
+        // Once a real version is stored under the same stamp, polling does not
+        // start another process.
+        calls.clear();
+        let unchanged = stamps;
+        read_versions(
+            &unchanged,
+            &mut stamps,
+            &mut versions,
+            [false, false],
+            |engine| {
+                calls.push(engine);
+                Ok("unexpected".into())
+            },
+        );
+        assert!(calls.is_empty());
+    }
+
     #[test]
     fn interrupted_update_releases_the_busy_state() {
         let mut d = Download::for_layout(State::Preparing);

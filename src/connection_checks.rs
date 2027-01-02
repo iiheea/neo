@@ -12,6 +12,22 @@ fn fixture() -> RainApp {
 }
 
 #[test]
+fn emergency_cancels_deferred_work_and_old_restarts_before_polling() {
+    crate::proxy::tests::simulated_profile(false, |journal| {
+        let mut app = fixture();
+        app.emergency = Some(crate::recovery::Signal::listen(&journal).unwrap());
+        app.retry_at = Some((Instant::now(), "test".into()));
+        app.after_download = Some(("test".into(), crate::engine::Engine::SingBox));
+        app.reconnect = true;
+        assert!(!crate::recovery::restore(&journal).unwrap());
+        app.poll_core(&Context::default());
+        assert!(app.retry_at.is_none() && app.after_download.is_none());
+        assert!(!app.reconnect && app.launching.is_none() && !app.restoring);
+        assert!(!app.emergency.as_ref().unwrap().requested());
+    });
+}
+
+#[test]
 fn restart_does_not_follow_a_replaced_subscription_node() {
     let mut app = fixture();
     app.retry_at = Some((Instant::now() + Duration::from_secs(2), "test".into()));

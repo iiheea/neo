@@ -4,8 +4,11 @@
 use crate::core::Core;
 use std::{
     io,
-    net::{Ipv4Addr, TcpListener},
-    sync::{Arc, Mutex, Weak},
+    net::Ipv4Addr,
+    sync::{
+        Arc, Mutex, Weak,
+        atomic::{AtomicU64, Ordering},
+    },
     thread::JoinHandle,
     time::Duration,
 };
@@ -25,12 +28,33 @@ impl From<&Core> for Ports {
         }
     }
 }
+// Only local HTTP-to-engine dials are counted. A remote TLS failure or
+// an unavailable website after a successful dial is not an ingress failure.
+#[derive(Default)]
+struct HttpDials {
+    connected: AtomicU64,
+    failed: AtomicU64,
+}
+#[derive(Default, Debug, Copy, Clone)]
+pub(crate) struct DialSample {
+    pub connected: u64,
+    pub failed: u64,
+}
+impl HttpDials {
+    fn sample(&self) -> DialSample {
+        DialSample {
+            failed: self.failed.load(Ordering::Relaxed),
+            connected: self.connected.load(Ordering::Relaxed),
+        }
+    }
+}
+
 #[derive(Clone)]
-struct Target(Arc<Mutex<Arc<Ports>>>);
+struct Target(Arc<Mutex<Arc<Ports>>>, Arc<HttpDials>);
 
 impl Target {
     fn new(ports: Ports) -> Self {
-        Self(Arc::new(Mutex::new(Arc::new(ports))))
+        Self(Arc::new(Mutex::new(Arc::new(ports))), Arc::default())
     }
 
     fn reserve(&self) -> Arc<Ports> {
@@ -79,6 +103,23 @@ async fn connect_local<T, F: Future<Output = io::Result<T>>>(
             continue;
         }
         match tokio::time::timeout_at(until, open()).await {
+            // The OS can report a failed handshake before Tokio's timer.
+            // Retry only a transient connect, never a refusal or a write.
+            Ok(Err(e))
+                if ms < 2_000
+                    && matches!(
+                        e.kind(),
+                        io::ErrorKind::ConnectionAborted
+                            | io::ErrorKind::ConnectionReset
+                            | io::ErrorKind::Interrupted
+                            | io::ErrorKind::TimedOut
+                    ) =>
+            {
+                tokio::time::sleep_until(
+                    (tokio::time::Instant::now() + Duration::from_millis(15)).min(until),
+                )
+                .await
+            }
             Ok(result) => return result,
             Err(_) => continue,
         }
@@ -86,7 +127,65 @@ async fn connect_local<T, F: Future<Output = io::Result<T>>>(
     Err(io::ErrorKind::TimedOut.into())
 }
 
-async fn serve(listener: tokio::net::TcpListener, target: Target, entry: Entry) {
+async fn serve_peer<S, F>(
+    slot: Arc<Ports>,
+    entry: Entry,
+    mut peer: S,
+    activity: &HttpDials,
+    mut open: impl FnMut(u16) -> F,
+) -> io::Result<()>
+where
+    S: tokio::io::AsyncRead + tokio::io::AsyncWrite + Unpin,
+    F: Future<Output = io::Result<S>>,
+{
+    let port = match entry {
+        Entry::Http => slot.http,
+        Entry::Socks => slot.socks,
+        Entry::Named => slot.named.unwrap_or(slot.socks),
+    };
+    let result = connect_local(|| open(port)).await;
+    if matches!(entry, Entry::Http) {
+        let count = if result.is_ok() {
+            &activity.connected
+        } else {
+            &activity.failed
+        };
+        count.fetch_add(1, Ordering::Relaxed);
+    }
+    let mut upstream = result?;
+    // SOCKS5 UDP ASSOCIATE returns the core's own loopback UDP port.
+    // Its controlling TCP stream pins the same core.
+    if !matches!(entry, Entry::Named) {
+        let initial =
+            crate::authority::forward(&mut peer, &mut upstream, matches!(entry, Entry::Socks));
+        tokio::time::timeout(Duration::from_secs(30), initial).await??;
+    }
+    slot.forward(peer, upstream).await.map(|_| ())
+}
+
+// Only retry a new connection to Rain's local core. Keep the selected
+// destination and never replay an application's request.
+async fn open_core(port: u16, retry: bool) -> io::Result<TcpStream> {
+    let addr = (Ipv4Addr::LOCALHOST, port);
+    let stream = if retry && let Ok(socket) = crate::ingress::spare_source(port) {
+        socket.set_nonblocking(true)?;
+        tokio::net::TcpSocket::from_std_stream(socket.into())
+            .connect(addr.into())
+            .await?
+    } else {
+        TcpStream::connect(addr).await?
+    };
+    let _ = stream.set_nodelay(true);
+    Ok(stream)
+}
+
+async fn serve(
+    listener: tokio::net::TcpListener,
+    target: Target,
+    entry: Entry,
+    mut probes: Vec<std::net::TcpStream>,
+) {
+    let public_http = !probes.is_empty() && matches!(entry, Entry::Http);
     // Transfers belong to this listener. Reap them on completion, even when
     // there are no further accepts. Dropping the listener cancels its copies.
     let mut streams = JoinSet::new();
@@ -96,41 +195,39 @@ async fn serve(listener: tokio::net::TcpListener, target: Target, entry: Entry) 
             listener.poll_accept(cx)
         })
         .await;
-        let Ok((peer, _)) = incoming else {
+        let Ok((peer, addr)) = incoming else {
             tokio::time::sleep(Duration::from_millis(50)).await;
             continue;
         };
+        if let Some(i) = probes
+            .iter()
+            .position(|s| s.local_addr().ok() == Some(addr))
+        {
+            probes.swap_remove(i);
+            continue;
+        }
         // Reserve the old process before dispatch. In particular, a pending
         // connect and a half-closed response are still live sessions.
         let slot = target.reserve();
+        let activity = target.1.clone();
         streams.spawn(async move {
-            let port = match entry {
-                Entry::Http => slot.http,
-                Entry::Socks => slot.socks,
-                Entry::Named => slot.named.unwrap_or(slot.socks),
-            };
-            let dest = (Ipv4Addr::LOCALHOST, port);
-            if let Ok(upstream) = connect_local(|| TcpStream::connect(dest)).await {
-                let _ = upstream.set_nodelay(true);
-                let _ = peer.set_nodelay(true);
-                // SOCKS5 UDP ASSOCIATE returns the core's own loopback UDP
-                // port. Its controlling TCP stream pins the same core.
-                let (mut peer, mut upstream) = (peer, upstream);
-                if !matches!(entry, Entry::Named) {
-                    let initial = crate::authority::forward(
-                        &mut peer,
-                        &mut upstream,
-                        matches!(entry, Entry::Socks),
-                    );
-                    if !matches!(
-                        tokio::time::timeout(Duration::from_secs(30), initial).await,
-                        Ok(Ok(()))
-                    ) {
-                        return;
-                    }
-                }
-                let _ = slot.forward(peer, upstream).await;
+            let _ = peer.set_nodelay(true);
+            // The network owner sends an empty half-close to test the public
+            // accept loop. Never connect to an engine for an empty request.
+            // Peeking leaves every byte of real HTTP input untouched.
+            if public_http
+                && !matches!(
+                    tokio::time::timeout(Duration::from_secs(30), peer.peek(&mut [0])).await,
+                    Ok(Ok(1))
+                )
+            {
+                return;
             }
+            let mut retry = false;
+            let _ = serve_peer(slot, entry, peer, &activity, |port| {
+                open_core(port, std::mem::replace(&mut retry, true))
+            })
+            .await;
         });
     }
 }
@@ -201,6 +298,7 @@ impl Retiring {
 // An upstream handshake can still be pending long after the bridge has
 // exited. Its SOCKS client cannot read a reply at that point. Scoping both
 // entries to the bridge leaves ordinary half-closed requests untouched.
+#[cfg_attr(test, derive(Clone))]
 pub(crate) struct BridgeTarget {
     runtime: Handle,
     target: Target,
@@ -212,15 +310,17 @@ pub(crate) struct BridgePorts {
     _listeners: JoinSet<()>,
 }
 impl BridgeTarget {
-    pub(crate) fn bind(&self) -> io::Result<BridgePorts> {
+    pub(crate) fn http_dials(&self) -> DialSample {
+        self.target.1.sample()
+    }
+    pub(crate) fn bind(&self, stop: &std::sync::atomic::AtomicBool) -> io::Result<BridgePorts> {
         let _enter = self.runtime.enter();
         let mut listeners = JoinSet::new();
         let mut listen = |entry| -> io::Result<u16> {
-            let socket = TcpListener::bind((Ipv4Addr::LOCALHOST, 0))?;
+            let socket = crate::ingress::private_listener(stop)?;
             let port = socket.local_addr()?.port();
-            socket.set_nonblocking(true)?;
             let socket = tokio::net::TcpListener::from_std(socket)?;
-            listeners.spawn(serve(socket, self.target.clone(), entry));
+            listeners.spawn(serve(socket, self.target.clone(), entry, Vec::new()));
             Ok(port)
         };
         Ok(BridgePorts {
@@ -241,18 +341,23 @@ pub struct Relay {
     tail: [u64; 2],
 }
 impl Relay {
-    pub fn start(http: TcpListener, socks: TcpListener, current: &Core) -> io::Result<Self> {
+    pub fn start(
+        http: crate::ingress::Checked,
+        socks: crate::ingress::Checked,
+        current: &Core,
+    ) -> io::Result<Self> {
         let rt = tokio::runtime::Builder::new_current_thread()
             .enable_all()
             .build()?;
-        http.set_nonblocking(true)?;
-        socks.set_nonblocking(true)?;
+        http.socket.set_nonblocking(true)?;
+        socks.socket.set_nonblocking(true)?;
+        let (http_probes, socks_probes) = (http.probes, socks.probes);
         let runtime = rt.handle().clone();
         let (http, socks) = {
             let _enter = rt.enter();
             (
-                tokio::net::TcpListener::from_std(http)?,
-                tokio::net::TcpListener::from_std(socks)?,
+                tokio::net::TcpListener::from_std(http.socket)?,
+                tokio::net::TcpListener::from_std(socks.socket)?,
             )
         };
         let target = Target::new(current.into());
@@ -262,8 +367,8 @@ impl Relay {
             .name("rain-ingress".into())
             .spawn(move || {
                 rt.block_on(async {
-                    tokio::spawn(serve(http, dest.clone(), Entry::Http));
-                    tokio::spawn(serve(socks, dest, Entry::Socks));
+                    tokio::spawn(serve(http, dest.clone(), Entry::Http, http_probes));
+                    tokio::spawn(serve(socks, dest, Entry::Socks, socks_probes));
                     let _ = quit.await;
                 });
             })?;
@@ -374,6 +479,7 @@ impl Drop for Relay {
 #[cfg(test)]
 mod bridge_tests {
     use super::*;
+    use std::net::TcpListener;
     use tokio::{
         io::{AsyncReadExt, AsyncWriteExt},
         net::TcpListener as Listener,
@@ -381,12 +487,22 @@ mod bridge_tests {
     };
 
     async fn listener() -> Listener {
-        Listener::bind((Ipv4Addr::LOCALHOST, 0)).await.unwrap()
-    }
-    async fn pair(front: u16, destination: &Listener) -> (TcpStream, TcpStream) {
-        let client = TcpStream::connect((Ipv4Addr::LOCALHOST, front))
+        let socket = tokio::task::spawn_blocking(crate::ingress::test_listener)
             .await
             .unwrap();
+        Listener::from_std(socket).unwrap()
+    }
+    async fn client(port: u16) -> io::Result<TcpStream> {
+        let (socket, _) = tokio::task::spawn_blocking(move || {
+            crate::ingress::dial(port, Duration::from_millis(300))
+        })
+        .await
+        .unwrap()?;
+        socket.set_nonblocking(true)?;
+        TcpStream::from_std(socket)
+    }
+    async fn pair(front: u16, destination: &Listener) -> (TcpStream, TcpStream) {
+        let client = client(front).await.unwrap();
         let (server, _) = destination.accept().await.unwrap();
         (client, server)
     }
@@ -429,6 +545,71 @@ mod bridge_tests {
     }
 
     #[test]
+    fn alternate_core_dial_uses_a_fresh_loopback_port() {
+        run(async {
+            let checked = crate::ingress::bind(0, 0, &std::sync::atomic::AtomicBool::new(false))
+                .unwrap()
+                .0;
+            for p in checked.probes {
+                assert_eq!(checked.socket.accept().unwrap().1, p.local_addr().unwrap());
+            }
+            checked.socket.set_nonblocking(true).unwrap();
+            let dest = Listener::from_std(checked.socket).unwrap();
+            let mut stream = connect_local(|| open_core(checked.port, true))
+                .await
+                .unwrap();
+            let (mut server, src) = dest.accept().await.unwrap();
+            assert!(src.ip().is_loopback() && src.port() >= 49152);
+            assert_eq!(src, stream.local_addr().unwrap());
+            transferred(&mut stream, &mut server, b"one request").await;
+            transferred(&mut server, &mut stream, b"one response").await;
+        });
+    }
+
+    #[test]
+    fn first_client_precedes_self_test_and_empty_watchdog_never_contacts_backend() {
+        run(async {
+            let public = listener().await;
+            let addr = public.local_addr().unwrap();
+            let backend = listener().await;
+            let target = Target::new(Ports {
+                http: backend.local_addr().unwrap().port(),
+                socks: 0,
+                named: None,
+            });
+            let mut real = client(addr.port()).await.unwrap();
+            let mut probes = Vec::new();
+            for _ in 0..3 {
+                probes.push(client(addr.port()).await.unwrap().into_std().unwrap());
+            }
+            let task = tokio::spawn(serve(public, target.clone(), Entry::Http, probes));
+            let header = b"CONNECT example.org:443 HTTP/1.1\r\n\r\n";
+            real.write_all(header).await.unwrap();
+            let (mut remote, _) = backend.accept().await.unwrap();
+            let mut bytes = vec![0; header.len()];
+            remote.read_exact(&mut bytes).await.unwrap();
+            assert_eq!(bytes, header);
+            transferred(&mut remote, &mut real, b"received").await;
+            for _ in 0..3 {
+                assert_ne!(
+                    tokio::task::spawn_blocking(move || crate::net_guard::responsive(addr.port()))
+                        .await
+                        .unwrap(),
+                    crate::net_guard::Reach::Stalled
+                );
+            }
+            assert!(
+                timeout(Duration::from_millis(100), backend.accept())
+                    .await
+                    .is_err()
+            );
+            assert_eq!(target.1.sample().connected, 1);
+            assert_eq!(target.1.sample().failed, 0);
+            task.abort();
+        });
+    }
+
+    #[test]
     fn slow_loopback_retries_only_before_writing_and_preserves_a_single_reply() {
         run(async {
             let dest = listener().await;
@@ -441,7 +622,7 @@ mod bridge_tests {
                     if n == 1 {
                         return std::future::pending().await;
                     }
-                    TcpStream::connect(addr).await
+                    client(addr.port()).await
                 }
             })
             .await
@@ -513,8 +694,8 @@ mod bridge_tests {
                 runtime: Handle::current(),
                 target: target.clone(),
             };
-            let serve_public = tokio::spawn(serve(public, target.clone(), Entry::Http));
-            let first = bridge.bind().unwrap();
+            let serve_public = tokio::spawn(serve(public, target.clone(), Entry::Http, Vec::new()));
+            let first = bridge.bind(&Default::default()).unwrap();
             let (mut app, mut reply) = pair(entry, &old).await;
             transferred(
                 &mut app,
@@ -538,7 +719,7 @@ mod bridge_tests {
             peer.shutdown().await.unwrap();
             closed(&mut upstream).await;
             // Reopening immediately must not inherit a cancellation from the first bridge.
-            let second = bridge.bind().unwrap();
+            let second = bridge.bind(&Default::default()).unwrap();
             let (mut live, mut backend) = pair(second.named, &next).await;
             transferred(&mut live, &mut backend, b"fresh").await;
             drop(first);
@@ -574,7 +755,7 @@ mod bridge_tests {
                 target: target.clone(),
             };
             for _ in 0..32 {
-                let tunnel = owner.bind().unwrap();
+                let tunnel = owner.bind(&Default::default()).unwrap();
                 let ports = [tunnel.socks, tunnel.named];
                 let mut incoming = Vec::new();
                 for p in ports {
@@ -597,5 +778,219 @@ mod bridge_tests {
                 }
             }
         });
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn transient_local_connect_failure_is_retryable_only_before_sending() {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt, duplex};
+    let rt = tokio::runtime::Builder::new_current_thread()
+        .enable_time()
+        .build()
+        .unwrap();
+    rt.block_on(async {
+        for kind in [
+            io::ErrorKind::ConnectionReset,
+            io::ErrorKind::ConnectionAborted,
+            io::ErrorKind::Interrupted,
+            io::ErrorKind::TimedOut,
+        ] {
+            let mut calls = 0;
+            let (incoming, mut oracle) = duplex(128);
+            let mut backend = Some(incoming);
+            let result = connect_local(|| {
+                calls += 1;
+                std::future::ready(if calls == 1 {
+                    Err(kind.into())
+                } else {
+                    Ok(backend.take().expect("one successful connection only"))
+                })
+            })
+            .await;
+            println!(
+                "initial_error={kind:?} attempts={calls} recovered={}",
+                result.is_ok()
+            );
+            let mut connected = result.unwrap();
+            assert_eq!(calls, 2);
+            let bytes = b"CONNECT origin.invalid:443 HTTP/1.1\r\n\r\n";
+            connected.write_all(bytes).await.unwrap();
+            connected.shutdown().await.unwrap();
+            let mut seen = vec![];
+            oracle.read_to_end(&mut seen).await.unwrap();
+            assert_eq!(seen, bytes);
+        }
+    });
+}
+
+#[cfg(test)]
+#[test]
+fn public_relay_handoff_retries_before_connect_and_never_replays_data() {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt, duplex};
+    let rt = tokio::runtime::Builder::new_current_thread()
+        .enable_time()
+        .build()
+        .unwrap();
+    rt.block_on(async {
+        tokio::time::timeout(Duration::from_secs(8), async {
+            let target = Target::new(Ports {
+                http: 21009,
+                socks: 21008,
+                named: Some(21007),
+            });
+            let mut tasks = JoinSet::new();
+            for id in 0..48_u8 {
+                let slot = target.reserve();
+                let stats = target.1.clone();
+                tasks.spawn(async move {
+                    let socks = id % 2 == 1;
+                    let (mut app, peer) = duplex(31);
+                    let (backend, mut core) = duplex(19);
+                    let transfer = tokio::spawn(async move {
+                        let mut calls = 0;
+                        let mut socket = Some(backend);
+                        let entry = if socks { Entry::Socks } else { Entry::Http };
+                        serve_peer(slot, entry, peer, &stats, |port| {
+                            assert_eq!(port, if socks { 21008 } else { 21009 });
+                            calls += 1;
+                            std::future::ready(if calls == 1 {
+                                Err(io::ErrorKind::ConnectionReset.into())
+                            } else {
+                                Ok(socket.take().unwrap())
+                            })
+                        })
+                        .await
+                        .unwrap();
+                        assert_eq!(calls, 2);
+                    });
+                    let writer = tokio::spawn(async move {
+                        let request: &[u8] = if socks {
+                            app.write_all(&[5, 1, 0]).await.unwrap();
+                            let mut choice = [0; 2];
+                            app.read_exact(&mut choice).await.unwrap();
+                            assert_eq!(choice, [5, 0]);
+                            b"\x05\x01\x00\x03\x0dRaIn.InVaLiD.\x01\xbb"
+                        } else {
+                            b"CONNECT RaIn.InVaLiD.:443 HTTP/1.1\r\nHost: RaIn.InVaLiD.:443\r\n\r\n"
+                        };
+                        for &b in request {
+                            app.write_u8(b).await.unwrap();
+                            tokio::task::yield_now().await;
+                        }
+                        app.write_all(&[id; 4096]).await.unwrap();
+                        app.shutdown().await.unwrap();
+                        let mut output = vec![];
+                        app.read_to_end(&mut output).await.unwrap();
+                        assert_eq!(output, vec![id + 1; 8193]);
+                    });
+                    let header: &[u8] = if socks {
+                        let mut greeting = [0; 3];
+                        core.read_exact(&mut greeting).await.unwrap();
+                        assert_eq!(greeting, [5, 1, 0]);
+                        core.write_all(&[5, 0]).await.unwrap();
+                        b"\x05\x01\x00\x03\x0crain.invalid\x01\xbb"
+                    } else {
+                        b"CONNECT rain.invalid:443 HTTP/1.1\r\nHost: RaIn.InVaLiD.:443\r\n\r\n"
+                    };
+                    let mut actual = vec![];
+                    core.read_to_end(&mut actual).await.unwrap();
+                    assert_eq!(actual, [header, &[id; 4096]].concat());
+                    core.write_all(&[id + 1; 8193]).await.unwrap();
+                    core.shutdown().await.unwrap();
+                    writer.await.unwrap();
+                    transfer.await.unwrap();
+                });
+            }
+            let old = target.replace(Ports {
+                http: 21109,
+                socks: 21108,
+                named: None,
+            });
+            assert_eq!(old.strong_count(), 48);
+            while let Some(r) = tasks.join_next().await {
+                r.unwrap();
+            }
+            assert_eq!(old.strong_count(), 0);
+            assert_eq!(target.1.sample().connected, 24);
+            assert_eq!(target.1.sample().failed, 0);
+            assert_eq!(target.reserve().http, 21109);
+            println!("HTTP=24 SOCKS5=24 client_bytes=4096 reply_bytes=8193 old_remaining=0");
+        })
+        .await
+        .unwrap();
+    });
+}
+#[cfg(test)]
+#[test]
+fn failed_write_after_connect_cannot_start_a_second_tunnel() {
+    use tokio::io::{AsyncWriteExt, duplex};
+    let rt = tokio::runtime::Builder::new_current_thread()
+        .enable_time()
+        .build()
+        .unwrap();
+    rt.block_on(async {
+        let target = Target::new(Ports {
+            http: 21009,
+            socks: 21008,
+            named: None,
+        });
+        let (mut app, peer) = duplex(256);
+        app.write_all(b"POST http://rain.invalid/ HTTP/1.1\r\nContent-Length: 1\r\n\r\nx")
+            .await
+            .unwrap();
+        app.shutdown().await.unwrap();
+        let mut calls = 0;
+        let r = serve_peer(target.reserve(), Entry::Http, peer, &target.1, |_| {
+            calls += 1;
+            let (broken, core) = duplex(128);
+            drop(core);
+            std::future::ready(Ok(broken))
+        })
+        .await;
+        assert!(r.is_err());
+        assert_eq!(calls, 1);
+        assert_eq!(target.1.sample().connected, 1);
+        assert_eq!(target.1.sample().failed, 0);
+    });
+}
+
+#[cfg(test)]
+impl BridgeTarget {
+    pub(crate) fn record_local_success(&self) {
+        self.target.1.connected.fetch_add(1, Ordering::Relaxed);
+    }
+
+    pub(crate) fn in_memory() -> (Self, impl Fn() + Send + Sync + 'static) {
+        let target = Target::new(Ports {
+            http: 25009,
+            socks: 25008,
+            named: None,
+        });
+        let rt = tokio::runtime::Builder::new_current_thread()
+            .enable_time()
+            .build()
+            .unwrap();
+        let handle = rt.handle().clone();
+        let backend = target.clone();
+        let refuse = move || {
+            rt.block_on(async {
+                let (app, peer) = tokio::io::duplex(64);
+                let result = serve_peer(backend.reserve(), Entry::Http, peer, &backend.1, |port| {
+                    assert_eq!(port, 25009);
+                    std::future::ready(Err(io::ErrorKind::ConnectionRefused.into()))
+                })
+                .await;
+                drop(app);
+                assert_eq!(result.unwrap_err().kind(), io::ErrorKind::ConnectionRefused);
+            })
+        };
+        (
+            Self {
+                runtime: handle,
+                target,
+            },
+            refuse,
+        )
     }
 }

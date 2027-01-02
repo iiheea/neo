@@ -170,7 +170,10 @@ fn measured_profile() {
         if !compared {
             let work = Worker::start(
                 Job::Services {
-                    port,
+                    path: ServicePath {
+                        http: core.http,
+                        socks: core.socks,
+                    },
                     pending: [true; SITES.len()],
                     stagger: false,
                 },
@@ -438,17 +441,11 @@ fn batch_exit_and_service_switch() {
         assert_eq!(a.exit_job.is_none(), cached);
         assert_eq!(a.exit.is_some(), cached);
         assert!(a.job.is_none());
-        if !cached {
-            assert_eq!(
-                a.service_job.as_ref().unwrap().total,
-                crate::model::OVERVIEW_SITES
-            );
-        }
+        assert_eq!(a.service_job.as_ref().unwrap().total, SITES.len());
     };
     let finish = |a: &mut RainApp, label: &str| {
         let t = Instant::now();
-        a.show_services(&ctx);
-        while a.service_job.is_some() || a.exit_job.is_some() {
+        while a.service_job.is_some() || a.exit_job.is_some() || a.delay_job.is_some() {
             pump(a);
             assert!(t.elapsed() < Duration::from_secs(48));
         }
@@ -460,6 +457,10 @@ fn batch_exit_and_service_switch() {
             t.elapsed().as_millis()
         );
         assert_eq!(received, 12);
+        assert!(a.p.current().unwrap().tcp_ms > 0);
+        a.show_services(&ctx);
+        assert!(a.service_job.is_none());
+        assert!(!a.sites.contains(&0));
         a.dialog = None;
         assert!(ok > 0 && a.exit.is_some());
         for (index, &ms) in a.sites.iter().enumerate().filter(|(_, ms)| **ms < 0) {
@@ -520,7 +521,7 @@ fn batch_exit_and_service_switch() {
     let switch = |a: &mut RainApp, id: String| {
         let t = Instant::now();
         a.switch_to(id.clone(), &ctx);
-        while a.switching.is_some() {
+        while a.switching.is_some() || a.network.as_ref().is_some_and(|n| n.checking_route) {
             pump(a);
         }
         assert!(a.p.selected.as_ref() == Some(&id));

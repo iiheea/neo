@@ -149,13 +149,6 @@ fn upstream_binding_is_specific_to_the_transport() {
 }
 const TUN_V4: &str = "172.19.8.1/30";
 const TUN_V6: &str = "fd79:6169:6e01:8::1/126";
-pub(crate) fn is_source(ip: IpAddr) -> bool {
-    [TUN_V4, TUN_V6].iter().any(|cidr| {
-        cidr.split_once('/')
-            .and_then(|(address, _)| address.parse::<IpAddr>().ok())
-            == Some(ip.to_canonical())
-    })
-}
 pub(crate) fn config(p: &Profile, n: &ProxyNode, kernel: &str) -> Result<Value, String> {
     bridge_config(p, n, kernel, ipv6_default().is_some())
 }
@@ -254,9 +247,10 @@ pub(crate) fn bridge_config(
     }
     Ok(cfg)
 }
+#[cfg(test)]
 const DNS_QUERY: &[u8] = b"\x52\x4e\x01\x00\x00\x01\x00\x00\x00\x00\x00\x00\x03www\x07gstatic\x03com\x00\x00\x01\x00\x01";
 
-// Read only the answer section of our fixed A query. Compression pointers must
+// Read only the answer section matching the original A query. Compression pointers must
 // refer back to a prior name; a partial RR or a CNAME alone is not readiness.
 fn dns_name(packet: &[u8], offset: &mut usize) -> Option<Vec<u8>> {
     let mut cursor = *offset;
@@ -291,18 +285,18 @@ fn dns_name(packet: &[u8], offset: &mut usize) -> Option<Vec<u8>> {
     None
 }
 
-fn dns_answer(bytes: &[u8]) -> bool {
-    if bytes.len() <= DNS_QUERY.len()
-        || bytes[..2] != DNS_QUERY[..2]
+fn matches_dns_answer(bytes: &[u8], query: &[u8]) -> bool {
+    if bytes.len() <= query.len()
+        || bytes[..2] != query[..2]
         || bytes[2] & 0xfa != 0x80
         || bytes[3] & 15 != 0
         || bytes[4..6] != [0, 1]
-        || !bytes[12..DNS_QUERY.len()].eq_ignore_ascii_case(&DNS_QUERY[12..])
+        || !bytes[12..query.len()].eq_ignore_ascii_case(&query[12..])
     {
         return false;
     }
-    let mut pos = DNS_QUERY.len();
-    let mut expected = DNS_QUERY[12..pos - 5].to_vec();
+    let mut pos = query.len();
+    let mut expected = query[12..pos - 5].to_vec();
     let mut found = false;
     for _ in 0..u16::from_be_bytes([bytes[6], bytes[7]]) {
         let Some(owner) = dns_name(bytes, &mut pos) else {
@@ -338,6 +332,7 @@ fn dns_answer(bytes: &[u8]) -> bool {
 
 #[test]
 fn bridge_requires_a_complete_ipv4_answer() {
+    let dns_answer = |bytes: &[u8]| matches_dns_answer(bytes, DNS_QUERY);
     let mut packet = DNS_QUERY.to_vec();
     packet[2] = 0x81;
     packet[7] = 1;
@@ -371,15 +366,67 @@ fn bridge_requires_a_complete_ipv4_answer() {
     assert!(dns_answer(&packet));
 }
 
+// Check the resolvers needed by this route. A reply for a domestic
+// host cannot confirm remote DNS even if Windows cached a usable address.
+struct DnsGroup {
+    queries: Vec<Vec<u8>>,
+    sent: usize,
+    answered: bool,
+}
+impl DnsGroup {
+    fn prepare(checks: crate::probes::RouteChecks) -> [Self; 2] {
+        let [proxy, direct] = checks.dns_hosts();
+        [Self::new(proxy, 0x524e), Self::new(direct, 0x525e)]
+    }
+    fn new(hosts: Vec<&str>, first_id: u16) -> Self {
+        let queries = hosts
+            .into_iter()
+            .enumerate()
+            .map(|(index, host)| {
+                let mut q = (first_id + index as u16).to_be_bytes().to_vec();
+                q.extend_from_slice(&[1, 0, 0, 1, 0, 0, 0, 0, 0, 0]);
+                for label in host.split('.') {
+                    q.push(label.len() as u8);
+                    q.extend_from_slice(label.as_bytes());
+                }
+                q.extend_from_slice(&[0, 0, 1, 0, 1]);
+                q
+            })
+            .collect::<Vec<_>>();
+        Self {
+            answered: queries.is_empty(),
+            queries,
+            sent: 0,
+        }
+    }
+    fn next(&mut self) -> Option<&[u8]> {
+        if self.answered {
+            return None;
+        }
+        let i = self.sent % self.queries.len();
+        self.sent += 1;
+        Some(&self.queries[i])
+    }
+    fn receive(&mut self, response: &[u8]) {
+        // Accept late answers, but never a response for an unsent question.
+        self.answered |= self
+            .queries
+            .iter()
+            .take(self.sent)
+            .any(|q| matches_dns_answer(response, q));
+    }
+}
+
 fn dns_ready(
     addr: std::net::SocketAddr,
+    checks: crate::probes::RouteChecks,
     until: Instant,
     stop: &AtomicBool,
     alive: &mut (impl FnMut() -> bool + ?Sized),
 ) -> std::io::Result<bool> {
     let s = std::net::UdpSocket::bind("0.0.0.0:0")?;
     s.connect(addr)?;
-    let query = DNS_QUERY;
+    let mut groups = DnsGroup::prepare(checks);
     let mut b = [0; 1024];
     // Keep the same source port for late replies. A short receive timeout is
     // only for cancellation; it must not trigger a fresh upstream DNS query.
@@ -388,7 +435,11 @@ fn dns_ready(
     while !stop.load(Ordering::Acquire) && Instant::now() < until && alive() {
         let now = Instant::now();
         if now >= next {
-            s.send(query)?;
+            for group in &mut groups {
+                if let Some(query) = group.next() {
+                    s.send(query)?;
+                }
+            }
             next = now + backoff;
             backoff *= 2;
         }
@@ -398,10 +449,14 @@ fn dns_ready(
         }
         s.set_read_timeout(Some(remaining.min(Duration::from_millis(80))))?;
         match s.recv(&mut b) {
-            Ok(count) if dns_answer(&b[..count]) => {
-                return Ok(true);
+            Ok(count) => {
+                for group in &mut groups {
+                    group.receive(&b[..count]);
+                }
+                if groups.iter().all(|g| g.answered) {
+                    return Ok(true);
+                }
             }
-            Ok(_) => continue,
             Err(e)
                 if matches!(
                     e.kind(),
@@ -429,13 +484,13 @@ fn verify_bridge(
     stop: &AtomicBool,
     until: Instant,
     retry: Duration,
-    dns: std::net::SocketAddr,
+    (dns, checks): (std::net::SocketAddr, crate::probes::RouteChecks),
     alive: impl FnMut() -> bool,
     routed: impl Fn() -> bool,
     https: impl Fn(Instant) -> bool + Sync,
 ) -> Result<(), String> {
     verify_path(stop, until, retry, alive, routed, https, |alive| {
-        dns_ready(dns, until, stop, alive).unwrap_or(false)
+        dns_ready(dns, checks, until, stop, alive).unwrap_or(false)
     })
 }
 
@@ -514,10 +569,15 @@ struct DnsMode {
     secret: String,
 }
 impl DnsMode {
-    fn attach(cfg: &mut Value) -> Result<Self, String> {
+    fn attach(cfg: &mut Value, stop: &AtomicBool) -> Result<Self, String> {
         use std::hash::BuildHasher;
-        let socket =
-            std::net::TcpListener::bind("127.0.0.1:0").map_err(|_| "无法分配 TUN 控制端口")?;
+        let socket = crate::ingress::private_listener(stop).map_err(|_| {
+            if stop.load(Ordering::Acquire) {
+                "已取消"
+            } else {
+                "无法分配可用的 TUN 控制端口"
+            }
+        })?;
         let port = socket.local_addr().map_err(|_| "无法读取 TUN 端口")?.port();
         let random = std::collections::hash_map::RandomState::new();
         let secret = format!(
@@ -536,8 +596,7 @@ impl DnsMode {
         let send = || -> std::io::Result<bool> {
             use std::io::Read;
             let timeout = Duration::from_millis(380);
-            let mut s =
-                std::net::TcpStream::connect_timeout(&([127, 0, 0, 1], self.port).into(), timeout)?;
+            let (mut s, _) = crate::ingress::dial(self.port, timeout)?;
             s.set_read_timeout(Some(timeout))?;
             s.set_write_timeout(Some(timeout))?;
             write!(
@@ -684,7 +743,11 @@ impl Bridge {
         crate::core::validate_until(Engine::SingBox, &cfg, Some(stop))?;
         Ok(cfg)
     }
-    pub fn start(mut cfg: Value, stop: &AtomicBool) -> Result<Self, String> {
+    pub fn start(
+        mut cfg: Value,
+        checks: crate::probes::RouteChecks,
+        stop: &AtomicBool,
+    ) -> Result<Self, String> {
         if stop.load(Ordering::Acquire) {
             return Err("已取消".into());
         }
@@ -692,7 +755,7 @@ impl Bridge {
             return Err("Rain-TUN 已存在，未接管其他网卡".into());
         }
 
-        let controller = DnsMode::attach(&mut cfg)?;
+        let controller = DnsMode::attach(&mut cfg, stop)?;
         // Keep the controller token in memory only. Even a hard kill of
         // both Rain and the owner must leave no configuration in TEMP.
         let previous = adapter();
@@ -706,10 +769,10 @@ impl Bridge {
             stop,
             Instant::now() + READY_TIME,
             HTTPS_RETRY,
-            ([172, 19, 8, 2], 53).into(),
+            (([172, 19, 8, 2], 53).into(), checks),
             || bridge.alive(),
             || routes_match(dual),
-            |until| crate::probes::ready_until(0, stop, until).is_ok(),
+            |until| checks.tunnel(stop, until).is_ok(),
         )?;
         Ok(bridge)
     }
@@ -878,6 +941,53 @@ fn offline_bridge_does_not_skip_dns_or_https_under_retry() {
 
 #[cfg(test)]
 #[test]
+fn split_dns_rejects_crossed_and_unsent_answers_and_accepts_late_replies() {
+    let answer = |query: &[u8]| {
+        let mut r = query.to_vec();
+        r[2] = 0x81;
+        r[7] = 1;
+        r.extend_from_slice(&[192, 12, 0, 1, 0, 1, 0, 0, 0, 60, 0, 4, 192, 0, 2, 10]);
+        r
+    };
+    let plan = crate::probes::RouteChecks::for_profile(&Profile::default());
+    let [mut remote, mut direct] = DnsGroup::prepare(plan);
+    let first = answer(remote.next().unwrap());
+    let domestic = answer(direct.next().unwrap());
+    assert_ne!(first[..2], domestic[..2]);
+    direct.receive(&first);
+    remote.receive(&domestic);
+    assert!(!direct.answered && !remote.answered);
+    let second = answer(&remote.queries[1]);
+    remote.receive(&second);
+    assert!(!remote.answered);
+    direct.receive(&domestic);
+    assert!(direct.answered && direct.next().is_none());
+    remote.next().unwrap();
+    remote.receive(&first);
+    assert!(remote.answered && remote.next().is_none());
+    for route in [1, 2] {
+        let checks = crate::probes::RouteChecks::for_profile(&Profile {
+            route,
+            ..Default::default()
+        });
+        let [proxy, local] = DnsGroup::prepare(checks);
+        assert_eq!((proxy.answered, local.answered), (route == 2, route == 1));
+    }
+}
+
+#[cfg(test)]
+fn fixture_dns(addr: std::net::SocketAddr) -> (std::net::SocketAddr, crate::probes::RouteChecks) {
+    (
+        addr,
+        crate::probes::RouteChecks::for_profile(&Profile {
+            route: 2,
+            ..Default::default()
+        }),
+    )
+}
+
+#[cfg(test)]
+#[test]
 fn late_dns_survives_retransmission_and_delayed_routes() {
     for delay in [20, 700, 1650] {
         let socket = std::net::UdpSocket::bind("127.0.0.1:0").unwrap();
@@ -909,7 +1019,7 @@ fn late_dns_survives_retransmission_and_delayed_routes() {
             &stop,
             start + Duration::from_secs(3),
             Duration::ZERO,
-            addr,
+            fixture_dns(addr),
             || true,
             || start.elapsed() >= Duration::from_millis(100),
             |_| {
@@ -950,7 +1060,7 @@ fn fast_https_rejections_have_a_budget_and_do_not_repeat_good_dns() {
             &stop,
             start + Duration::from_secs(5),
             Duration::ZERO,
-            addr,
+            fixture_dns(addr),
             || true,
             || true,
             |_| {
@@ -979,7 +1089,7 @@ fn bridge_needs_routes_dns_and_https_and_honors_cancel() {
             &stop,
             deadline(),
             Duration::ZERO,
-            addr,
+            fixture_dns(addr),
             || true,
             || false,
             |_| panic!()
@@ -992,7 +1102,7 @@ fn bridge_needs_routes_dns_and_https_and_honors_cancel() {
             &stop,
             deadline(),
             Duration::ZERO,
-            addr,
+            fixture_dns(addr),
             || true,
             || true,
             |_| true
@@ -1005,7 +1115,7 @@ fn bridge_needs_routes_dns_and_https_and_honors_cancel() {
         &stop,
         deadline(),
         Duration::ZERO,
-        addr,
+        fixture_dns(addr),
         || true,
         || true,
         |until| {
@@ -1020,7 +1130,7 @@ fn bridge_needs_routes_dns_and_https_and_honors_cancel() {
         &stop,
         started + Duration::from_secs(8),
         HTTPS_RETRY,
-        addr,
+        fixture_dns(addr),
         || true,
         || true,
         |_| {
@@ -1103,27 +1213,49 @@ fn bridge_configs() {
 
 #[cfg(test)]
 #[test]
+fn cancelled_local_controller_does_not_publish_an_address() {
+    let mut cfg = json!({});
+    assert!(matches!(
+        DnsMode::attach(&mut cfg, &AtomicBool::new(true))
+            .err()
+            .as_deref(),
+        Some("已取消")
+    ));
+    assert_eq!(cfg, json!({}));
+}
+
+#[cfg(test)]
+#[test]
 #[ignore = "requires sing-box, isolated HTTP inbound; no TUN or system proxy"]
 fn bridge_process_releases_port() {
-    let p = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let p = crate::ingress::test_listener();
     let addr = p.local_addr().unwrap();
-    let cfg = json!({"inbounds":[{"type":"http","listen":"127.0.0.1","listen_port":addr.port()}],"outbounds":[{"type":"direct"}]});
+    let mut cfg = json!({"inbounds":[{"type":"http","listen":"127.0.0.1","listen_port":addr.port()}],"outbounds":[{"type":"direct"}]});
+    let controller = DnsMode::attach(&mut cfg, &AtomicBool::new(false)).unwrap();
+    let control_port = controller.port;
+    assert_ne!(control_port, addr.port());
     drop(p);
     let previous = adapter();
     let mut bridge = Bridge(
         KernelProcess::start(Engine::SingBox, false, true, &cfg, None, None).unwrap(),
-        None,
+        Some(controller),
         previous,
         false,
     );
     let start = Instant::now();
     while start.elapsed() < Duration::from_secs(4)
         && bridge.alive()
-        && std::net::TcpStream::connect(addr).is_err()
+        && crate::ingress::dial(addr.port(), Duration::from_millis(300)).is_err()
     {
         std::thread::sleep(Duration::from_millis(30))
     }
-    assert!(bridge.alive() && std::net::TcpStream::connect(addr).is_ok());
+    assert!(
+        bridge.alive() && crate::ingress::dial(addr.port(), Duration::from_millis(300)).is_ok()
+    );
+    for route in [1, 2, 0] {
+        bridge.change_route(route).unwrap();
+    }
     drop(bridge);
     assert!(std::net::TcpListener::bind(addr).is_ok());
+    assert!(std::net::TcpListener::bind(("127.0.0.1", control_port)).is_ok());
 }

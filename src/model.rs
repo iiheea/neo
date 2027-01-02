@@ -7,6 +7,44 @@ use std::{fs, io, path::Path};
 
 pub const SUBSCRIPTION_HISTORY: usize = 50;
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) struct LocalPorts {
+    pub socks: u16,
+    pub http: u16,
+}
+impl LocalPorts {
+    pub const DEFAULT: Self = Self {
+        socks: 10808,
+        http: 10809,
+    };
+    const MIN: u16 = 1024;
+
+    pub fn parse(socks: &str, http: &str) -> Result<Self, String> {
+        let read = |name: &str, value: &str| {
+            let text = value.trim();
+            if text.is_empty() {
+                return Err(format!("请填写 {name} 端口"));
+            }
+            if text.bytes().all(|c| c.is_ascii_digit())
+                && let Ok(port) = text.parse::<u16>()
+                && port >= Self::MIN
+            {
+                return Ok(port);
+            }
+            Err(format!("{name} 端口须为 {}–65535 的整数", Self::MIN))
+        };
+        let socks = read("SOCKS5", socks)?;
+        let http = read("HTTP", http)?;
+        if socks == http {
+            return Err("SOCKS5 和 HTTP 端口不能相同".into());
+        }
+        Ok(Self { socks, http })
+    }
+    pub fn apply(self, p: &mut Profile) {
+        (p.socks, p.http) = (self.socks, self.http);
+    }
+}
+
 #[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq, Eq)]
 pub enum Background {
     #[default]
@@ -94,7 +132,10 @@ pub struct Profile {
     // A missing preference is a legacy profile. An explicit "" means all
     // sources, even when a primary subscription is configured.
     pub node_scope: Option<String>,
+    #[serde(skip)]
     pub node_filter: usize,
+    #[serde(skip)]
+    pub(crate) had_saved_delays: bool,
     // A provider can withdraw the current endpoint while its streams are live.
     // It belongs to this session only, never to the refreshed list on disk.
     #[serde(skip)]
@@ -136,11 +177,12 @@ impl Default for Profile {
             selected: None,
             node_scope: None,
             node_filter: 0,
+            had_saved_delays: false,
             session_only: None,
             backups: vec![],
             route: 0,
-            socks: 10808,
-            http: 10809,
+            socks: LocalPorts::DEFAULT.socks,
+            http: LocalPorts::DEFAULT.http,
             dns: "223.5.5.5".into(),
             bypass_china: true,
             route_overrides: Default::default(),
@@ -235,7 +277,8 @@ impl Profile {
         p.optics.tint = p.optics.tint.clamp(0., 100.);
         p.optics.blur = p.optics.blur.clamp(0., 16.);
         p.optics.bezel = p.optics.bezel.clamp(0., 200.);
-        if p.socks < 1024 || p.http < 1024 || p.http == p.socks || p.route > 2 {
+        if p.socks < LocalPorts::MIN || p.http < LocalPorts::MIN || p.http == p.socks || p.route > 2
+        {
             return Err(io::ErrorKind::InvalidData.into());
         }
         p.interval = p.interval.clamp(1, 720);
@@ -259,6 +302,11 @@ impl Profile {
         });
         p.records.truncate(SUBSCRIPTION_HISTORY);
         for node in &mut p.nodes {
+            // Loading a pre-0.3.5 profile performs a one-time removal of stale
+            // readings. Do not clear confirmed exits or change the selection.
+            p.had_saved_delays |= node.real_ms != 0 || node.tcp_ms != 0;
+            node.real_ms = 0;
+            node.tcp_ms = 0;
             node.restore_endpoint();
         }
         p.normalize();
@@ -513,17 +561,6 @@ impl Profile {
             .collect();
         list.sort_by_key(|n| n.src_id != self.primary);
         list
-    }
-    pub fn ports(&mut self, socks: &str, http: &str) -> bool {
-        let (Ok(a), Ok(b)) = (socks.parse::<u16>(), http.parse::<u16>()) else {
-            return false;
-        };
-        if a < 1024 || b < 1024 || a == b {
-            return false;
-        }
-        self.socks = a;
-        self.http = b;
-        true
     }
 }
 pub fn now() -> u64 {

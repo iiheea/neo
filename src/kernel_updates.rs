@@ -157,7 +157,7 @@ impl RainApp {
             .filter(|_| {
                 self.network
                     .as_ref()
-                    .is_some_and(|n| n.healthy && !n.degraded)
+                    .is_some_and(|n| n.verified() && !n.degraded)
             })
             .map(|c| c.probe);
         let borrow = if self.core.is_none()
@@ -474,7 +474,7 @@ impl RainApp {
             && self
                 .network
                 .as_ref()
-                .is_some_and(|n| n.healthy && !n.degraded)
+                .is_some_and(|n| n.verified() && !n.degraded)
             && self.core.is_some()
             && self.stopping.is_none()
             && self.switching.is_none();
@@ -500,7 +500,7 @@ impl RainApp {
             self.inventory.refresh(ctx);
         }
         self.remind_kernels();
-        if self.job.is_some() || self.steam.running() || self.download.is_some() {
+        if self.job.is_some() || self.service_job.is_some() || self.download.is_some() {
             return;
         }
         for engine in Engine::ALL {

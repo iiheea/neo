@@ -35,7 +35,14 @@ struct Lock(HANDLE);
 impl Lock {
     fn get() -> Result<Self> {
         unsafe {
-            let h = CreateMutexW(null(), 0, wide(r"Local\Rain-System-Proxy-Lease").as_ptr());
+            let name = r"Local\Rain-System-Proxy-Lease";
+            #[cfg(test)]
+            let name = if tests::simulating() {
+                r"Local\Rain-Offline-Test-Lease"
+            } else {
+                name
+            };
+            let h = CreateMutexW(null(), 0, wide(name).as_ptr());
             if h.is_null() {
                 return Err(io::Error::last_os_error());
             }
@@ -259,6 +266,17 @@ struct Journal {
     owned: State,
 }
 impl Journal {
+    fn owned_by_rain(&self) -> bool {
+        let Some(port) = self.owned.values[0]
+            .rsplit_once(':')
+            .and_then(|(_, p)| p.parse::<u16>().ok())
+            .filter(|&p| p != 0)
+        else {
+            return false;
+        };
+        let expected = State::for_port(port);
+        self.owned.values[0] == expected.values[0] && self.owned.reg[1] == expected.reg[1]
+    }
     fn restorable(&self, now: &State) -> bool {
         let (a, b) = (&self.original, &self.owned);
         (now.flags == a.flags || now.flags == b.flags)
@@ -371,6 +389,9 @@ fn discard_pending(path: &Path) -> Result<()> {
 fn rollback(path: &Path) -> Result<()> {
     if path.try_exists()? {
         let last: Journal = serde_json::from_reader(fs::File::open(path)?.take(1024 * 1024))?;
+        if !last.owned_by_rain() {
+            return Err(io::Error::other("无法确认恢复记录中的代理属于 Rain"));
+        }
         last.restore(path)?;
     }
     discard_pending(path)
@@ -438,8 +459,8 @@ fn connection_matches(server: &str) -> Result<bool> {
         WINHTTP_CURRENT_USER_IE_PROXY_CONFIG, WinHttpGetIEProxyConfigForCurrentUser,
     };
     #[cfg(test)]
-    if tests::simulating() {
-        return Ok(true);
+    if let Some(matched) = tests::simulated_connection() {
+        return Ok(matched);
     }
     let expected = wide(server);
     // SAFETY: WinHTTP fills this structure with separately GlobalAlloc'd
@@ -491,6 +512,9 @@ pub struct Lease {
     log: Journal,
     path: PathBuf,
     _owner: fs::File,
+    // The exclusive owner lock serializes Rain processes. Keep the actual
+    // rollback record readable but non-writable and non-deletable too.
+    record: Option<fs::File>,
 }
 impl Lease {
     pub fn enable(path: &Path, port: u16, stop: &std::sync::atomic::AtomicBool) -> Result<Self> {
@@ -536,11 +560,27 @@ impl Lease {
             fs::remove_file(path)?;
             return Err(e);
         }
-        if let Err(e) = log
-            .owned
-            .write_changes(Some(&log.original))
-            .and_then(|_| check_cancel())
-        {
+        let record = fs::OpenOptions::new()
+            .read(true)
+            .share_mode(1) // FILE_SHARE_READ
+            .open(path)?;
+        let publish = || -> Result<()> {
+            log.owned.write_changes(Some(&log.original))?;
+            // The active Windows connection may use different settings
+            // from the LAN. Do not acknowledge or overwrite that connection.
+            for attempt in 0..3 {
+                check_cancel()?;
+                if connection_matches(&log.owned.values[0])? {
+                    return check_cancel();
+                }
+                if attempt < 2 {
+                    std::thread::sleep(std::time::Duration::from_millis(50));
+                }
+            }
+            Err(io::Error::other("当前网络未采用 Rain 的代理地址"))
+        };
+        if let Err(e) = publish() {
+            drop(record);
             log.restore(path)?;
             return Err(e);
         }
@@ -548,6 +588,7 @@ impl Lease {
             log,
             path: path.into(),
             _owner: owner,
+            record: Some(record),
         })
     }
     pub(crate) fn inspect(&self, repair: bool) -> Result<Check> {
@@ -571,12 +612,15 @@ impl Lease {
             Check::DifferentConnection
         })
     }
-    pub fn close(&self) -> Result<()> {
-        let _lock = Lock::get()?;
-        if self.path.try_exists()? {
-            self.log.restore(&self.path)?
+    pub fn close(&mut self) -> Result<()> {
+        if self.record.is_none() {
+            return Ok(());
         }
-        Ok(())
+        let _lock = Lock::get()?;
+        drop(self.record.take());
+        // Even if a cleanup tool races the handle release, restore from
+        // the live snapshot. The owner retries any remaining journal.
+        self.log.restore(&self.path)
     }
 }
 impl Drop for Lease {
@@ -585,15 +629,18 @@ impl Drop for Lease {
     }
 }
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     // Only this test thread sees the temporary state. All production lease,
     // journal, owner/EOF and recovery code stays on its normal path.
     thread_local! {
         static SIM: std::cell::RefCell<Option<PathBuf>> = const { std::cell::RefCell::new(None) };
     }
-    pub(super) fn simulating() -> bool {
+    pub(crate) fn simulating() -> bool {
         SIM.with_borrow(Option::is_some)
+    }
+    pub(super) fn simulated_connection() -> Option<bool> {
+        SIM.with_borrow(|p| p.as_ref().map(|dir| !dir.join("mismatch").exists()))
     }
     pub(super) fn simulated_read() -> Option<Result<State>> {
         SIM.with_borrow(|p| {
@@ -641,14 +688,105 @@ mod tests {
         })
     }
 
+    pub(crate) fn test_owner(journal: &Path, cmd: &mut std::process::Command) -> bool {
+        let Some(root) = journal.parent() else {
+            return false;
+        };
+        if root.parent() != Some(std::env::temp_dir().as_path())
+            || !root
+                .file_name()
+                .is_some_and(|n| n.to_string_lossy().starts_with("rain-sim-owner-"))
+            || !root.join("views").is_file()
+        {
+            return false;
+        }
+        // A failed helper launch must also recover against the fixture.
+        SIM.set(Some(root.to_owned()));
+        cmd.args([
+            "--exact",
+            "--ignored",
+            "proxy::tests::isolated_owner",
+            "--nocapture",
+        ])
+        .env("RAIN_TEST_OWNER_DIR", root);
+        true
+    }
+
+    pub(crate) fn simulated_profile(mismatch: bool, test: impl FnOnce(PathBuf)) {
+        static NEXT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+        let id = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        let root = std::env::temp_dir().join(format!("rain-sim-owner-{}-{id}", std::process::id()));
+        fs::create_dir(&root).unwrap();
+        let journal = root.join("system-proxy.json");
+        let original = State::for_port(21456);
+        fs::write(root.join("views"), serde_json::to_vec(&original).unwrap()).unwrap();
+        if mismatch {
+            fs::write(root.join("mismatch"), b"1").unwrap();
+        }
+        let previous = SIM.replace(Some(root.clone()));
+        test(journal.clone());
+        SIM.set(previous);
+        let restored: State =
+            serde_json::from_slice(&fs::read(root.join("views")).unwrap()).unwrap();
+        assert!(restored == original);
+        for ext in ["json", "pending", "lock"] {
+            assert!(!journal.with_extension(ext).exists());
+        }
+        fs::remove_file(root.join("views")).unwrap();
+        if mismatch {
+            fs::remove_file(root.join("mismatch")).unwrap();
+        }
+        fs::remove_dir(root).unwrap();
+    }
+
     #[test]
     #[ignore = "subprocess only: file-backed simulated LAN and registry"]
     fn isolated_owner() {
         let root = PathBuf::from(std::env::var_os("RAIN_TEST_OWNER_DIR").unwrap());
         assert!(root.starts_with(std::env::temp_dir()) && root.join("views").is_file());
         SIM.set(Some(root.clone()));
+        println!();
         assert!(crate::net_guard::run(&root.join("system-proxy.json")));
     }
+    #[test]
+    fn live_recovery_record_survives_cleanup_tools_and_is_released_on_close() {
+        simulated_profile(false, |path| {
+            let mut lease =
+                Lease::enable(&path, 18892, &std::sync::atomic::AtomicBool::new(false)).unwrap();
+            let record = fs::read(&path).unwrap();
+            assert!(fs::remove_file(&path).is_err());
+            assert!(fs::write(&path, b"").is_err());
+            assert_eq!(fs::read(&path).unwrap(), record);
+            lease.close().unwrap();
+            lease.close().unwrap();
+            assert!(!path.exists());
+        });
+    }
+
+    #[test]
+    fn recovery_refuses_unknown_endpoints_and_retries_transient_lock_failure() {
+        simulated_profile(false, |path| {
+            let mut log = sample();
+            log.original = State::read().unwrap();
+            log.owned.values[0] = "another-proxy.invalid:18892".into();
+            fs::write(&path, serde_json::to_vec(&log).unwrap()).unwrap();
+            assert!(recover(&path).is_err() && path.exists());
+            assert!(State::read().unwrap() == log.original);
+            log.owned = State::for_port(18892);
+            fs::write(&path, serde_json::to_vec(&log).unwrap()).unwrap();
+            log.owned.write().unwrap();
+            let lock = exclusive(&path).unwrap();
+            let release = std::thread::spawn(move || {
+                std::thread::sleep(std::time::Duration::from_millis(120));
+                drop(lock);
+            });
+            crate::recovery::recover(&path).unwrap();
+            release.join().unwrap();
+            assert!(State::read().unwrap() == log.original && !path.exists());
+            crate::recovery::recover(&path).unwrap();
+        });
+    }
+
     #[test]
     fn interrupted_takeover_restores_both_views() {
         use std::{

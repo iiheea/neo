@@ -16,14 +16,23 @@ const EXIT_TTL: Duration = Duration::from_secs(15 * 60);
 pub(crate) const SITE_TTL: Duration = Duration::from_secs(120);
 const SITE_COUNT: usize = crate::model::SITES.len();
 
-// Live observations stay in memory. A display name, country flag, or recycled
-// listener port alone never identifies a network path.
+mod cache;
+const MAX_PATHS: usize = 32;
+
+// Only short-lived exits survive a clean shutdown. Site results stay in RAM.
+// A name, country flag or recycled listener port alone cannot identify a path.
+#[derive(serde::Serialize, serde::Deserialize)]
+struct ExitRecord {
+    measured_ms: u64,
+    ip: String,
+    country: String,
+}
 #[derive(Default)]
 pub(crate) struct LiveCache(std::collections::VecDeque<Observation>);
 struct Observation {
     key: [u8; 32],
-    exit: Option<(Instant, String, String)>,
-    sites: [[Option<(Instant, i32)>; SITE_COUNT]; 2],
+    exit: Option<(Instant, ExitRecord)>,
+    sites: [Option<(Instant, i32)>; SITE_COUNT],
 }
 impl LiveCache {
     pub fn select(&mut self, p: &Profile, engine: &str, now: Instant) -> Option<(String, String)> {
@@ -61,16 +70,16 @@ impl LiveCache {
         self.0.retain_mut(|o| {
             if o.exit
                 .as_ref()
-                .is_some_and(|(at, _, _)| now.saturating_duration_since(*at) >= EXIT_TTL)
+                .is_some_and(|(at, _)| now.saturating_duration_since(*at) >= EXIT_TTL)
             {
                 o.exit = None;
             }
-            for site in o.sites.iter_mut().flatten() {
+            for site in &mut o.sites {
                 if site.is_some_and(|(at, _)| now.saturating_duration_since(at) >= SITE_TTL) {
                     *site = None;
                 }
             }
-            o.exit.is_some() || o.sites.iter().flatten().any(Option::is_some)
+            o.exit.is_some() || o.sites.iter().any(Option::is_some)
         });
         let entry = self
             .0
@@ -80,19 +89,26 @@ impl LiveCache {
             .unwrap_or(Observation {
                 key,
                 exit: None,
-                sites: [[None; SITE_COUNT]; 2],
+                sites: [None; SITE_COUNT],
             });
         let hit = entry
             .exit
             .as_ref()
-            .map(|(_, ip, region)| (ip.clone(), region.clone()));
+            .map(|(_, sample)| (sample.ip.clone(), sample.country.clone()));
         self.0.push_front(entry);
-        self.0.truncate(32);
+        self.0.truncate(MAX_PATHS);
         hit
     }
     pub fn remember_exit(&mut self, now: Instant, ip: &str, country: &str) {
         if let Some(o) = self.0.front_mut() {
-            o.exit = Some((now, ip.into(), country.into()));
+            o.exit = Some((
+                now,
+                ExitRecord {
+                    measured_ms: cache::wall_ms(),
+                    ip: ip.into(),
+                    country: country.into(),
+                },
+            ));
         }
     }
     pub fn forget_exit(&mut self) {
@@ -102,27 +118,22 @@ impl LiveCache {
     }
     pub fn forget_sites(&mut self) {
         if let Some(o) = self.0.front_mut() {
-            o.sites = [[None; SITE_COUNT]; 2];
+            o.sites = [None; SITE_COUNT];
         }
     }
-    pub fn forget_mode(&mut self, mode: usize) {
-        if let Some(o) = self.0.front_mut() {
-            o.sites[mode] = [None; SITE_COUNT];
-        }
+    pub fn observed(&self) -> [Option<Instant>; SITE_COUNT] {
+        self.0
+            .front()
+            .map_or([None; SITE_COUNT], |o| o.sites.map(|v| v.map(|(at, _)| at)))
     }
-    pub fn observed(&self, mode: usize) -> [Option<Instant>; SITE_COUNT] {
-        self.0.front().map_or([None; SITE_COUNT], |o| {
-            o.sites[mode].map(|v| v.map(|(at, _)| at))
-        })
-    }
-    pub fn sites(&self, mode: usize) -> [i32; SITE_COUNT] {
+    pub fn sites(&self) -> [i32; SITE_COUNT] {
         self.0.front().map_or([0; SITE_COUNT], |o| {
-            o.sites[mode].map(|v| v.map_or(0, |(_, ms)| ms))
+            o.sites.map(|v| v.map_or(0, |(_, ms)| ms))
         })
     }
-    pub fn remember_site(&mut self, mode: usize, i: usize, ms: i32, now: Instant) {
+    pub fn remember_site(&mut self, i: usize, ms: i32, now: Instant) {
         if let Some(o) = self.0.front_mut() {
-            o.sites[mode][i] = (ms > 0).then_some((now, ms));
+            o.sites[i] = (ms > 0).then_some((now, ms));
         }
     }
 }
@@ -540,11 +551,11 @@ mod tests {
         let mut cache = LiveCache::default();
         assert!(cache.select(p, "sing-box", now).is_none());
         cache.remember_exit(now, "192.0.2.1", "FR");
-        cache.remember_site(0, 1, 42, now);
-        cache.remember_site(0, 2, -1, now);
-        assert_eq!(cache.sites(0)[1], 42);
-        assert_eq!(cache.sites(0)[2], 0);
-        assert_eq!(cache.sites(1), [0; SITE_COUNT]);
+        cache.remember_site(1, 42, now);
+        cache.remember_site(2, -1, now);
+        assert_eq!(cache.sites()[1], 42);
+        assert_eq!(cache.sites()[2], 0);
+        assert_eq!(cache.observed()[1], Some(now));
         assert!(cache.select(p, "xray", now).is_none());
         p.route = 1;
         assert!(cache.select(p, "sing-box", now).is_none());
@@ -556,7 +567,7 @@ mod tests {
             cache.select(p, "sing-box", now + SITE_TTL).unwrap().0,
             "192.0.2.1"
         );
-        assert_eq!(cache.sites(0), [0; SITE_COUNT]);
+        assert_eq!(cache.sites(), [0; SITE_COUNT]);
         assert!(cache.select(p, "sing-box", now + EXIT_TTL).is_none());
         cache.remember_exit(now + EXIT_TTL, "192.0.2.2", "US");
         p.nodes[0].link.push_str("#changed");

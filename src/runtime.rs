@@ -1,4 +1,3 @@
-pub use crate::probes::health;
 use crate::{model::*, parser::*};
 use std::{
     net::{TcpStream, ToSocketAddrs},
@@ -13,6 +12,119 @@ use std::{
 };
 use url::Url;
 
+// A cancelled job may still be closing its private kernel when another starts.
+// Share the cap across jobs so repeated clicks cannot multiply the workload.
+const WEB_LANES: usize = 4;
+const TCP_LANES: usize = 6;
+static TCP_SLOTS: Slots = Slots::new(TCP_LANES);
+static WEB_SLOTS: Slots = Slots::new(WEB_LANES);
+pub(crate) struct Slots(std::sync::atomic::AtomicUsize);
+pub(crate) struct Permit<'a>(&'a Slots);
+impl Slots {
+    pub(crate) const fn new(count: usize) -> Self {
+        Self(std::sync::atomic::AtomicUsize::new(count))
+    }
+    pub(crate) fn try_take(&self) -> Option<Permit<'_>> {
+        self.0
+            .fetch_update(Ordering::AcqRel, Ordering::Acquire, |n| n.checked_sub(1))
+            .ok()
+            .map(|_| Permit(self))
+    }
+}
+impl Drop for Permit<'_> {
+    fn drop(&mut self) {
+        self.0.0.fetch_add(1, Ordering::Release);
+    }
+}
+
+fn run_nodes<T: Send>(
+    nodes: Vec<T>,
+    tcp_only: bool,
+    stop: &AtomicBool,
+    measure: impl Fn(T) + Sync,
+) {
+    let (limit, slots) = if tcp_only {
+        (TCP_LANES, &TCP_SLOTS)
+    } else {
+        (WEB_LANES, &WEB_SLOTS)
+    };
+    let lanes = nodes.len().min(limit);
+    let pending = std::sync::Mutex::new(nodes.into_iter());
+    std::thread::scope(|scope| {
+        for _ in 0..lanes {
+            scope.spawn(|| {
+                while !stop.load(Ordering::Acquire) {
+                    let Some(node) = pending.lock().unwrap().next() else {
+                        break;
+                    };
+                    let _slot = loop {
+                        if stop.load(Ordering::Acquire) {
+                            return;
+                        }
+                        if let Some(permit) = slots.try_take() {
+                            break permit;
+                        }
+                        std::thread::sleep(Duration::from_millis(12));
+                    };
+                    if !stop.load(Ordering::Acquire) {
+                        measure(node);
+                    }
+                }
+            });
+        }
+    });
+}
+
+// The overview and the full sheet share a queue. Each lane owns its client.
+// Tests inject an in-memory transport through the same dispatch and result path.
+pub(crate) fn run_services<Check>(
+    path: crate::probes::ServicePath,
+    pending: [bool; SITES.len()],
+    stagger: bool,
+    stop: &AtomicBool,
+    make: impl Fn(crate::probes::ServicePath) -> Check + Sync,
+    send: impl Fn(Event) + Sync,
+) where
+    Check: FnMut(&str, &AtomicBool) -> i32,
+{
+    let total = pending.iter().filter(|&&needed| needed).count();
+    let order = [0, 8, 1, 9, 2, 10, 3, 11, 4, 5, 6, 7];
+    let queue = std::sync::Mutex::new(order.into_iter().filter(|&i| pending[i]));
+    let lanes = if stagger && total <= OVERVIEW_SITES {
+        2
+    } else {
+        4
+    };
+    std::thread::scope(|scope| {
+        for lane in 0..total.min(lanes) {
+            let (queue, make, send) = (&queue, &make, &send);
+            scope.spawn(move || {
+                if stagger {
+                    for _ in 0..(20 + lane * 8) {
+                        if stop.load(Ordering::Acquire) {
+                            return;
+                        }
+                        std::thread::sleep(Duration::from_millis(50));
+                    }
+                }
+                if stop.load(Ordering::Acquire) {
+                    return;
+                }
+                let mut check = make(path);
+                while !stop.load(Ordering::Acquire) {
+                    let Some(i) = queue.lock().unwrap().next() else {
+                        break;
+                    };
+                    let result = check(SITES[i].1, stop);
+                    if !stop.load(Ordering::Acquire) {
+                        send(Event::Site(i, result, Instant::now()));
+                    }
+                }
+            });
+        }
+    });
+}
+
 pub enum Event {
     Ping(String, i32, bool),
     Site(usize, i32, Instant),
@@ -22,9 +134,14 @@ pub enum Event {
 }
 pub enum Job {
     Test(Vec<ProxyNode>, Box<Profile>),
+    LiveDelay {
+        id: String,
+        probe: u16,
+        tcp_endpoint: Option<(String, u16)>,
+    },
     NodeExits(Vec<ProxyNode>, Box<Profile>),
     Services {
-        port: u16,
+        path: crate::probes::ServicePath,
         pending: [bool; SITES.len()],
         stagger: bool,
     },
@@ -72,6 +189,7 @@ impl Worker {
         let kernels = job.kernels();
         let (total, kind, scope) = match &job {
             Job::Test(nodes, _) => (nodes.len(), "test", String::new()),
+            Job::LiveDelay { id, .. } => (1, "live-delay", id.clone()),
             Job::NodeExits(nodes, _) => (nodes.len(), "node-exits", String::new()),
             Job::Services { pending, .. } => (
                 pending.iter().filter(|&&needed| needed).count(),
@@ -106,63 +224,57 @@ impl Worker {
                         send(Event::NodeExit(index, result));
                     }
                 }
+                Job::LiveDelay {
+                    id,
+                    probe,
+                    tcp_endpoint,
+                } => {
+                    // The live kernel's private probe always uses the selected
+                    // node, even in direct mode. No new kernel or lease needed.
+                    let tcp_only = tcp_endpoint.is_some();
+                    run_nodes(vec![id], tcp_only, &stop, |id| {
+                        let ms = match &tcp_endpoint {
+                            Some((host, port)) => tcp(host, *port),
+                            None => crate::probes::latency_until(
+                                probe,
+                                &stop,
+                                Instant::now() + Duration::from_secs(9),
+                            )
+                            .unwrap_or(-1),
+                        };
+                        send(Event::Ping(id, ms, tcp_only));
+                    });
+                }
                 Job::Test(nodes, mut p) => {
                     p.socks = 0;
                     p.http = 0;
                     p.route = 1;
                     let tcp_only = p.tcp_only;
-                    let pending = std::sync::Mutex::new(nodes.into_iter());
-                    std::thread::scope(|scope| {
-                        for _ in 0..total.min(if tcp_only { 6 } else { 2 }) {
-                            scope.spawn(|| {
-                                while !stop.load(Ordering::Acquire) {
-                                    let Some(n) = pending.lock().unwrap().next() else {
-                                        break;
-                                    };
-                                    let ms = if tcp_only {
-                                        tcp(&n.server, n.port)
-                                    } else {
-                                        crate::core::measure(&p, &n, &stop).unwrap_or(-1)
-                                    };
-                                    send(Event::Ping(n.id, ms, tcp_only));
-                                }
-                            });
-                        }
+                    run_nodes(nodes, tcp_only, &stop, |n| {
+                        let ms = if tcp_only {
+                            tcp(&n.server, n.port)
+                        } else {
+                            crate::core::measure(&p, &n, &stop).unwrap_or(-1)
+                        };
+                        send(Event::Ping(n.id, ms, tcp_only));
                     });
                 }
                 Job::Services {
-                    port,
+                    path,
                     pending,
                     stagger,
                 } => {
-                    let pending = std::sync::Mutex::new(
-                        SITES.into_iter().enumerate().filter(|(i, _)| pending[*i]),
+                    run_services(
+                        path,
+                        pending,
+                        stagger,
+                        &stop,
+                        |path| {
+                            let mut probe = crate::probes::ServiceProbe::on_path(path);
+                            move |url: &str, cancel: &AtomicBool| probe.check(url, cancel)
+                        },
+                        send,
                     );
-                    std::thread::scope(|scope| {
-                        for lane in 0..total.min(2) {
-                            let pending = &pending;
-                            let stop = &stop;
-                            let send = &send;
-                            scope.spawn(move || {
-                                // Let TUN setup and the live IP request settle first.
-                                if stagger {
-                                    for _ in 0..(20 + lane * 8) {
-                                        if stop.load(Ordering::Acquire) {
-                                            return;
-                                        }
-                                        std::thread::sleep(Duration::from_millis(50));
-                                    }
-                                }
-                                let mut probe = crate::probes::ServiceProbe::new(port);
-                                while !stop.load(Ordering::Acquire) {
-                                    let Some((i, (_, url))) = pending.lock().unwrap().next() else {
-                                        break;
-                                    };
-                                    send(Event::Site(i, probe.check(url, stop), Instant::now()));
-                                }
-                            });
-                        }
-                    });
                 }
                 Job::Refresh(s, automatic, proxy) => {
                     let start = Instant::now();
@@ -267,6 +379,165 @@ mod result_tests {
             scope: String::new(),
         });
         tx
+    }
+
+    #[test]
+    fn legacy_results_clear_once_without_changing_subscriptions_or_exits() {
+        let path =
+            std::env::temp_dir().join(format!("rain-legacy-delays-{}.json", std::process::id()));
+        let mut p = Profile::default();
+        p.subs.push(Subscription {
+            id: "one".into(),
+            name: "source".into(),
+            enabled: true,
+            updated: 1,
+            attempted: 1,
+            partial: false,
+            usage: Default::default(),
+            url: "https://example.invalid/sub".into(),
+        });
+        p.nodes = parse_share_links(
+            "socks5://192.0.2.1:31001#A\nsocks5://192.0.2.2:31002#B\nsocks5://192.0.2.3:31003#C",
+            Some("one".into()),
+            "source",
+        );
+        p.selected = Some(p.nodes[2].id.clone());
+        p.node_scope = Some("one".into());
+        p.tcp_only = true;
+        p.backups = vec![p.nodes[0].id.clone()];
+        assert!(Profile::record_exit(&mut p.nodes[1], "NZ"));
+        p.normalize();
+        let original = serde_json::to_value(&p).unwrap();
+        let mut legacy = original.clone();
+        legacy["node_filter"] = 2.into();
+        for (i, (web, tcp)) in [(-1, 0), (0, 88), (178, -1)].into_iter().enumerate() {
+            legacy["nodes"][i]["real_ms"] = web.into();
+            legacy["nodes"][i]["tcp_ms"] = tcp.into();
+        }
+        std::fs::write(&path, serde_json::to_vec(&legacy).unwrap()).unwrap();
+        let mut app = crate::app::RainApp::load(path.clone());
+        assert!(!app.readonly && app.dirty && app.p.had_saved_delays);
+        assert_eq!(app.p.node_filter, 0);
+        assert!(app.p.nodes.iter().all(|n| (n.real_ms, n.tcp_ms) == (0, 0)));
+        assert_eq!(app.catalog().groups[0].1, [0, 1, 2]);
+        assert_eq!(serde_json::to_value(&app.p).unwrap(), original);
+        app.p.nodes[0].tcp_ms = -1;
+        app.p.nodes[1].real_ms = 60;
+        app.p.nodes[2].tcp_ms = 25;
+        app.p.node_filter = 1;
+        eframe::App::on_exit(&mut app);
+        let raw: serde_json::Value =
+            serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+        assert_eq!(raw, original);
+        let mut reopened = crate::app::RainApp::load(path.clone());
+        std::fs::remove_file(path).unwrap();
+        assert!(!reopened.dirty && !reopened.p.had_saved_delays);
+        assert_eq!(reopened.catalog().groups[0].1, [0, 1, 2]);
+        assert_eq!(reopened.p.selected, p.selected);
+        assert!(reopened.p.nodes[1].exit.confirmed);
+    }
+
+    #[test]
+    fn node_queue_handles_empty_single_cancelled_and_repeated_batches() {
+        use std::sync::atomic::AtomicUsize;
+        for tcp in [true, false] {
+            let stop = AtomicBool::new(false);
+            run_nodes(Vec::<u8>::new(), tcp, &stop, |_| panic!("empty"));
+            let count = AtomicUsize::new(0);
+            run_nodes(vec![42], tcp, &stop, |n| {
+                assert_eq!(n, 42);
+                count.fetch_add(1, Ordering::AcqRel);
+            });
+            assert_eq!(count.swap(0, Ordering::AcqRel), 1);
+            for _ in 0..10 {
+                stop.store(false, Ordering::Release);
+                run_nodes((0..100).collect(), tcp, &stop, |_| {
+                    count.fetch_add(1, Ordering::AcqRel);
+                    stop.store(true, Ordering::Release);
+                });
+                assert!(
+                    (1..=if tcp { TCP_LANES } else { WEB_LANES })
+                        .contains(&count.swap(0, Ordering::AcqRel))
+                );
+                run_nodes(vec![1], tcp, &stop, |_| panic!("already cancelled"));
+            }
+        }
+    }
+
+    #[test]
+    fn overlapping_jobs_share_limits_and_leave_no_running_work() {
+        use std::sync::atomic::AtomicUsize;
+        for tcp in [false, true] {
+            let active = AtomicUsize::new(0);
+            let peak = AtomicUsize::new(0);
+            let finished = AtomicUsize::new(0);
+            let measure = |_: usize| {
+                let n = active.fetch_add(1, Ordering::SeqCst) + 1;
+                peak.fetch_max(n, Ordering::SeqCst);
+                std::thread::sleep(Duration::from_millis(8));
+                active.fetch_sub(1, Ordering::SeqCst);
+                finished.fetch_add(1, Ordering::SeqCst);
+            };
+            std::thread::scope(|scope| {
+                for _ in 0..3 {
+                    scope.spawn(|| {
+                        run_nodes((0..16).collect(), tcp, &AtomicBool::new(false), measure)
+                    });
+                }
+            });
+            let limit = if tcp { TCP_LANES } else { WEB_LANES };
+            assert!(peak.load(Ordering::Acquire) <= limit);
+            assert_eq!(active.load(Ordering::Acquire), 0);
+            assert_eq!(finished.load(Ordering::Acquire), 48);
+            println!(
+                "tcp={tcp} peak={} finished=48 active=0",
+                peak.load(Ordering::Acquire)
+            );
+        }
+    }
+
+    #[test]
+    fn synthetic_two_and_four_lane_queues_return_the_same_rows() {
+        use std::sync::atomic::AtomicUsize;
+        // Same synthetic per-node cost for both dispatchers. No sockets,
+        // process launches or system settings are involved.
+        let run = |legacy: bool| {
+            let start = Instant::now();
+            let results = std::sync::Mutex::new(Vec::new());
+            let measure = |i: usize| {
+                std::thread::sleep(Duration::from_millis([24, 32, 40][i % 3]));
+                let ms = if i == 11 { -1 } else { i as i32 + 50 };
+                results.lock().unwrap().push((i, ms));
+            };
+            if legacy {
+                let index = AtomicUsize::new(0);
+                std::thread::scope(|scope| {
+                    for _ in 0..2 {
+                        scope.spawn(|| {
+                            loop {
+                                let i = index.fetch_add(1, Ordering::AcqRel);
+                                if i >= 18 {
+                                    break;
+                                }
+                                measure(i);
+                            }
+                        });
+                    }
+                });
+            } else {
+                run_nodes((0..18).collect(), false, &AtomicBool::new(false), measure);
+            }
+            let elapsed = start.elapsed().as_millis();
+            let mut rows = results.into_inner().unwrap();
+            rows.sort_unstable();
+            (elapsed, rows)
+        };
+        let (old, expected) = run(true);
+        let (new, rows) = run(false);
+        assert_eq!(expected, rows);
+        assert_eq!(rows.len(), 18);
+        assert_eq!(rows.iter().filter(|(_, ms)| *ms > 0).count(), 17);
+        println!("synthetic 18 rows, identical outcomes, two_lanes_ms={old} four_lanes_ms={new}");
     }
 
     #[test]
@@ -477,7 +748,7 @@ mod result_tests {
         assert_eq!(app.p.selected.as_ref(), Some(&ids[0]));
     }
     #[test]
-    fn partial_latency_survives_close_stop_or_interrupted_worker() {
+    fn partial_latency_stays_in_session_after_stop_or_interrupted_worker() {
         let ctx = egui::Context::default();
         for case in ["close", "stop", "closed"] {
             let path = std::env::temp_dir().join(format!(
@@ -495,6 +766,8 @@ mod result_tests {
             p.normalize();
             p.save_new(&path).unwrap();
             let mut app = crate::app::RainApp::load(path.clone());
+            assert_eq!(app.p.nodes[1].real_ms, 0);
+            app.p.nodes[1].real_ms = 551;
             let initial = app.catalog();
             assert_eq!(initial.groups[0].1, [1, 0]);
             let (tx, rx) = mpsc::channel();
@@ -529,8 +802,10 @@ mod result_tests {
             assert_eq!(app.catalog().groups[0].1, [0, 1], "{case}");
             let saved = Profile::read(&path).unwrap();
             std::fs::remove_file(path).unwrap();
-            assert_eq!(saved.nodes[0].real_ms, 284, "{case}");
-            assert_eq!(saved.nodes[1].real_ms, 551, "{case}");
+            assert_eq!(saved.nodes[0].real_ms, 0, "{case}");
+            assert_eq!(saved.nodes[1].real_ms, 0, "{case}");
+            assert!(!saved.had_saved_delays);
+            assert_eq!(app.p.nodes[0].real_ms, 284);
         }
     }
     #[test]

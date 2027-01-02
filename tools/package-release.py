@@ -7,6 +7,7 @@ args.add_argument("--output",type=Path,help="stage and verify a separate candida
 args.add_argument("--legacy",type=Path,default=root/"package",help="directory containing runtime/ from the Windows distribution")
 args.add_argument("--compiler",type=Path,default=Path("ISCC.exe"))
 args.add_argument("--extract",type=Path,default=Path("innounp.exe"))
+args.add_argument("--reuse-rules",action="store_true",help="copy the four previously verified rule files without executing Rain or a kernel")
 opt=args.parse_args()
 opt.legacy=opt.legacy.resolve()
 target="x86_64-pc-windows-msvc"
@@ -48,12 +49,37 @@ with tempfile.TemporaryDirectory(dir=dest,prefix="build-") as tmp:
     for name in runtime_files:
         shutil.copy2(opt.legacy/"runtime"/name,runtime/name)
 
-    run(stage/"Rain.exe","--prepare-rules",cwd=stage)
+    if opt.reuse_rules:
+        for name in ("cn-ip.srs","cn-site.srs","cn-ip.sha256","cn-site.sha256"):
+            source=opt.legacy/"runtime"/name
+            if sha(source)!=payload[f"runtime/{name}"]:
+                raise SystemExit(f"Rule file differs from installer/payload.json: {name}")
+            shutil.copy2(source,runtime/name)
+    else:
+        run(stage/"Rain.exe","--prepare-rules",cwd=stage)
     (stage/"Rain.installed").write_text(v+"\n")
     (stage/"README.md").write_text(f"""# Rain {v} · Windows x64
 
 安装前先从托盘退出 Rain。首次启动会读取同一 Windows 用户原有的 Rain 0.3.1 配置，
 新配置位于 %APPDATA%\\Rain\\native，旧文件保留供回退使用。修改只保存到新版。
+
+## 恢复网络
+
+右键托盘中的 Rain 选择「断开并恢复网络」。若界面卡住，可从开始菜单打开「Rain 恢复网络」，
+或以启动 Rain 时的权限运行 Rain.exe --restore-network。工具会停止本次网络接管，保留其他软件的新设置。
+若提示恢复尚未确认，请保留 system-proxy.json 并稍后重试。
+
+本机端口反复无响应时，Rain 会尝试临时端口。实际端口请查看概览。
+临时源端口异常时，Rain 会换一个本机源端口复查。普通应用的连接方式持续失效时会解除接管。
+主线路持续不可用且没有可用备用节点时，会自动解除网络接管。此后网络可能走直连。
+单独指定本地代理端口的应用需要自行关闭代理。
+
+## 本地端口和自动检测
+
+在「设置 → 通用」填写两个不同的端口，范围为 1024–65535。也可以点「随机端口」自动试连并填入两个新端口，确认后点「保存端口」。
+「恢复默认」会直接检查并保存 SOCKS5 10808 和 HTTP 10809。检查或写入失败时保留原配置。连接中修改端口会在下次连接时生效。
+连接就绪后，Rain 会自动补测当前节点的网页延迟，开启「仅测 TCP」时测 TCP 连接时间。
+每次连接、重连或切换线路成功后会自动检测全部 12 个站点。概览显示其中 4 项，打开「连通性检测」可查看全部、停止或重测。
 
 ## 连接与分流
 
@@ -63,13 +89,6 @@ with tempfile.TemporaryDirectory(dir=dest,prefix="build-") as tmp:
 在「设置 → 分流规则」输入域名或 IP 可以查看预计路径。自定义仅匹配完整域名，使用「立即重连」可应用改动。
 
 有些应用会沿用开启 TUN 前的旧地址。对 Steam 社区等已验证的站点和规则分流中指定代理的域名，TUN 识别到相同的 TLS 主机名后，会将公网 TCP 443 连接交给节点按域名连接。
-
-## Steam
-
-首页数字只表示站点首响应。点服务连通性右侧箭头，再选「Steam 诊断」。
-手动检查商店、社区动态与图片、登录页资源、客户端连接和小文件校验。结果保留两分钟。
-社区图片最多取样四张，读取的图片内容合计不超过 2 MiB。图片偏慢时可换节点后刷新。
-部分端口不通或资源慢时，可换节点重测。图片取样速度和更新小文件速度不能代表完整游戏的下载速度。
 
 ## 内核
 
@@ -90,6 +109,14 @@ Rain 会在连接稳定后检查内核版本，也可在设置里手动检查。
     exe=Path(tmp)/f"Rain-setup-{v}.exe"
     verify=Path(tmp)/"verify"
     run(opt.extract,"-x","-b","-q",f"-d{verify}",exe)
+    # An upgrade must replace the bundled runtimes, even when older files
+    # already exist in the previous installation. onlyifdoesntexist silently
+    # left 0.3.3 kernels beside a 0.3.5 application and BUILD.json.
+    installer_script=(verify/"install_script.iss").read_text(encoding="utf-8",errors="replace")
+    for name in runtime_files:
+        line=next((l for l in installer_script.splitlines() if f"runtime\\{name}" in l), "")
+        if "ignoreversion" not in line:
+            raise ValueError(f"Runtime upgrade would skip an installed older file: {name}")
     expected=hashes(stage)
     unpacked=verify/"{app}"
     actual=hashes(unpacked)

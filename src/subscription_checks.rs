@@ -276,11 +276,23 @@ fn http_status_redirects_truncation_and_length_are_checked() {
 #[test]
 fn cancellation_stops_a_stalled_response() {
     let srv = TcpListener::bind("127.0.0.1:0").unwrap();
+    srv.set_nonblocking(true).unwrap();
     let url = format!("http://{}/test", srv.local_addr().unwrap());
     let stop = AtomicBool::new(false);
     thread::scope(|scope| {
         let worker = scope.spawn(|| load(&sub(&url, "x"), None, &stop));
-        let (mut s, _) = srv.accept().unwrap();
+        let start = Instant::now();
+        let mut s = loop {
+            if let Ok((s, _)) = srv.accept() {
+                break s;
+            }
+            if start.elapsed() > Duration::from_secs(4) || worker.is_finished() {
+                stop.store(true, Ordering::Release);
+                panic!("local test request did not reach the listener");
+            }
+            thread::sleep(Duration::from_millis(2));
+        };
+        s.set_nonblocking(false).unwrap();
         s.set_read_timeout(Some(Duration::from_secs(2))).unwrap();
         assert!(s.read(&mut [0; 512]).unwrap() > 0);
         let start = Instant::now();

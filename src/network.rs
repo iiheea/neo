@@ -4,7 +4,8 @@ use crate::{
     model::Profile,
     net_guard::{Action, Guard},
     parser::ProxyNode,
-    runtime::health,
+    probes::{RouteChecks, RouteFailure},
+    relay::DialSample,
     tun::Bridge,
 };
 use std::{
@@ -88,6 +89,7 @@ pub struct Session {
     // applies each to the owner's latest state, never to a UI snapshot.
     pending_modes: [Option<ModeChange>; 2],
     pub healthy: bool,
+    pub(crate) checking_route: bool,
     pub degraded: bool,
     repair_proxy: Arc<AtomicBool>,
     resident: Arc<std::sync::atomic::AtomicU32>,
@@ -96,6 +98,20 @@ struct PendingBridge {
     config: serde_json::Value,
     ports: Option<crate::relay::BridgePorts>,
 }
+// Detect failures between the relay and the local engine separately from
+// a dead upstream. In the former case a new local failure expedites recheck.
+#[derive(Default)]
+struct LocalOutage(Option<u64>);
+impl LocalOutage {
+    fn confirmed(&mut self, before: DialSample, after: DialSample) -> bool {
+        let previous = self.0.take();
+        if after.connected != before.connected || before.failed == after.failed {
+            return false;
+        }
+        self.0 = Some(after.connected);
+        previous == self.0
+    }
+}
 struct Ingress {
     path: PathBuf,
     guard: Option<Guard>,
@@ -103,6 +119,22 @@ struct Ingress {
     staged: Option<Result<PendingBridge, String>>,
 }
 impl Ingress {
+    fn dials(&self) -> DialSample {
+        self.target
+            .as_ref()
+            .map_or_else(DialSample::default, |t| t.http_dials())
+    }
+    // Restore Windows here, even if the UI is hidden or has stopped polling.
+    // The UI drops the relay only after the owner has had a chance to roll back.
+    fn fail_open(&mut self, reason: &str, emit: impl FnOnce(Event)) -> Result<(), String> {
+        let result = self.close();
+        let message = match &result {
+            Ok(()) => format!("{reason}，已解除 Rain 网络接管"),
+            Err(e) => format!("{reason}，{e}"),
+        };
+        emit(Event::Failed(message));
+        result
+    }
     fn prepare_bridge(
         &self,
         p: &Profile,
@@ -113,9 +145,15 @@ impl Ingress {
         let ports = self
             .target
             .as_ref()
-            .map(|t| t.bind())
+            .map(|t| t.bind(stop))
             .transpose()
-            .map_err(|_| "无法分配 TUN 本地入口".to_owned())?;
+            .map_err(|_| {
+                if stop.load(Ordering::Acquire) {
+                    "已取消"
+                } else {
+                    "无法分配可用的 TUN 本地入口"
+                }
+            })?;
         let mut bridge = p.session();
         if let Some(entries) = &ports {
             bridge.socks = entries.socks;
@@ -173,7 +211,12 @@ impl Ingress {
         let guard = self.guard.as_mut().unwrap();
         // Establish the incoming mode before releasing the outgoing one.
         if let Some(tunnel) = pending {
-            guard.open_tunnel(tunnel.config, tunnel.ports, stop)?;
+            guard.open_tunnel(
+                tunnel.config,
+                RouteChecks::for_profile(p),
+                tunnel.ports,
+                stop,
+            )?;
         }
         if want.system != guard.modes.system {
             guard.request(Action::Proxy(want.system.then_some(p.http)), stop)?;
@@ -206,15 +249,40 @@ fn check_interval(ready: bool, failures: usize, backups: bool) -> Duration {
         (true, _) => 60,
     })
 }
+
+const ACTIVE_CHECK: Duration = Duration::from_secs(20);
+const OUTAGE_BUDGET: Duration = Duration::from_secs(32);
+
+// A failed public connection can also stop working before it reaches
+// the relay. Such an outage never increments the local dial counters.
+// Keep the original deadline across standby offers until real HTTP works.
+#[derive(Default)]
+struct Outage {
+    deadline: Option<Instant>,
+    consecutive: usize,
+}
+impl Outage {
+    fn failed(&mut self, now: Instant, primary_failed: bool, modes: Modes) {
+        if !primary_failed || modes == Modes::default() {
+            *self = Self::default();
+            return;
+        }
+        self.deadline.get_or_insert(now + OUTAGE_BUDGET);
+        self.consecutive = self.consecutive.saturating_add(1);
+    }
+    fn expired(&self, now: Instant) -> bool {
+        self.consecutive >= 2 && self.deadline.is_some_and(|end| now >= end)
+    }
+}
 // Keep the preferred path authoritative for its entire health check. Only
 // prepare a local alternative when it fails or is unusually slow. It never
 // owns Windows settings. Both workers have returned before we leave here.
 fn startup_check<T: Send>(
     stop: &AtomicBool,
     delay: Duration,
-    primary: impl FnOnce() -> Result<(), String>,
+    primary: impl FnOnce() -> Result<(), RouteFailure>,
     alternate: impl FnOnce(&AtomicBool) -> Option<T> + Send,
-) -> (Result<(), String>, Option<T>) {
+) -> (Result<(), RouteFailure>, Option<T>) {
     let discard = AtomicBool::new(false);
     std::thread::scope(|scope| {
         let (tx, rx) = mpsc::channel();
@@ -265,7 +333,13 @@ impl Session {
             backups(profile),
             path,
             ctx,
-            health,
+            |port, profile, stop| {
+                RouteChecks::for_profile(profile).observe_http(
+                    port,
+                    stop,
+                    Instant::now() + Duration::from_secs(8),
+                )
+            },
             prepare_backup,
         )
     }
@@ -276,8 +350,15 @@ impl Session {
         mut candidates: Vec<ProxyNode>,
         path: PathBuf,
         ctx: egui::Context,
-        health: impl Fn(u16, &AtomicBool) -> Result<(), String> + Send + Sync + 'static,
-        prepare_backup: impl Fn(&ProxyNode, &Profile, &str, u16, &AtomicBool) -> Option<Event>
+        health: impl Fn(u16, &Profile, &AtomicBool) -> Result<(), RouteFailure> + Send + Sync + 'static,
+        prepare_backup: impl Fn(
+            &ProxyNode,
+            &Profile,
+            &str,
+            u16,
+            &AtomicBool,
+            Option<Instant>,
+        ) -> Option<Event>
         + Send
         + 'static,
     ) -> Self {
@@ -292,6 +373,9 @@ impl Session {
         let resident = Arc::new(std::sync::atomic::AtomicU32::new(0));
         let memory = resident.clone();
         let worker = std::thread::spawn(move || {
+            let emergency = path
+                .parent()
+                .and_then(|_| crate::recovery::Signal::listen(&path).ok());
             let emit = |event| {
                 let _ = out.send(event);
                 ctx.request_repaint();
@@ -307,50 +391,78 @@ impl Session {
             // A minimized UI must not accumulate additional candidate kernels.
             let mut offer: Option<String> = None;
             // A failed launch is not a change to the user's failover list.
-            let mut rejected_at_start = Vec::new();
+            let mut rejected = Vec::new();
             let initial = Modes::from(&p);
             let mut failures = 0usize;
+            let mut startup_alternate = true;
+            let mut outage = LocalOutage::default();
+            let mut loss = Outage::default();
             let mut degraded = false;
             let mut probe_due = Instant::now();
             let mut proxy_due = Instant::now();
             let mut previous = crate::net_guard::Verification::default();
+            let mut last_dials = net.dials();
+            let mut confirm_switch = false;
             while !cancel.load(Ordering::Acquire) {
+                if emergency.as_ref().is_some_and(|e| e.requested()) {
+                    return net.fail_open("收到紧急断开请求", emit);
+                }
+                if net.modes() == Modes::default() {
+                    loss = Outage::default();
+                } else if loss.expired(Instant::now()) {
+                    return net.fail_open("线路持续不可用，备用切换超时", emit);
+                }
+                // A failed local HTTP dial can prompt a check before the next
+                // periodic one. It cannot by itself drop the active lease.
+                let current = net.dials();
+                if ready
+                    && net.modes().system
+                    && current.connected == last_dials.connected
+                    && current.failed != last_dials.failed
+                {
+                    probe_due = Instant::now();
+                }
+                last_dials = current;
                 if offer.is_none()
                     && Instant::now() >= probe_due
                     && !monitor.load(Ordering::Acquire)
                 {
+                    let before_check = net.dials();
                     let mut check = || {
                         if !ready && initial.tun && net.staged.is_none() {
                             // Do pure preparation while testing the original path. No
                             // routes are touched before the proxy has actually worked.
                             std::thread::scope(|s| {
-                                let probe = s.spawn(|| health(probe, &cancel));
+                                let probe = s.spawn(|| health(p.http, &p, &cancel));
                                 net.staged = Some(net.prepare_bridge(&p, &n, kernel, &cancel));
                                 probe.join().unwrap_or_else(|_| Err("检测任务中断".into()))
                             })
                         } else if ready {
-                            health(probe, &monitor)
+                            health(p.http, &p, &monitor)
                         } else {
-                            health(probe, &cancel)
+                            health(p.http, &p, &cancel)
                         }
                     };
-                    let (checked, fallback) = if !ready && failures == 0 {
-                        startup_check(&cancel, Duration::from_secs(4), check, |stop| {
-                            Prepared::compatible(
-                                n.clone(),
-                                p.session(),
-                                n.id.clone(),
-                                None,
-                                Some(kernel),
-                                stop,
-                            )
-                            .ok()
-                        })
+                    let (checked, fallback) = if !ready && std::mem::take(&mut startup_alternate) {
+                        startup_check(
+                            &cancel,
+                            Duration::from_secs(4),
+                            check,
+                            |_| -> Option<Prepared> {
+                                // The configured engine is authoritative. A slow
+                                // public check may not launch a different kernel
+                                // in parallel and then offer it as a silent swap.
+                                None
+                            },
+                        )
                     } else {
                         (check(), None)
                     };
                     if cancel.load(Ordering::Acquire) {
                         break;
+                    }
+                    if emergency.as_ref().is_some_and(|e| e.requested()) {
+                        return net.fail_open("收到紧急断开请求", emit);
                     }
                     if ready && monitor.load(Ordering::Acquire) {
                         continue;
@@ -358,20 +470,29 @@ impl Session {
                     match checked {
                         Ok(()) => {
                             failures = 0;
-                            if std::mem::take(&mut degraded) {
+                            outage = LocalOutage::default();
+                            loss = Outage::default();
+                            rejected.clear();
+                            if degraded || confirm_switch {
+                                degraded = false;
+                                confirm_switch = false;
                                 emit(Event::Reachability { probe, issue: None });
                             }
                             if !ready {
                                 if let Err(e) = net.apply(initial, &p, &n, kernel, &cancel) {
-                                    emit(Event::Failed(e));
-                                    break;
+                                    return net.fail_open(&e, emit);
                                 }
                                 ready = true;
                                 emit(Event::Ready(net.modes()));
                             }
                         }
-                        Err(reason) => {
+                        Err(issue) => {
+                            let reason = issue.reason;
                             failures = failures.saturating_add(1);
+                            let after_check = net.dials();
+                            let local_outage =
+                                net.modes().system && outage.confirmed(before_check, after_check);
+                            loss.failed(Instant::now(), issue.primary_failed, net.modes());
                             if let Some(target) = fallback {
                                 offer = Some(n.id.clone());
                                 emit(Event::Compatible(Box::new(target)));
@@ -379,12 +500,20 @@ impl Session {
                             }
                             if failures >= 2 {
                                 let mut next = None;
-                                for node in &candidates {
-                                    if !ready && rejected_at_start.contains(&node.id) {
+                                // With split routing, an outage confined to the
+                                // direct group cannot be fixed by another node.
+                                let try_backups = !ready
+                                    || (issue.primary_failed
+                                        && (net.modes() == Modes::default()
+                                            || loss.consecutive >= 2));
+                                for node in candidates.iter().filter(|_| try_backups) {
+                                    if rejected.contains(&node.id) || node.id == n.id {
                                         continue;
                                     }
                                     if cancel.load(Ordering::Acquire)
                                         || monitor.load(Ordering::Acquire)
+                                        || loss.expired(Instant::now())
+                                        || emergency.as_ref().is_some_and(|e| e.requested())
                                     {
                                         break;
                                     }
@@ -394,9 +523,13 @@ impl Session {
                                         &n.id,
                                         probe,
                                         if ready { &monitor } else { &cancel },
+                                        loss.deadline,
                                     ) {
                                         next = Some((node.id.clone(), target));
                                         break;
+                                    }
+                                    if loss.consecutive >= 2 {
+                                        rejected.push(node.id.clone());
                                     }
                                 }
                                 if ready && monitor.load(Ordering::Acquire) {
@@ -404,6 +537,9 @@ impl Session {
                                     continue;
                                 }
                                 if let Some((id, candidate)) = next {
+                                    if loss.expired(Instant::now()) {
+                                        return net.fail_open("线路持续不可用，备用切换超时", emit);
+                                    }
                                     offer = Some(id);
                                     emit(candidate);
                                     // Keep the lease and the bridge alive while the UI
@@ -415,7 +551,18 @@ impl Session {
                                     emit(Event::Failed(format!("{reason}，未启用网络接管")));
                                     break;
                                 }
+                                if loss.consecutive >= 2 {
+                                    let why = if local_outage
+                                        && net.dials().connected == after_check.connected
+                                    {
+                                        "本地 HTTP 入口无法连接内核".to_string()
+                                    } else {
+                                        format!("线路连续检测失败（{reason}）")
+                                    };
+                                    return net.fail_open(&why, emit);
+                                }
                                 if !degraded {
+                                    confirm_switch = false;
                                     degraded = true;
                                     emit(Event::Reachability {
                                         probe,
@@ -427,6 +574,12 @@ impl Session {
                     }
                     probe_due =
                         Instant::now() + check_interval(ready, failures, !candidates.is_empty());
+                    if net.modes() != Modes::default() {
+                        probe_due = probe_due.min(Instant::now() + ACTIVE_CHECK);
+                        if loss.consecutive == 1 {
+                            probe_due = probe_due.min(Instant::now() + Duration::from_secs(3));
+                        }
+                    }
                 }
                 let inspect = Instant::now() >= proxy_due;
                 if inspect {
@@ -437,7 +590,9 @@ impl Session {
                     let result = if owner.running() {
                         if inspect || before.tun {
                             owner.request(
-                                Action::Inspect(inspect.then(|| repair.load(Ordering::Acquire))),
+                                Action::Inspect(inspect.then(|| {
+                                    loss.consecutive == 0 && repair.load(Ordering::Acquire)
+                                })),
                                 &cancel,
                             )
                         } else {
@@ -452,7 +607,11 @@ impl Session {
                         None
                     };
                     if !owner.running() {
-                        let _ = net.close();
+                        if cancel.load(Ordering::Acquire) {
+                            break;
+                        }
+                        let reason = owner.stopped_reason();
+                        return net.fail_open(&reason, emit);
                     }
                     if net.modes() != before {
                         emit(Event::OwnershipLost(
@@ -485,8 +644,31 @@ impl Session {
                         if ready {
                             // An external release may have occurred since the UI click.
                             // Never re-enable the other switch from a stale snapshot.
-                            let wanted = change.apply(net.modes());
-                            let err = net.apply(wanted, &p, &n, kernel, &cancel).err();
+                            let before = net.modes();
+                            outage = LocalOutage::default();
+                            let wanted = change.apply(before);
+                            // A successful check from an earlier local-only session
+                            // is no authority to publish a broken HTTP port now.
+                            let err = if (wanted.system && !before.system)
+                                || (wanted.tun && !before.tun)
+                            {
+                                health(p.http, &p, &cancel).map_err(|e| e.reason)
+                            } else {
+                                Ok(())
+                            }
+                            .and_then(|_| net.apply(wanted, &p, &n, kernel, &cancel))
+                            .err();
+                            if err.is_none() && wanted != before {
+                                if wanted == Modes::default()
+                                    || (wanted.system && !before.system)
+                                    || (wanted.tun && !before.tun)
+                                {
+                                    loss = Outage::default();
+                                }
+                                if wanted != Modes::default() {
+                                    probe_due = probe_due.min(Instant::now() + ACTIVE_CHECK);
+                                }
+                            }
                             emit(Event::Modes(change, net.modes(), err));
                             proxy_due = Instant::now();
                             if !net.modes().system {
@@ -522,35 +704,40 @@ impl Session {
                         }
                     }
                     Ok(Change::Switched(changed)) => {
+                        if loss.consecutive >= 2 && !rejected.contains(&n.id) {
+                            rejected.push(n.id.clone());
+                        }
                         offer = None;
                         monitor.store(false, Ordering::Release);
                         net.staged = None;
                         (n, kernel, probe, p) = *changed;
                         failures = 0;
+                        outage = LocalOutage::default();
                         degraded = false;
-                        probe_due =
-                            Instant::now() + check_interval(true, 0, !candidates.is_empty());
+                        confirm_switch = ready;
+                        // Preparation tested the new engine's ordinary inbound.
+                        // The public listener is shared across handoffs. Verify it
+                        // with the new target before any initial takeover.
+                        probe_due = Instant::now();
                         if !ready {
-                            if let Err(e) = net.apply(initial, &p, &n, kernel, &cancel) {
-                                emit(Event::Failed(e));
-                                break;
+                            startup_alternate = false;
+                            if !rejected.contains(&n.id) {
+                                rejected.push(n.id.clone());
                             }
-                            ready = true;
-                            emit(Event::Ready(net.modes()));
                         }
                     }
                     Ok(Change::Declined(id)) => {
                         if offer.as_ref() == Some(&id) {
                             offer = None;
-                            if !ready {
-                                rejected_at_start.push(id);
+                            if !ready || loss.consecutive >= 2 {
+                                rejected.push(id);
                                 probe_due = Instant::now();
                             }
                         }
                     }
                     Ok(Change::Backups(v)) => {
-                        rejected_at_start.retain(|id| v.iter().any(|b| &b.id == id));
-                        if !ready
+                        rejected.retain(|id| v.iter().any(|b| &b.id == id));
+                        if (!ready || loss.consecutive >= 2)
                             && offer
                                 .as_ref()
                                 .is_some_and(|id| id != &n.id && !v.iter().any(|b| &b.id == id))
@@ -580,6 +767,7 @@ impl Session {
             pending: true,
             pending_modes: [None; 2],
             healthy: false,
+            checking_route: false,
             degraded: false,
             repair_proxy,
             resident,
@@ -670,7 +858,11 @@ impl Session {
     pub(crate) fn declined(&self, id: String) {
         let _ = self.tx.send(Change::Declined(id));
     }
-    pub fn switched(&self, n: ProxyNode, c: &crate::core::Core, p: &Profile) {
+    pub(crate) fn verified(&self) -> bool {
+        self.healthy && !self.checking_route
+    }
+    pub fn switched(&mut self, n: ProxyNode, c: &crate::core::Core, p: &Profile) {
+        self.checking_route = self.healthy;
         self.interrupt.store(true, Ordering::Release);
         let mut active = p.session();
         (active.http, active.socks) = (c.http, c.socks);
@@ -706,13 +898,22 @@ fn prepare_backup(
     from: &str,
     probe: u16,
     stop: &AtomicBool,
+    deadline: Option<Instant>,
 ) -> Option<Event> {
-    Prepared::check(node.clone(), profile.session(), from.to_owned(), None, stop)
-        .ok()
-        .map(|target| Event::Backup {
-            probe,
-            ready: Box::new(target),
-        })
+    let engine = crate::engine::Engine::chosen(profile, node).ok()?;
+    Prepared::check_until(
+        node.clone(),
+        profile.session(),
+        from.to_owned(),
+        Some(engine),
+        deadline,
+        stop,
+    )
+    .ok()
+    .map(|target| Event::Backup {
+        probe,
+        ready: Box::new(target),
+    })
 }
 
 pub struct Prepared {
@@ -730,20 +931,21 @@ impl Prepared {
         mapping: Option<crate::engine::Engine>,
         stop: &AtomicBool,
     ) -> Result<Self, String> {
-        Self::compatible(node, profile, from, mapping, None, stop)
+        Self::check_until(node, profile, from, mapping, None, stop)
     }
-    fn compatible(
+    fn check_until(
         node: ProxyNode,
         profile: Profile,
         from: String,
         mapping: Option<crate::engine::Engine>,
-        skip: Option<&str>,
+        deadline: Option<Instant>,
         stop: &AtomicBool,
     ) -> Result<Self, String> {
         // A transport can pass the kernel's syntax check but fail the remote
         // handshake. Try only installed compatible engines, without changing
         // the user's protocol preference for other nodes.
-        let until = Instant::now() + Duration::from_secs(12);
+        let normal = Instant::now() + Duration::from_secs(12);
+        let until = deadline.map_or(normal, |end| normal.min(end));
         if crate::core::missing_local_proxy(&node) {
             return Err("本机代理端口没有服务".into());
         }
@@ -753,13 +955,12 @@ impl Prepared {
         let hopping = node.has_hop_range();
         let installed = crate::engine::Engine::ordered(&profile, &node)
             .filter(|&engine| {
-                (skip != Some(engine.file()) || (hopping && engine == crate::engine::Engine::Xray))
-                    && mapping.is_none_or(|chosen| chosen == engine)
+                mapping.is_none_or(|chosen| chosen == engine)
                     && crate::core::binary(engine.file()).is_file()
             })
             .collect::<Vec<_>>();
         let mut candidates = installed.iter();
-        let mut allow_retry = hopping && skip.is_none();
+        let mut allow_retry = hopping;
         let mut retry = None;
         while let Some(engine) = candidates.next().copied().or_else(|| retry.take()) {
             if stop.load(Ordering::Acquire) || Instant::now() >= until {
@@ -785,7 +986,9 @@ impl Prepared {
                 prepared + Duration::from_secs(8)
             }
             .min(until);
-            let ok = crate::probes::ready_until(core.probe, stop, deadline).is_ok();
+            let ok = RouteChecks::for_profile(&profile)
+                .http(core.http, stop, deadline)
+                .is_ok();
             // On a switch, allow one fresh transport if the first stalled.
             // The first attempt keeps its full window. Startup already has a
             // preferred path in flight and does not need a third attempt.
@@ -983,6 +1186,7 @@ impl Session {
             pending: false,
             pending_modes: [None; 2],
             healthy: true,
+            checking_route: false,
             degraded: false,
             repair_proxy: Default::default(),
             resident: Default::default(),
@@ -1031,8 +1235,16 @@ fn offline_monitor_soak() {
                     .unwrap();
             }
             let error = if (round + i) % 7 == 0 {
-                refused += 1;
-                Some("rejected".into())
+                // Ownership loss can already have applied a requested
+                // disable. The same reply may report the unrelated loss.
+                if change.apply(active) == active {
+                    last = change.apply(last);
+                    accepted += 1;
+                    Some("unrelated ownership loss".into())
+                } else {
+                    refused += 1;
+                    Some("rejected".into())
+                }
             } else {
                 active = change.apply(active);
                 last = change.apply(last);
@@ -1089,7 +1301,7 @@ fn sole_route_recovers_without_reconnecting_or_resetting_modes() {
         vec![],
         PathBuf::new(),
         egui::Context::default(),
-        move |_, _| {
+        move |_, _, _| {
             let i = calls.fetch_add(1, Ordering::SeqCst);
             tx.send((i, start.elapsed())).unwrap();
             if (1..=3).contains(&i) {
@@ -1098,7 +1310,7 @@ fn sole_route_recovers_without_reconnecting_or_resetting_modes() {
                 Ok(())
             }
         },
-        |_, _, _, _, _| panic!("no configured backup"),
+        |_, _, _, _, _, _| panic!("no configured backup"),
     );
     let off = Modes::default();
     assert!(
@@ -1115,21 +1327,23 @@ fn sole_route_recovers_without_reconnecting_or_resetting_modes() {
             assert!(elapsed.as_secs() >= 59);
         }
     }
-    s.stop().unwrap();
+    // The fake probe sends its timestamp before returning its result. Wait
+    // for the monitor to publish both events before cancelling the worker.
     assert!(matches!(
-        s.events.try_recv(),
+        s.events.recv_timeout(Duration::from_secs(2)),
         Ok(Event::Reachability {
             probe: 0,
             issue: Some(_)
         })
     ));
     assert!(matches!(
-        s.events.try_recv(),
+        s.events.recv_timeout(Duration::from_secs(2)),
         Ok(Event::Reachability {
             probe: 0,
             issue: None
         })
     ));
+    s.stop().unwrap();
     assert!(
         s.events.try_recv().is_err(),
         "report outage and recovery only once"
@@ -1152,7 +1366,7 @@ fn refreshing_backups_cannot_postpone_startup_retry() {
         vec![],
         PathBuf::new(),
         egui::Context::default(),
-        move |_, _| {
+        move |_, _, _| {
             if first.swap(false, Ordering::SeqCst) {
                 start.send(()).unwrap();
                 Err("first attempt rejected".into())
@@ -1183,14 +1397,14 @@ fn startup_with_offered_backup() -> Session {
         vec![backup],
         PathBuf::new(),
         egui::Context::default(),
-        move |_, _| {
+        move |_, _, _| {
             if attempts.fetch_add(1, Ordering::SeqCst) != 2 {
                 Err("unavailable".into())
             } else {
                 Ok(())
             }
         },
-        |_, _, _, _, _| Some(Event::Problem("simulated offer".into())),
+        |_, _, _, _, _, _| Some(Event::Problem("simulated offer".into())),
     );
     assert!(matches!(
         session.events.recv_timeout(Duration::from_secs(4)),
@@ -1215,8 +1429,8 @@ fn failed_candidates_are_tried_once_without_hiding_the_next_one() {
         vec![first, second],
         PathBuf::new(),
         egui::Context::default(),
-        |_, _| Err("unavailable".into()),
-        |n, _, _, _, _| Some(Event::Problem(n.id.clone())),
+        |_, _, _| Err("unavailable".into()),
+        |n, _, _, _, _, _| Some(Event::Problem(n.id.clone())),
     );
     for expected in ["first", "second"] {
         let offered = session.events.recv_timeout(Duration::from_secs(4));
@@ -1267,14 +1481,14 @@ fn single_pending_offer_when_rendering_stops() {
         vec![backup],
         PathBuf::new(),
         egui::Context::default(),
-        move |_, _| {
+        move |_, _, _| {
             if first.swap(false, Ordering::SeqCst) {
                 Ok(())
             } else {
                 Err("unavailable".into())
             }
         },
-        |_, _, _, _, _| Some(Event::Problem("simulated offer".into())),
+        |_, _, _, _, _, _| Some(Event::Problem("simulated offer".into())),
     );
     let off = Modes::default();
     assert!(
@@ -1442,8 +1656,8 @@ fn outage_expires_green_sites_and_recovery_probes_once() {
     assert!(app.service_job.is_none());
     report(probe, None);
     app.poll(&ctx);
-    let worker = app.service_job.as_ref().expect("recheck the visible sites");
-    assert_eq!(worker.total, crate::model::OVERVIEW_SITES);
+    let worker = app.service_job.as_ref().expect("recheck all sites");
+    assert_eq!(worker.total, crate::model::SITES.len());
     let cancellation = worker.cancel.clone();
     report(probe, None);
     app.poll(&ctx);
@@ -1588,6 +1802,7 @@ fn independent_mode_commands_and_stale_owner_reports() {
         pending: true,
         pending_modes: [None; 2],
         healthy: false,
+        checking_route: false,
         degraded: false,
         repair_proxy: Default::default(),
         resident: Default::default(),
@@ -1842,4 +2057,525 @@ fn standby_must_not_undo_a_committed_manual_change() {
     assert_eq!(saved.backups, app.p.backups);
     assert_eq!(saved.route, 1);
     std::fs::remove_file(path).unwrap();
+}
+
+#[cfg(test)]
+#[test]
+fn private_probe_cannot_mark_a_broken_application_path_ready() {
+    let mut node = crate::parser::parse_share_links("socks5://192.0.2.1:1234", None, "").remove(0);
+    node.proto = "offline".into();
+    let profile = Profile {
+        http: 21009,
+        socks: 21008,
+        route: 1,
+        ..Default::default()
+    };
+    let (tx, rx) = mpsc::channel();
+    let mut session = Session::monitor(
+        (node, "none", 21010, profile),
+        None,
+        vec![],
+        PathBuf::new(),
+        egui::Context::default(),
+        move |port, _, _| {
+            tx.send(port).unwrap();
+            if port == 21010 {
+                Ok(())
+            } else {
+                Err("application path unavailable".into())
+            }
+        },
+        |_, _, _, _, _, _| panic!("no backup configured"),
+    );
+    let result = session.events.recv_timeout(Duration::from_secs(5));
+    session.stop().unwrap();
+    let ports = rx.try_iter().collect::<Vec<_>>();
+    println!(
+        "private=21010 http=21009 socks=21008 requested={ports:?} ready={} failed={}",
+        matches!(result, Ok(Event::Ready(_))),
+        matches!(result, Ok(Event::Failed(_)))
+    );
+    assert!(matches!(result, Ok(Event::Failed(_))));
+    assert!(ports.contains(&21009));
+}
+
+#[cfg(test)]
+#[test]
+fn a_handoff_must_recheck_the_public_path_before_first_ready() {
+    let mut node = crate::parser::parse_share_links("socks5://192.0.2.1:1234", None, "").remove(0);
+    node.proto = "offline".into();
+    let next = node.clone();
+    let profile = Profile {
+        http: 21009,
+        socks: 21008,
+        route: 1,
+        ..Default::default()
+    };
+    let (tx, rx) = mpsc::channel();
+    let mut session = Session::monitor(
+        (node, "none", 21010, profile.clone()),
+        None,
+        vec![],
+        PathBuf::new(),
+        egui::Context::default(),
+        move |port, _, _| {
+            tx.send(port).unwrap();
+            Err("application path unavailable".into())
+        },
+        |_, _, _, _, _, _| panic!("no backup configured"),
+    );
+    let first = rx.recv_timeout(Duration::from_secs(2)).unwrap();
+    session
+        .tx
+        .send(Change::Switched(Box::new((next, "none", 21011, profile))))
+        .unwrap();
+    let result = session.events.recv_timeout(Duration::from_secs(6));
+    session.stop().unwrap();
+    let later = rx.try_iter().collect::<Vec<_>>();
+    println!(
+        "first={first} next_private=21011 http=21009 after_switch={later:?} ready={} failed={}",
+        matches!(result, Ok(Event::Ready(_))),
+        matches!(result, Ok(Event::Failed(_)))
+    );
+    assert!(matches!(result, Ok(Event::Failed(_))));
+    assert!(later.contains(&21009));
+}
+
+#[cfg(test)]
+#[test]
+fn public_check_precedes_lease_and_active_connection_mismatch_rolls_back() {
+    for (works, mismatch) in [(false, false), (true, true), (true, false)] {
+        crate::proxy::tests::simulated_profile(mismatch, |journal| {
+            let mut n =
+                crate::parser::parse_share_links("socks5://192.0.2.1:1234", None, "").remove(0);
+            n.proto = "offline".into();
+            let profile = Profile {
+                system_proxy: true,
+                http: 21009,
+                ..Default::default()
+            };
+            let path = journal.clone();
+            let mut s = Session::monitor(
+                (n, "none", 21010, profile),
+                None,
+                vec![],
+                journal.clone(),
+                egui::Context::default(),
+                move |port, _, _| {
+                    assert_eq!(port, 21009);
+                    assert!(
+                        !path.exists(),
+                        "Windows lease requested before public health"
+                    );
+                    if works { Ok(()) } else { Err("broken".into()) }
+                },
+                |_, _, _, _, _, _| panic!("no backups"),
+            );
+            let event = s.events.recv_timeout(Duration::from_secs(6)).unwrap();
+            let ready = matches!(
+                event,
+                Event::Ready(Modes {
+                    system: true,
+                    tun: false
+                })
+            );
+            println!(
+                "public={works} active_mismatch={mismatch} ready={ready} journal={}",
+                journal.exists()
+            );
+            assert_eq!(ready, works && !mismatch);
+            assert_eq!(journal.exists(), ready);
+            if !ready {
+                assert!(matches!(event, Event::Failed(_)))
+            }
+            s.stop().unwrap();
+        });
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn later_toggle_rechecks_application_path_and_never_publishes_a_dead_port() {
+    crate::proxy::tests::simulated_profile(false, |journal| {
+        let mut n = crate::parser::parse_share_links("socks5://192.0.2.1:1234", None, "").remove(0);
+        n.proto = "offline".into();
+        let first = AtomicBool::new(true);
+        let mut s = Session::monitor(
+            (
+                n,
+                "none",
+                21010,
+                Profile {
+                    http: 21009,
+                    ..Default::default()
+                },
+            ),
+            None,
+            vec![],
+            journal.clone(),
+            egui::Context::default(),
+            move |port, _, _| {
+                assert_eq!(port, 21009);
+                if first.swap(false, Ordering::AcqRel) {
+                    Ok(())
+                } else {
+                    Err("lost".into())
+                }
+            },
+            |_, _, _, _, _, _| panic!(),
+        );
+        let off = Modes::default();
+        assert!(
+            matches!(s.events.recv_timeout(Duration::from_secs(2)),Ok(Event::Ready(m)) if m==off)
+        );
+        s.ready(off);
+        s.toggle(true, off);
+        assert!(matches!(s.events.recv_timeout(Duration::from_secs(3)),
+            Ok(Event::Modes(ModeChange::System(true),m,Some(reason))) if m==off && reason=="lost"));
+        s.stop().unwrap();
+        assert!(!journal.exists());
+    });
+}
+
+#[cfg(test)]
+#[test]
+fn local_outage_needs_two_new_failures_without_an_intervening_success() {
+    let sample = |connected, failed| DialSample { connected, failed };
+    let mut failure = LocalOutage::default();
+    assert!(!failure.confirmed(sample(0, 0), sample(2, 0)));
+    assert!(!failure.confirmed(sample(2, 0), sample(2, 1)));
+    assert!(!failure.confirmed(sample(2, 1), sample(2, 1)));
+    assert!(!failure.confirmed(sample(2, 1), sample(2, 3)));
+    assert!(!failure.confirmed(sample(3, 3), sample(3, 4)));
+    assert!(!failure.confirmed(sample(3, 4), sample(4, 5)));
+    assert!(!failure.confirmed(sample(4, 5), sample(4, 6)));
+    assert!(failure.confirmed(sample(4, 6), sample(4, 8)));
+}
+
+#[cfg(test)]
+#[test]
+fn two_failed_local_dials_end_the_session_after_releasing_the_simulated_lease() {
+    use std::sync::{Mutex, atomic::AtomicUsize};
+    crate::proxy::tests::simulated_profile(false, |journal| {
+        let mut n = crate::parser::parse_share_links("socks5://192.0.2.1:1234", None, "").remove(0);
+        n.proto = "offline".into();
+        let (target, refuse) = crate::relay::BridgeTarget::in_memory();
+        let refuse = Arc::new(refuse);
+        let disconnect = refuse.clone();
+        let calls = AtomicUsize::new(0);
+        let failures = Arc::new(Mutex::new(Vec::new()));
+        let failure_times = failures.clone();
+        let initial = Modes {
+            system: true,
+            tun: false,
+        };
+        let mut s = Session::monitor(
+            (
+                n,
+                "none",
+                21010,
+                Profile {
+                    http: 21009,
+                    system_proxy: true,
+                    ..Default::default()
+                },
+            ),
+            Some(target),
+            vec![],
+            journal.clone(),
+            egui::Context::default(),
+            move |port, _, _| {
+                assert_eq!(port, 21009);
+                if calls.fetch_add(1, Ordering::AcqRel) == 0 {
+                    return Ok(());
+                }
+                failure_times.lock().unwrap().push(Instant::now());
+                refuse();
+                Err("local refusal".into())
+            },
+            |_, _, _, _, _, _| panic!(),
+        );
+        assert!(
+            matches!(s.events.recv_timeout(Duration::from_secs(3)), Ok(Event::Ready(m)) if m==initial)
+        );
+        s.ready(initial);
+        assert!(journal.is_file());
+        let start = Instant::now();
+        disconnect();
+        loop {
+            let elapsed = start.elapsed();
+            let e = s
+                .events
+                .recv_timeout(Duration::from_secs(12).saturating_sub(elapsed))
+                .unwrap();
+            match e {
+                Event::Verified(_) => continue,
+                Event::Failed(reason) => {
+                    assert!(
+                        reason.contains("本地 HTTP 入口")
+                            && reason.contains("已解除 Rain 网络接管")
+                    );
+                    println!(
+                        "restored=true local_failures=2 elapsed_ms={}",
+                        start.elapsed().as_millis()
+                    );
+                    break;
+                }
+                _ => panic!("unexpected response"),
+            }
+        }
+        // A fresh local dial failure must recheck before the normal 5 second
+        // backoff. Otherwise a degraded path waits through another full
+        // interval before the second failure can release the lease.
+        let times = failures.lock().unwrap();
+        assert!(times.len() >= 2);
+        assert!(times[1].duration_since(times[0]) < Duration::from_secs(3));
+        drop(times);
+        assert!(!journal.exists());
+        s.stop().unwrap();
+    });
+}
+
+#[cfg(test)]
+#[test]
+fn live_handoff_rechecks_new_route_without_reopening_a_lease() {
+    crate::proxy::tests::simulated_profile(false, |journal| {
+        let mut n = crate::parser::parse_share_links("socks5://192.0.2.1:1234", None, "").remove(0);
+        n.proto = "offline".into();
+        let next = n.clone();
+        let mut profile = Profile {
+            route: 0,
+            http: 21009,
+            system_proxy: true,
+            ..Default::default()
+        };
+        let (tx, rx) = mpsc::channel();
+        let mut s = Session::monitor(
+            (n, "none", 21010, profile.clone()),
+            None,
+            vec![],
+            journal.clone(),
+            egui::Context::default(),
+            move |port, p, _| {
+                tx.send((port, p.route)).unwrap();
+                Ok(())
+            },
+            |_, _, _, _, _, _| panic!(),
+        );
+        let active = Modes {
+            system: true,
+            tun: false,
+        };
+        assert!(
+            matches!(s.events.recv_timeout(Duration::from_secs(3)), Ok(Event::Ready(m)) if m==active)
+        );
+        assert_eq!(rx.recv().unwrap(), (21009, 0));
+        s.ready(active);
+        assert!(s.verified());
+        let lease = std::fs::read(&journal).unwrap();
+        profile.route = 2;
+        s.checking_route = true;
+        assert!(!s.verified());
+        s.tx.send(Change::Switched(Box::new((next, "none", 21011, profile))))
+            .unwrap();
+        assert_eq!(rx.recv_timeout(Duration::from_secs(3)).unwrap(), (21009, 2));
+        loop {
+            match s.events.recv_timeout(Duration::from_secs(3)).unwrap() {
+                Event::Verified(_) => continue,
+                Event::Reachability {
+                    probe: 21011,
+                    issue: None,
+                } => break,
+                _ => panic!("unexpected handoff result"),
+            }
+        }
+        assert_eq!(lease, std::fs::read(&journal).unwrap());
+        s.stop().unwrap();
+    });
+}
+
+#[cfg(test)]
+mod protection_tests {
+    use super::*;
+    use crate::proxy::tests::simulated_profile;
+    use std::{path::Path, sync::atomic::AtomicUsize};
+
+    fn route(id: &str, probe: u16) -> LiveRoute {
+        let mut node =
+            crate::parser::parse_share_links("socks5://192.0.2.1:1234", None, "").remove(0);
+        node.id = id.to_owned();
+        node.proto = "offline".into();
+        (
+            node,
+            "none",
+            probe,
+            Profile {
+                system_proxy: true,
+                http: 21009,
+                ..Default::default()
+            },
+        )
+    }
+
+    fn observe(
+        journal: &Path,
+        dial_works: bool,
+        failures: impl Fn(usize) -> Result<(), RouteFailure> + Send + Sync + 'static,
+        offer: impl Fn(Option<Instant>) -> Option<Event> + Send + 'static,
+    ) -> Session {
+        let calls = AtomicUsize::new(0);
+        let (target, _) = crate::relay::BridgeTarget::in_memory();
+        let mut session = Session::monitor(
+            route("initial", 21010),
+            Some(target.clone()),
+            vec![route("backup", 21012).0],
+            journal.to_owned(),
+            egui::Context::default(),
+            move |_, _, _| {
+                let i = calls.fetch_add(1, Ordering::SeqCst);
+                if i == 0 {
+                    return Ok(());
+                }
+                if dial_works {
+                    target.record_local_success();
+                }
+                failures(i)
+            },
+            move |_, _, _, _, _, deadline| offer(deadline),
+        );
+        let active = Modes {
+            system: true,
+            tun: false,
+        };
+        assert!(
+            matches!(session.events.recv_timeout(Duration::from_secs(4)), Ok(Event::Ready(m)) if m == active)
+        );
+        session.ready(active);
+        assert!(journal.exists());
+        // Force the first runtime observation without waiting 20s.
+        session
+            .tx
+            .send(Change::Switched(Box::new(route("live", 21011))))
+            .unwrap();
+        session
+    }
+
+    fn event(session: &Session, seconds: u64) -> Event {
+        let start = Instant::now();
+        loop {
+            let remaining = Duration::from_secs(seconds).saturating_sub(start.elapsed());
+            match session.events.recv_timeout(remaining).unwrap() {
+                Event::Verified(_) => continue,
+                e => return e,
+            }
+        }
+    }
+
+    fn dead(_: usize) -> Result<(), RouteFailure> {
+        Err("upstream unreachable".into())
+    }
+    fn standby(deadline: Option<Instant>) -> Option<Event> {
+        assert!(deadline.is_some_and(|d| d > Instant::now()));
+        Some(Event::Problem("standby ready".into()))
+    }
+
+    #[test]
+    fn dead_upstream_or_blackholed_ingress_both_release_without_gui_ack() {
+        for dial_works in [true, false] {
+            simulated_profile(false, |journal| {
+                let mut session = observe(&journal, dial_works, dead, |limit| {
+                    assert!(limit.is_some());
+                    None
+                });
+                assert!(
+                    matches!(event(&session, 9), Event::Failed(reason) if reason.contains("已解除 Rain 网络接管"))
+                );
+                assert!(!journal.exists());
+                session.stop().unwrap();
+            });
+        }
+    }
+
+    #[test]
+    fn transient_loss_and_direct_only_errors_keep_the_healthy_proxy() {
+        for direct_only in [true, false] {
+            simulated_profile(false, |journal| {
+                let mut session = observe(
+                    &journal,
+                    true,
+                    move |i| {
+                        if direct_only {
+                            Err(RouteFailure {
+                                reason: "direct only".into(),
+                                primary_failed: false,
+                            })
+                        } else if i == 1 {
+                            dead(i)
+                        } else {
+                            Ok(())
+                        }
+                    },
+                    |_| panic!("unused standby"),
+                );
+                assert!(
+                    matches!(event(&session, 11), Event::Reachability { issue, .. } if issue.is_some() == direct_only)
+                );
+                assert!(journal.exists());
+                session.stop().unwrap();
+            });
+        }
+    }
+
+    #[test]
+    fn backup_must_restore_the_public_path_or_release_the_lease() {
+        for accepted in [true, false] {
+            simulated_profile(false, |journal| {
+                let mut session = observe(
+                    &journal,
+                    true,
+                    move |i| {
+                        if accepted && i >= 3 { Ok(()) } else { dead(i) }
+                    },
+                    standby,
+                );
+                let lease = std::fs::read(&journal).unwrap();
+                assert!(matches!(event(&session, 9), Event::Problem(_)));
+                if accepted {
+                    session
+                        .tx
+                        .send(Change::Switched(Box::new(route("backup", 21012))))
+                        .unwrap();
+                    assert!(matches!(
+                        event(&session, 3),
+                        Event::Reachability {
+                            probe: 21012,
+                            issue: None
+                        }
+                    ));
+                    assert_eq!(std::fs::read(&journal).unwrap(), lease);
+                } else {
+                    session.declined("backup".into());
+                    assert!(matches!(event(&session, 5), Event::Failed(_)));
+                    assert!(!journal.exists());
+                }
+                session.stop().unwrap();
+            });
+        }
+    }
+
+    #[test]
+    #[ignore = "offline: wait through real standby acceptance deadline"]
+    fn suspended_renderer_cannot_leave_a_dead_lease_on_hold() {
+        simulated_profile(false, |journal| {
+            let mut session = observe(&journal, false, dead, standby);
+            let t = Instant::now();
+            assert!(matches!(event(&session, 9), Event::Problem(_)));
+            assert!(journal.exists());
+            assert!(
+                matches!(event(&session, 37), Event::Failed(reason) if reason.contains("备用切换超时"))
+            );
+            assert!(t.elapsed() >= OUTAGE_BUDGET && !journal.exists());
+            session.stop().unwrap();
+        });
+    }
 }

@@ -554,7 +554,7 @@ impl RainApp {
         let rw = layout.local_proxy.width();
         let c = layout.connection;
         g.card(ui, c);
-        let up = self.network.as_ref().is_some_and(|n| n.healthy);
+        let up = self.network.as_ref().is_some_and(|n| n.verified());
         let (socks, http) = self.display_ports();
         let degraded = up && self.network.as_ref().is_some_and(|n| n.degraded);
         let warning = self.ingress_warning();
@@ -627,8 +627,11 @@ impl RainApp {
                 .request_repaint_after(std::time::Duration::from_millis(32));
             if let Some(n) = self.p.current() {
                 let ms = n.delay_ms();
-                if ms != 0 {
-                    delay_pill(ui, g, at(c, state.width() + 27., 19., 79., 21.), ms);
+                let badge = at(c, state.width() + 27., 19., 79., 21.);
+                if self.delay_job.is_some() {
+                    delay_badge(ui, badge, "测速中", g.muted, DELAY_SIZE, false);
+                } else if ms != 0 {
+                    delay_pill(ui, g, badge, ms);
                 }
             }
         }
@@ -637,7 +640,10 @@ impl RainApp {
             ConnectionPhase::Online
         } else if self.stopping.is_some() {
             ConnectionPhase::Stopping
-        } else if self.launching.is_some() || self.core.is_some() {
+        } else if self.launching.is_some()
+            || self.core.is_some()
+            || self.connect_after_ports.is_some()
+        {
             ConnectionPhase::Starting
         } else {
             ConnectionPhase::Idle
@@ -822,14 +828,28 @@ impl RainApp {
         g.text(
             ui,
             at(d, 17., 14., d.width() - 103., 28.),
-            format!("服务连通性 · {}", self.service_path()),
+            "服务连通性",
             14.,
         );
+        if let Some(job) = &self.service_job {
+            fit(
+                ui,
+                at(d, 104., 14., d.width() - 196., 28.),
+                &format!("检测中 {}/{}", job.done, job.total),
+                12.,
+                g.muted,
+                Align2::RIGHT_CENTER,
+            );
+        }
         if g.icon(
             ui,
             "probe",
             right(d, 51., 13.5, 29., 29.),
-            I::Refresh,
+            if self.service_job.is_some() {
+                I::Stop
+            } else {
+                I::Refresh
+            },
             if self.service_job.is_some() {
                 "停止检测"
             } else {
@@ -872,10 +892,7 @@ impl RainApp {
             service_reading(ui, g, right(b, 5., 0., 66., 38.), up, v, 12.);
             if let Some(age) = self.site_age(i) {
                 ui.interact(b, ui.id().with(("site-age", i)), Sense::hover())
-                    .on_hover_text(format!(
-                        "{}入口 · {age} 秒前 · 仅测首响应",
-                        self.service_path()
-                    ));
+                    .on_hover_text(format!("{age} 秒前"));
             }
         }
         let net = layout.local_proxy;
@@ -1264,7 +1281,6 @@ impl RainApp {
             &["全部", "可用", "超时", "未测"],
             &mut self.p.node_filter,
         ) {
-            self.dirty = true;
             ui.ctx().request_repaint();
         }
         if g.button(ui, "import", locate(toolbar.actions[0]), "导入节点", false) {

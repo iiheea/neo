@@ -3,7 +3,7 @@ use crate::{
     gpu_fx::{VulkanFx, wallpaper_bg_callback},
     icons::IconKind as I,
     model::*,
-    network::Modes,
+    network::{ModeChange, Modes},
     parser,
     runtime::{Event, Job, Worker},
     scroll::SoftScroll,
@@ -20,7 +20,6 @@ pub enum Dialog {
     Appearance,
     Kernel,
     Routing,
-    Steam,
     Services,
     Import,
     Exit,
@@ -31,6 +30,9 @@ pub enum Dialog {
     Details(String),
     Delete(String),
 }
+#[cfg(test)]
+#[path = "auto_checks.rs"]
+mod auto_checks;
 #[cfg(test)]
 #[path = "connection_checks.rs"]
 mod connection_checks;
@@ -48,8 +50,20 @@ fn choices(p: &Profile) -> EngineChoices {
 struct ProfileWrite {
     previous: EngineChoices,
     submitted: EngineChoices,
-    confirm_ports: bool,
-    task: std::thread::JoinHandle<std::io::Result<()>>,
+    ports: Option<LocalPorts>,
+    // A rejected port pair can still accompany a successful unrelated save.
+    task: std::thread::JoinHandle<std::io::Result<Option<String>>>,
+}
+struct PortSearch {
+    draft: (String, String),
+    cancel: std::sync::Arc<std::sync::atomic::AtomicBool>,
+    result: std::sync::mpsc::Receiver<Result<LocalPorts, String>>,
+}
+impl Drop for PortSearch {
+    fn drop(&mut self) {
+        self.cancel
+            .store(true, std::sync::atomic::Ordering::Release);
+    }
 }
 // An inbound may already have transferred bytes while the launch result is
 // queued for the UI thread. Keep the receiver alive until the worker returns.
@@ -246,10 +260,14 @@ pub struct RainApp {
     pub(crate) node_motion: crate::node_motion::Flip,
     pub(crate) picker_motion: crate::node_motion::Flip,
     mapping_write: Option<ProfileWrite>,
-    confirm_ports: bool,
+    pending_ports: Option<LocalPorts>,
+    port_search: Option<PortSearch>,
+    pub(crate) connect_after_ports: Option<String>,
     unsaved: bool,
     save_retries: usize,
     tray: Option<bool>,
+    emergency: Option<crate::recovery::Signal>,
+    restoring: bool,
     pub update_job: Option<crate::update::Update>,
     pub network: Option<crate::network::Session>,
     pub(crate) verification: crate::net_guard::Verification,
@@ -302,13 +320,14 @@ pub struct RainApp {
     pub http: String,
     pub interval: String,
     pub job: Option<Worker>,
+    pub(crate) delay_job: Option<Worker>,
+    delay_pending: bool,
     pub(crate) batch: crate::exits::Batch,
     pub(crate) exit_job: Option<Worker>,
     pub(crate) service_job: Option<Worker>,
-    pub(crate) steam: crate::steam::Diagnostics,
-    pub sites: [i32; 12],
-    pub service_mode: usize,
+    pub sites: [i32; SITES.len()],
     site_times: [Option<Instant>; SITES.len()],
+    sites_complete: bool,
     pub mem: f32,
     memory_sample: Option<std::sync::mpsc::Receiver<Option<f32>>>,
     pub last_mem: f64,
@@ -333,6 +352,13 @@ pub struct RainApp {
 impl RainApp {
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
         let mut app = Self::load(parser::isolated_data_path());
+        app.emergency = crate::recovery::Signal::listen(&app.path).ok();
+        if app.emergency.is_none() {
+            app.problem("无法初始化紧急断开功能，请检查当前用户权限");
+        }
+        if !app.readonly && app.path.is_file() {
+            app.live_cache = crate::exits::LiveCache::open(&app.path);
+        }
         if let Some(rs) = &cc.wgpu_render_state {
             app.gpu = VulkanFx::init(rs);
         }
@@ -348,10 +374,14 @@ impl RainApp {
             delay_revision: 0,
             node_motion: Default::default(),
             picker_motion: Default::default(),
-            confirm_ports: false,
+            pending_ports: None,
+            port_search: None,
+            connect_after_ports: None,
             unsaved: false,
             save_retries: 0,
             tray: None,
+            emergency: None,
+            restoring: false,
             update_job: None,
             network: None,
             verification: Default::default(),
@@ -380,7 +410,7 @@ impl RainApp {
             next_sample: 0.,
             path,
             readonly,
-            dirty: false,
+            dirty: p.had_saved_delays,
             page: 0,
             entered: -1.,
             setting: 0,
@@ -403,13 +433,14 @@ impl RainApp {
             http: p.http.to_string(),
             interval: p.interval.to_string(),
             job: None,
+            delay_job: None,
+            delay_pending: false,
             batch: Default::default(),
             exit_job: None,
             service_job: None,
-            steam: Default::default(),
-            sites: [0; 12],
-            service_mode: 1,
+            sites: [0; SITES.len()],
             site_times: [None; SITES.len()],
+            sites_complete: false,
             mem: 0.,
             memory_sample: None,
             last_mem: -5.,
@@ -434,7 +465,7 @@ impl RainApp {
         };
         app.schedule_refresh();
         if !cfg!(test)
-            && crate::proxy::recover(&app.path.with_file_name("system-proxy.json")).is_err()
+            && crate::recovery::recover(&app.path.with_file_name("system-proxy.json")).is_err()
         {
             app.problem("上次系统代理未能恢复，请检查系统设置")
         }
@@ -486,6 +517,7 @@ impl RainApp {
     }
     pub fn go(&mut self, page: usize) {
         if page != self.page {
+            self.cancel_port_search();
             self.node_motion = Default::default();
             // Do not move a previous page's feedback to another anchor.
             self.toast.1 = self.tick;
@@ -494,16 +526,9 @@ impl RainApp {
         }
     }
     pub(crate) fn stop_job(&mut self) {
-        // A completed ping is already visible. Preserve that prefix on both
-        // manual cancellation and window close; never mark pending rows failed.
-        if let Some(work) = self.job.take() {
-            self.finish_measurements(&work);
-        }
-    }
-    fn finish_measurements(&mut self, work: &Worker) {
-        if work.kind == "test" && work.done > 0 {
-            self.dirty = true;
-        }
+        // Dropping the receiver cancels unfinished work. Completed readings
+        // remain visible in this session only and never trigger a profile write.
+        self.job = None;
     }
     fn receive_delay(&mut self, idx: usize, ms: i32, tcp: bool) {
         let n = &mut self.p.nodes[idx];
@@ -533,6 +558,14 @@ impl RainApp {
             return;
         }
         if self.job.is_none() {
+            if let Job::Test(nodes, _) = &job
+                && nodes
+                    .iter()
+                    .any(|n| self.p.selected.as_ref() == Some(&n.id))
+            {
+                // An explicit measurement owns this row from now on.
+                self.cancel_delay();
+            }
             self.job = Some(Worker::start(job, ui.ctx().clone()));
             ui.ctx().request_repaint()
         } else {
@@ -556,79 +589,112 @@ impl RainApp {
             .as_ref()
             .map_or((self.p.socks, self.p.http), |c| (c.socks, c.http))
     }
+    fn cancel_delay(&mut self) {
+        self.delay_pending = false;
+        self.delay_job = None;
+    }
+    pub(crate) fn delay_method_changed(&mut self, ctx: &Context) {
+        self.cancel_delay();
+        self.delay_pending = self.core.is_some();
+        self.schedule_delay(ctx);
+    }
+    fn schedule_delay(&mut self, ctx: &Context) {
+        // A manual batch may already include this node. Let it finish first,
+        // then fill in only a missing reading, without taking the toolbar job.
+        if !self.delay_pending || self.job.as_ref().is_some_and(|j| j.kind == "test") {
+            return;
+        }
+        self.delay_pending = false;
+        if self.delay_job.is_some()
+            || self.ingress_warning()
+            || !self
+                .network
+                .as_ref()
+                .is_some_and(|n| n.verified() && !n.degraded)
+        {
+            return;
+        }
+        let (Some(core), Some(node)) = (&self.core, self.p.current()) else {
+            return;
+        };
+        let tcp = self.p.tcp_only;
+        if core.node != node.id || (if tcp { node.tcp_ms } else { node.real_ms }) > 0 {
+            return;
+        }
+        self.delay_job = Some(Worker::start(
+            Job::LiveDelay {
+                id: node.id.clone(),
+                probe: core.probe,
+                tcp_endpoint: tcp.then(|| (node.server.clone(), node.port)),
+            },
+            ctx.clone(),
+        ));
+        ctx.request_repaint();
+    }
     pub(crate) fn reset_services(&mut self) {
         // Drop the old receiver too: late replies must never colour a new path.
         self.service_job = None;
-        self.steam.reset();
+        self.sites_complete = false;
         self.sites = [0; SITES.len()];
         self.site_times.fill(None);
     }
     fn expire_sites(&mut self, now: Instant) {
-        for (i, at) in self.site_times.iter().enumerate() {
+        for (i, at) in self.site_times.iter_mut().enumerate() {
             if at.is_some_and(|t| now.saturating_duration_since(t) >= crate::exits::SITE_TTL) {
                 self.sites[i] = 0;
+                *at = None;
             }
         }
     }
     pub(crate) fn site_age(&self, index: usize) -> Option<u64> {
         self.site_times[index].map(|v| v.elapsed().as_secs())
     }
-    pub(crate) fn service_path(&self) -> &'static str {
-        if self.service_mode == 0 {
-            "强制代理"
-        } else {
-            ROUTES[self.p.route]
-        }
-    }
     fn load_sites(&mut self) {
-        self.sites = self.live_cache.sites(self.service_mode);
-        self.site_times = self.live_cache.observed(self.service_mode);
+        self.sites = self.live_cache.sites();
+        self.site_times = self.live_cache.observed();
         self.expire_sites(Instant::now());
     }
-    pub(crate) fn change_service_mode(&mut self, ctx: &Context) {
-        self.reset_services();
-        if self.network.as_ref().is_some_and(|n| n.healthy) {
-            self.load_sites();
-            self.queue_services(ctx, false);
-        }
-    }
     pub fn services(&mut self, ui: &Ui) {
-        if self.service_job.take().is_some() {
+        self.service_action(false, |app| app.queue_services(ui.ctx(), false));
+    }
+    pub(crate) fn show_services(&mut self, ctx: &Context) {
+        self.service_action(true, |app| app.queue_services(ctx, false));
+    }
+    fn service_action(&mut self, open: bool, queue: impl FnOnce(&mut Self) -> bool) {
+        if open {
+            self.open(Dialog::Services);
+            // Inspect the same batch, including completed failures. Opening
+            // the sheet must not discard a fresh reading or restart a stop.
+            if self.service_job.is_some() || !self.sites_complete || !self.sites.contains(&0) {
+                return;
+            }
+        } else if self.service_job.take().is_some() {
+            // Dropping the receiver cancels the batch and keeps completed rows.
+            self.sites_complete = false;
             return;
         }
         self.reset_services();
-        self.live_cache.forget_mode(self.service_mode);
-        if !self.queue_services(ui.ctx(), false) {
-            self.notice("未连接，无法检测该路径", true)
+        self.live_cache.forget_sites();
+        if !queue(self) && !open {
+            self.notice("未连接", true);
         }
-    }
-    pub(crate) fn show_services(&mut self, ctx: &Context) {
-        self.open(Dialog::Services);
-        self.expire_sites(Instant::now());
-        // If the overview is still measuring, its completion starts the rest.
-        if self.service_job.is_none() {
-            self.queue_services(ctx, false);
-        }
-    }
-    fn pending_sites(&self, automatic: bool) -> [bool; SITES.len()] {
-        let overview = automatic && self.dialog != Some(Dialog::Services);
-        std::array::from_fn(|i| self.sites[i] == 0 && (!overview || i < OVERVIEW_SITES))
     }
     fn queue_services(&mut self, ctx: &Context, automatic: bool) -> bool {
         if let Some(c) = &self.core
-            && self.network.as_ref().is_some_and(|n| n.healthy)
+            && self.network.as_ref().is_some_and(|n| n.verified())
         {
-            let port = if self.service_mode == 0 {
-                c.probe
-            } else {
-                c.http
+            let path = crate::probes::ServicePath {
+                http: c.http,
+                socks: c.socks,
             };
-            let pending = self.pending_sites(automatic);
-            if pending.contains(&true) {
+            if self.service_job.is_none() {
+                // A same-path cache hit can paint immediately, but every new
+                // connection gets its own fresh measurements for all 12 sites.
+                self.sites_complete = false;
                 self.service_job = Some(Worker::start(
                     Job::Services {
-                        port,
-                        pending,
+                        path,
+                        pending: [true; SITES.len()],
                         stagger: automatic,
                     },
                     ctx.clone(),
@@ -640,15 +706,33 @@ impl RainApp {
             false
         }
     }
+    fn refresh_expired_services(&mut self, ctx: &Context) {
+        // On return to the overview, fill expired rows without background
+        // polling of twelve websites while the window is hidden or idle.
+        if self.sites_complete
+            && self.sites.contains(&0)
+            && (self.dialog == Some(Dialog::Services) || (self.page == 0 && self.dialog.is_none()))
+            && !self.was_minimized
+            && !self.ingress_warning()
+            && self
+                .network
+                .as_ref()
+                .is_some_and(|n| n.verified() && !n.degraded)
+            && ctx.input(|i| i.focused && !i.events.is_empty())
+        {
+            self.queue_services(ctx, true);
+        }
+    }
     // A new path owns fresh receivers. Queued replies from the old path
     // (even A -> B -> A) cannot land on this connection.
     fn path_ready(&mut self, ctx: &Context) {
+        self.cancel_delay();
         self.exit_job = None;
         self.exit = None;
         self.country = "—".into();
         self.reset_services();
         if let Some(c) = &self.core
-            && self.network.as_ref().is_some_and(|n| n.healthy)
+            && self.network.as_ref().is_some_and(|n| n.verified())
         {
             if let Some((ip, country)) = self.live_cache.select(&self.p, c.name, Instant::now()) {
                 self.exit = Some(ip);
@@ -658,13 +742,15 @@ impl RainApp {
             }
             self.load_sites();
             if !self.ingress_warning() {
+                self.delay_pending = true;
+                self.schedule_delay(ctx);
                 self.queue_services(ctx, true);
             }
         }
     }
     pub(crate) fn refresh_exit(&mut self, ctx: &Context) {
         if let Some(c) = &self.core
-            && self.network.as_ref().is_some_and(|n| n.healthy)
+            && self.network.as_ref().is_some_and(|n| n.verified())
             && self.exit_job.is_none()
         {
             self.live_cache.forget_exit();
@@ -749,14 +835,26 @@ impl RainApp {
                 self.problem("指定内核不支持此协议");
                 return;
             }
-            None => match crate::engine::Engine::selected(&self.p, &n) {
+            None => match crate::engine::Engine::chosen(&self.p, &n) {
                 Ok(e) => e,
                 Err(e) => {
-                    self.problem(&e);
+                    self.problem(&format!(
+                        "{}：{e}（请把「{}」的协议内核改为 Xray，或换用兼容节点）",
+                        self.p.engine_for(&n.proto).label(),
+                        n.proto
+                    ));
                     return;
                 }
             },
         };
+        if let Err(e) = engine.config(&self.p, &n, 1, 2, "check") {
+            self.problem(&format!(
+                "{}：{e}（请把「{}」的协议内核改为 Xray，或换用兼容节点）",
+                engine.label(),
+                n.proto
+            ));
+            return;
+        }
         if !crate::core::binary(engine.file()).is_file() {
             let from = current.node.clone();
             if !self.updating(engine) {
@@ -791,7 +889,7 @@ impl RainApp {
             n,
             &staged,
             current.node.clone(),
-            mapping,
+            Some(engine),
             ctx.clone(),
         ));
     }
@@ -833,7 +931,7 @@ impl RainApp {
         {
             return Err("节点已变更，已取消切换".into());
         }
-        let net = self.network.as_ref().ok_or("连接已关闭")?;
+        let net = self.network.as_mut().ok_or("连接已关闭")?;
         let active = self
             .core
             .as_mut()
@@ -851,9 +949,17 @@ impl RainApp {
         }
         net.switched(node, active, &self.p);
         self.restarts = 0;
-        if net.healthy {
-            self.network.as_mut().unwrap().degraded = false;
-            self.path_ready(ctx);
+        if net.checking_route {
+            net.degraded = false;
+            // Bind any failure or manual results to this route. Display
+            // cached observations only after the public handoff is verified.
+            let _ = self.live_cache.select(&self.p, active.name, Instant::now());
+            self.exit_job = None;
+            self.cancel_delay();
+            self.exit = None;
+            self.country = "—".into();
+            self.reset_services();
+            ctx.request_repaint();
         }
         self.check_scope();
         if automatic {
@@ -870,6 +976,7 @@ impl RainApp {
         }));
     }
     pub fn disconnect(&mut self) {
+        self.connect_after_ports = None;
         self.p.active_rules = None;
         self.rule_editor.invalidate();
         self.verification = Default::default();
@@ -893,6 +1000,7 @@ impl RainApp {
             self.stopping = Some(std::thread::spawn(move || finish_launch(worker, launch)));
         }
         if let Some(mut network) = self.network.take() {
+            network.cancel();
             let mut core = self.core.take();
             self.stopping = Some(std::thread::spawn(move || {
                 let result = network.stop();
@@ -906,6 +1014,7 @@ impl RainApp {
         self.exit = None;
         self.country = "—".into();
         self.rates = Default::default();
+        self.cancel_delay();
         self.reset_services();
         self.exit_job = None;
     }
@@ -915,7 +1024,7 @@ impl RainApp {
     }
     pub fn connect_ctx(&mut self, ctx: &Context) {
         self.retry_at = None;
-        if self.core.is_some() || self.launching.is_some() {
+        if self.core.is_some() || self.launching.is_some() || self.connect_after_ports.is_some() {
             self.disconnect();
             return;
         }
@@ -958,9 +1067,11 @@ impl RainApp {
     fn ingress_changed(&mut self, ctx: &Context) {
         // A user or Windows changed the path. Do not accept measurements
         // from the previous owner, including replies queued while hidden.
+        self.cancel_delay();
         self.reset_services();
         self.live_cache.forget_sites();
-        self.live_cache.forget_exit();
+        // The forced exit probe is scoped to the original path. A different
+        // path still misses, while returning to it can reuse a valid result.
         self.exit_job = None;
         self.exit = None;
         self.country = "—".into();
@@ -968,7 +1079,7 @@ impl RainApp {
             && self
                 .network
                 .as_ref()
-                .is_some_and(|n| n.healthy && !n.degraded)
+                .is_some_and(|n| n.verified() && !n.degraded)
         {
             self.path_ready(ctx);
         }
@@ -980,6 +1091,36 @@ impl RainApp {
         if !active.tun {
             self.verification.tun_unverified = false;
         }
+    }
+    fn acknowledge_mode(
+        &mut self,
+        change: ModeChange,
+        active: Modes,
+        error: Option<String>,
+    ) -> bool {
+        let net = self.network.as_mut().unwrap();
+        let previous = net.active;
+        net.acknowledged(change, active);
+        self.retain_checks(active);
+        let applied = match change {
+            ModeChange::System(on) => active.system == on,
+            ModeChange::Tun(on) => active.tun == on,
+        };
+        if let Some(e) = error {
+            self.problem(&e);
+            // A dead bridge can report an unrelated error in the same reply
+            // that successfully applied the switch the user asked for. Save
+            // the bit that took effect without pretending the other one did.
+            if applied {
+                change.save(&mut self.p);
+                self.dirty = true;
+            }
+        } else {
+            change.save(&mut self.p);
+            self.dirty = true;
+            self.log_modes(active);
+        }
+        previous != active
     }
     pub(crate) fn mode_enabled(&self, system: bool) -> bool {
         !self.readonly
@@ -1010,12 +1151,24 @@ impl RainApp {
         }
     }
     pub(crate) fn start_connection(&mut self, ctx: &Context) {
+        if self.restoring || self.emergency.as_ref().is_some_and(|s| s.requested()) {
+            return;
+        }
         // Automatic continuations are one-way. A stale completion must never
         // turn a newer start into a disconnect or overlap a pending teardown.
         if self.core.is_some() || self.launching.is_some() || self.stopping.is_some() {
             return;
         }
         self.retry_at = None;
+        // A slow port check must never block rendering or emergency recovery.
+        // A second click cancels this request just like a pending launch.
+        if self.saving_ports()
+            && let Some(id) = &self.p.selected
+        {
+            self.connect_after_ports = Some(id.clone());
+            ctx.request_repaint_after(Duration::from_millis(16));
+            return;
+        }
         // A connection must not consume a choice that failed to commit.
         if !self.finish_mapping() {
             return;
@@ -1024,33 +1177,37 @@ impl RainApp {
             self.notice("请先导入并选择节点", true);
             return;
         };
-        match crate::engine::Engine::selected(&self.p, &n) {
-            Ok(engine)
-                if self.updating_route(engine)
-                    || self
-                        .download
-                        .as_ref()
-                        .is_some_and(|d| d.installing() && d.engine.supports(&n.proto)) =>
-            {
-                self.notice("内核更新中，请稍后连接", false);
-                return;
-            }
-            Ok(engine) if !crate::core::binary(engine.file()).is_file() => {
-                if self.download.as_ref().is_some_and(|d| d.running) {
-                    self.notice("已有内核下载进行中", true);
-                    return;
-                }
-                self.request_kernel(ctx, engine);
-                if self.updating(engine) {
-                    self.after_download = Some((n.id.clone(), engine));
-                }
-                return;
-            }
+        let preferred = self.p.engine_for(&n.proto);
+        let engine = match crate::engine::Engine::chosen(&self.p, &n) {
+            Ok(engine) => engine,
             Err(e) => {
-                self.problem(&e);
+                self.problem(&format!(
+                    "{}：{e}（请把「{}」的协议内核改为 Xray，或换用兼容节点）",
+                    preferred.label(),
+                    n.proto
+                ));
                 return;
             }
-            _ => {}
+        };
+        if self.updating_route(engine)
+            || self
+                .download
+                .as_ref()
+                .is_some_and(|d| d.installing() && d.engine.supports(&n.proto))
+        {
+            self.notice("内核更新中，请稍后连接", false);
+            return;
+        }
+        if !crate::core::binary(engine.file()).is_file() {
+            if self.download.as_ref().is_some_and(|d| d.running) {
+                self.notice("已有内核下载进行中", true);
+                return;
+            }
+            self.request_kernel(ctx, engine);
+            if self.updating(engine) {
+                self.after_download = Some((n.id.clone(), engine));
+            }
+            return;
         }
         self.p.active_rules = Some((self.p.bypass_china, self.p.route_overrides.clone()));
         let p = self.p.session();
@@ -1060,7 +1217,7 @@ impl RainApp {
         let stop = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
         self.launch_cancel = Some(stop.clone());
         self.launch_handle = Some(std::thread::spawn(move || {
-            let result = crate::core::launch(&p, &n, &stop);
+            let result = crate::core::launch_engine(&p, &n, engine, &stop);
             let _ = tx.send(result);
             ctx.request_repaint()
         }));
@@ -1078,6 +1235,26 @@ impl RainApp {
     }
     fn poll_core(&mut self, ctx: &Context) {
         use std::sync::mpsc::{self, TryRecvError};
+        if self.emergency.as_ref().is_some_and(|s| s.requested()) {
+            if !self.restoring {
+                self.restoring = true;
+                self.disconnect();
+                self.log(2, "已请求恢复网络，取消自动重连和待处理的切换".into());
+            }
+            self.reconnect = false;
+            if self.stopping.is_none() {
+                self.emergency.as_ref().unwrap().clear();
+                self.restoring = false;
+            } else {
+                ctx.request_repaint_after(Duration::from_millis(50));
+            }
+        }
+        if self.connect_after_ports.is_some()
+            && !self.saving_ports()
+            && self.connect_after_ports.take() == self.p.selected
+        {
+            self.start_connection(ctx);
+        }
         if let Some(mut check) = self.switching.take() {
             match check.receiver.try_recv() {
                 Err(TryRecvError::Empty) => self.switching = Some(check),
@@ -1142,10 +1319,10 @@ impl RainApp {
                         self.start_connection(ctx)
                     }
                 }
-                Err(_) => {
+                Err(e) => {
                     self.reconnect = false;
                     self.retry_at = None;
-                    self.problem("网络清理异常，请检查系统设置");
+                    self.problem(&format!("网络清理异常，{e}。请使用「断开并恢复网络」复查"));
                     return;
                 }
             }
@@ -1171,7 +1348,11 @@ impl RainApp {
                 self.launch_cancel = None;
             }
             match result {
-                Ok(Ok(c)) if Some(&c.node) == self.p.selected.as_ref() => {
+                Ok(Ok(mut c)) if Some(&c.node) == self.p.selected.as_ref() => {
+                    if let Some(message) = c.port_notice.take() {
+                        self.log(3, message.clone());
+                        self.notice(&message, false);
+                    }
                     self.network = Some(crate::network::Session::start(
                         &self.p,
                         &c,
@@ -1183,8 +1364,7 @@ impl RainApp {
                 }
                 Ok(Err(e)) => {
                     self.disconnect();
-                    self.notice("连接失败，请查看日志", true);
-                    self.log(3, e);
+                    self.problem(&e);
                 }
                 Err(TryRecvError::Empty) => {
                     self.launching = Some(rx);
@@ -1248,35 +1428,35 @@ impl RainApp {
                     }
                 }
                 Net::Modes(change, active, error) => {
-                    let net = self.network.as_mut().unwrap();
-                    let previous = net.active;
-                    net.acknowledged(change, active);
-                    self.retain_checks(active);
-                    if let Some(e) = error {
-                        self.problem(&e)
-                    } else {
-                        change.save(&mut self.p);
-                        self.dirty = true;
-                        self.log_modes(active)
-                    }
-                    if previous != active {
+                    if self.acknowledge_mode(change, active, error) {
                         self.ingress_changed(ctx);
                     }
                 }
                 Net::Reachability { probe, issue } => {
                     if self.core.as_ref().is_some_and(|c| c.probe == probe) {
                         let net = self.network.as_mut().unwrap();
-                        if net.degraded != issue.is_some() {
+                        let handoff = std::mem::take(&mut net.checking_route);
+                        if handoff && issue.is_none() {
+                            net.degraded = false;
+                            self.path_ready(ctx);
+                        } else if net.degraded != issue.is_some() {
                             net.degraded = issue.is_some();
                             // Drop stale replies from before this transition. A failed
                             // path check does not prove that every service failed.
+                            self.cancel_delay();
                             self.reset_services();
                             self.live_cache.forget_sites();
                             if let Some(reason) = issue {
                                 self.log(3, format!("线路连续检测失败：{reason}"));
                             } else {
                                 if !self.ingress_warning() {
-                                    self.queue_services(ctx, true);
+                                    if self.exit.is_none() && self.exit_job.is_none() {
+                                        self.path_ready(ctx);
+                                    } else {
+                                        self.delay_pending = true;
+                                        self.schedule_delay(ctx);
+                                        self.queue_services(ctx, true);
+                                    }
                                 }
                                 self.log(2, "线路已恢复".into());
                             }
@@ -1414,6 +1594,10 @@ impl RainApp {
             || self.refresh_queue.iter().any(|q| q == id)
     }
     pub(crate) fn enqueue_refresh(&mut self, id: &str, ctx: &Context) {
+        if self.readonly {
+            self.notice("配置只读，无法更新订阅", true);
+            return;
+        }
         if !self.refreshing(id) {
             self.refresh_queue.push_back(id.to_owned());
         }
@@ -1470,7 +1654,11 @@ impl RainApp {
             .max(time);
     }
     fn poll_refresh(&mut self, ctx: &Context) {
-        if self.readonly || self.subscription_job.is_some() {
+        if self.readonly {
+            self.refresh_queue.clear();
+            return;
+        }
+        if self.subscription_job.is_some() {
             return;
         }
         let time = now();
@@ -1540,6 +1728,7 @@ impl RainApp {
         self.dirty = true;
     }
     pub fn poll(&mut self, ctx: &Context) {
+        self.poll_port_search();
         if self
             .mapping_write
             .as_ref()
@@ -1548,14 +1737,15 @@ impl RainApp {
             self.accept_mapping_write();
         }
         self.poll_core(ctx);
-        self.steam.poll(self.dialog == Some(Dialog::Steam));
         self.expire_sites(Instant::now());
+        self.refresh_expired_services(ctx);
         self.poll_download(ctx);
         self.update_poll(ctx);
         for mut work in [
             self.subscription_job.take(),
             self.service_job.take(),
             self.exit_job.take(),
+            self.delay_job.take(),
             self.job.take(),
         ]
         .into_iter()
@@ -1580,6 +1770,23 @@ impl RainApp {
                         }
                     }
                     Event::Ping(id, ms, tcp) => {
+                        let current = self.p.selected.as_ref() == Some(&id)
+                            && self.core.as_ref().is_some_and(|c| c.node == id);
+                        if work.kind == "live-delay"
+                            && (!current
+                                || work.scope != id
+                                || self.p.tcp_only != tcp
+                                || self.ingress_warning()
+                                || !self
+                                    .network
+                                    .as_ref()
+                                    .is_some_and(|n| n.verified() && !n.degraded))
+                        {
+                            continue;
+                        }
+                        if current && tcp == self.p.tcp_only {
+                            self.delay_pending = false;
+                        }
                         let idx = if work.total > 32 {
                             let positions = work.ping_indices.get_or_insert_with(|| {
                                 self.p
@@ -1600,13 +1807,18 @@ impl RainApp {
                                 .is_some_and(|n| n.id == id && self.p.visible(n))
                         }) {
                             self.receive_delay(i, ms, tcp);
+                        } else if current
+                            && let Some(n) =
+                                self.p.session_only.as_deref_mut().filter(|n| n.id == id)
+                        {
+                            (n.real_ms, n.tcp_ms) = if tcp { (0, ms) } else { (ms, 0) };
                         }
                     }
                     Event::Site(i, ms, at) => {
                         self.site_times[i] = Some(at);
                         if at.elapsed() < crate::exits::SITE_TTL {
                             self.sites[i] = ms;
-                            self.live_cache.remember_site(self.service_mode, i, ms, at);
+                            self.live_cache.remember_site(i, ms, at);
                         }
                     }
                     Event::Exit(id, _)
@@ -1709,6 +1921,8 @@ impl RainApp {
             }
             if work.kind == "node-exits" && (closed || work.done >= work.total) {
                 self.finish_batch();
+            } else if work.kind == "service" && work.done == SITES.len() {
+                self.sites_complete = true;
             } else if work.done < work.total {
                 if work.done - initial_done == 48 {
                     ctx.request_repaint();
@@ -1717,7 +1931,6 @@ impl RainApp {
                     if work.kind == "sub" {
                         self.cancel_refresh(&work.scope);
                     }
-                    self.finish_measurements(&work);
                     self.problem("任务中断")
                 } else if work.kind == "sub" {
                     self.subscription_job = Some(work)
@@ -1725,15 +1938,14 @@ impl RainApp {
                     self.service_job = Some(work)
                 } else if work.kind == "exit" {
                     self.exit_job = Some(work)
+                } else if work.kind == "live-delay" {
+                    self.delay_job = Some(work)
                 } else {
                     self.job = Some(work)
                 }
-            } else if work.kind == "service" && self.dialog == Some(Dialog::Services) {
-                self.queue_services(ctx, false);
-            } else {
-                self.finish_measurements(&work);
             }
         }
+        self.schedule_delay(ctx);
         self.poll_refresh(ctx);
     }
     pub fn select_live_engine(
@@ -1780,32 +1992,163 @@ impl RainApp {
             self.write_mapping(previous);
         }
     }
-    pub(crate) fn save_ports(&mut self) {
+    pub(crate) fn choosing_ports(&self) -> bool {
+        self.port_search.is_some()
+    }
+    pub(crate) fn cancel_port_search(&mut self) {
+        self.port_search = None;
+    }
+    pub(crate) fn randomize_ports(&mut self, ctx: &Context) {
+        if self.choosing_ports() {
+            self.cancel_port_search();
+            return;
+        }
         if self.readonly {
             self.notice("配置只读，未更改端口", true);
-        } else if self.p.ports(&self.socks, &self.http) {
-            self.confirm_ports = true;
-            self.save_after = Some(self.tick);
-        } else {
-            self.notice("请输入两个不同的有效端口", true);
+            return;
+        }
+        if self.saving_ports() {
+            self.notice("端口保存中，请稍候", false);
+            return;
+        }
+        let (socks, http) = self.display_ports();
+        let exclude = [
+            socks,
+            http,
+            self.p.socks,
+            self.p.http,
+            self.socks.trim().parse().unwrap_or(0),
+            self.http.trim().parse().unwrap_or(0),
+        ];
+        let (sender, result) = std::sync::mpsc::channel();
+        let search = PortSearch {
+            draft: (self.socks.clone(), self.http.clone()),
+            cancel: Default::default(),
+            result,
+        };
+        let stop = search.cancel.clone();
+        let ctx = ctx.clone();
+        self.toast.1 = self.tick;
+        match std::thread::Builder::new()
+            .name("rain-ports".into())
+            .spawn(move || {
+                let ports = crate::ingress::random_ports(&exclude, &stop);
+                if sender.send(ports).is_ok() {
+                    ctx.request_repaint();
+                }
+            }) {
+            Ok(_) => self.port_search = Some(search),
+            Err(_) => self.notice("无法开始选择端口", true),
         }
     }
+    fn poll_port_search(&mut self) {
+        let Some(search) = &self.port_search else {
+            return;
+        };
+        if self.readonly
+            || self.page != 4
+            || self.setting != 0
+            || search.draft.0 != self.socks
+            || search.draft.1 != self.http
+        {
+            self.cancel_port_search();
+            return;
+        }
+        let result = match search.result.try_recv() {
+            Ok(result) => result,
+            Err(std::sync::mpsc::TryRecvError::Empty) => return,
+            Err(_) => Err("选择端口中断，请重试".into()),
+        };
+        self.cancel_port_search();
+        match result {
+            Ok(ports) => {
+                self.socks = ports.socks.to_string();
+                self.http = ports.http.to_string();
+                self.notice("端口可用，请点击保存端口", false);
+            }
+            Err(message) => self.notice(&message, true),
+        }
+    }
+    pub(crate) fn save_ports(&mut self) {
+        if self.choosing_ports() {
+            self.notice("正在选择端口，请稍候", false);
+            return;
+        }
+        if self.readonly {
+            self.notice("配置只读，未更改端口", true);
+            return;
+        }
+        if self.launching.is_some() || self.stopping.is_some() {
+            self.notice("请在连接操作结束后保存端口", true);
+            return;
+        }
+        let ports = match LocalPorts::parse(&self.socks, &self.http) {
+            Ok(ports) => ports,
+            Err(message) => {
+                self.notice(&message, true);
+                return;
+            }
+        };
+        self.socks = ports.socks.to_string();
+        self.http = ports.http.to_string();
+        // Keep the committed profile, live listeners and recovery journal
+        // intact until both the loopback check and the atomic write succeed.
+        self.pending_ports = Some(ports);
+        if self.mapping_write.is_none() {
+            self.write_mapping(choices(&self.p));
+        }
+    }
+    pub(crate) fn reset_ports(&mut self) {
+        self.cancel_port_search();
+        if !self.readonly {
+            self.socks = LocalPorts::DEFAULT.socks.to_string();
+            self.http = LocalPorts::DEFAULT.http.to_string();
+        }
+        self.save_ports();
+    }
+    pub(crate) fn saving_ports(&self) -> bool {
+        self.pending_ports.is_some()
+            || self
+                .mapping_write
+                .as_ref()
+                .is_some_and(|w| w.ports.is_some())
+    }
     fn write_mapping(&mut self, previous: EngineChoices) -> bool {
-        self.usage_pending = false;
         let submitted = choices(&self.p);
-        let confirm_ports = std::mem::take(&mut self.confirm_ports);
+        let ports = self.pending_ports.take();
+        let live = self.core.as_ref().map(|c| LocalPorts {
+            socks: c.socks,
+            http: c.http,
+        });
+        let save_other = self.save_after.is_some()
+            || self.usage_pending
+            || self.dirty
+            || self.unsaved
+            || previous != submitted;
+        self.usage_pending = false;
         self.save_after = None;
-        let profile = self.p.clone();
+        let mut profile = self.p.clone();
         let path = self.path.clone();
         match std::thread::Builder::new()
             .name("rain-profile".into())
-            .spawn(move || save_profile(&profile, &path))
-        {
+            .spawn(move || {
+                let mut rejected = None;
+                if let Some(ports) = ports {
+                    match crate::ingress::check_settings(ports, live) {
+                        Ok(()) => ports.apply(&mut profile),
+                        Err(reason) => rejected = Some(reason),
+                    }
+                }
+                if rejected.is_none() || save_other {
+                    save_profile(&profile, &path)?;
+                }
+                Ok(rejected)
+            }) {
             Ok(task) => {
                 self.mapping_write = Some(ProfileWrite {
                     previous,
                     submitted,
-                    confirm_ports,
+                    ports,
                     task,
                 });
                 true
@@ -1814,6 +2157,7 @@ impl RainApp {
         }
     }
     fn save_failed(&mut self, previous: EngineChoices, error: std::io::Error) -> bool {
+        self.connect_after_ports = None;
         let first = !self.unsaved;
         self.unsaved = true;
         // Keep a single pending snapshot. Re-read the live profile when due,
@@ -1846,7 +2190,7 @@ impl RainApp {
         let Some(ProfileWrite {
             previous,
             submitted,
-            confirm_ports,
+            ports,
             task,
         }) = self.mapping_write.take()
         else {
@@ -1856,25 +2200,44 @@ impl RainApp {
             .join()
             .unwrap_or_else(|_| Err(std::io::ErrorKind::Other.into()));
         let saved = result.is_ok();
-        if saved {
+        if let Ok(rejected) = &result {
             self.unsaved = false;
             self.save_retries = 0;
-            if confirm_ports && !self.confirm_ports && self.page == 4 && self.dialog.is_none() {
-                self.notice("端口已保存", false);
+            if let Some(ports) = ports {
+                let current = self.pending_ports.is_none()
+                    && LocalPorts::parse(&self.socks, &self.http) == Ok(ports);
+                if let Some(reason) = rejected {
+                    if self.pending_ports.is_none() {
+                        self.connect_after_ports = None;
+                    }
+                    let message = format!("{reason}，未保存");
+                    self.log(3, message.clone());
+                    if current {
+                        self.notice(&message, true);
+                    }
+                } else {
+                    ports.apply(&mut self.p);
+                    if current && self.page == 4 && self.dialog.is_none() {
+                        let changed = self.display_ports() != (ports.socks, ports.http);
+                        let message = match (ports == LocalPorts::DEFAULT, changed) {
+                            (true, true) => "默认端口已保存，下次连接生效",
+                            (true, false) => "已恢复默认端口",
+                            (false, true) => "端口已保存，下次连接生效",
+                            (false, false) => "端口已保存",
+                        };
+                        self.notice(message, false);
+                    }
+                }
             }
         }
-        if choices(&self.p) != submitted {
+        if choices(&self.p) != submitted || self.pending_ports.is_some() {
             // More input arrived. Keep only the newest complete mapping and
             // roll back to the last successful write if this one also fails.
             let committed = if saved { submitted } else { previous };
-            if saved && choices(&self.p) == committed {
-                return true;
-            }
-            self.confirm_ports |= confirm_ports && !saved;
             self.write_mapping(committed)
         } else {
             match result {
-                Ok(()) => true,
+                Ok(_) => true,
                 Err(error) => self.save_failed(previous, error),
             }
         }
@@ -2073,13 +2436,11 @@ impl RainApp {
                 .toast_motion
                 .update(self.tick, self.toast.1, self.animations);
             let a = self.toast_motion.alpha.clamp(0., 1.);
-            let (slot, align) = match notice_slot {
-                Some(slot) if slot.width() >= 100. && ctx.screen_rect().contains_rect(slot) => {
-                    (slot, Align2::RIGHT_CENTER)
-                }
-                _ => (layout.content.shrink(16.), Align2::CENTER_BOTTOM),
-            };
-            let max_width = slot.width().clamp(36., 302.);
+            // Fit the complete port error, including its "not saved" suffix.
+            // A narrow settings header can use the wider bottom position.
+            let fallback = layout.content.shrink(16.);
+            let cap = if notice_slot.is_some() { 360. } else { 302. };
+            let max_width = fallback.width().clamp(36., cap);
             let job = egui::text::LayoutJob {
                 wrap: egui::text::TextWrapping {
                     max_width: max_width - 32.,
@@ -2095,6 +2456,12 @@ impl RainApp {
             };
             let text = ctx.fonts(|f| f.layout_job(job));
             let width = (text.size().x.ceil() + 32.).max(100.).min(max_width);
+            let (slot, align) = match notice_slot {
+                Some(slot) if slot.width() >= width && ctx.screen_rect().contains_rect(slot) => {
+                    (slot, Align2::RIGHT_CENTER)
+                }
+                _ => (fallback, Align2::CENTER_BOTTOM),
+            };
             let travel = 1. - self.toast_motion.position;
             let offset = if align == Align2::RIGHT_CENTER {
                 -12.
@@ -2149,7 +2516,7 @@ impl RainApp {
             // a committed change and should reach the writer on this frame.
             let dragging = self.dialog == Some(Dialog::Appearance)
                 && ctx.input(|i| i.pointer.primary_down() && i.focused);
-            if dragging && !self.confirm_ports {
+            if dragging && !self.saving_ports() {
                 ctx.request_repaint_after(Duration::from_millis(100));
                 return;
             }
@@ -2328,7 +2695,7 @@ impl RainApp {
 }
 #[cfg(test)]
 #[test]
-fn reconnect_reuses_exit_and_starts_only_missing_site_checks() {
+fn reconnect_reuses_exit_but_refreshes_all_sites_even_with_a_warm_cache() {
     let ctx = Context::default();
     let server = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
     let mut app = RainApp::load(
@@ -2346,47 +2713,36 @@ fn reconnect_reuses_exit_and_starts_only_missing_site_checks() {
         "",
     );
     app.p.normalize();
+    app.p.nodes[0].real_ms = 42;
     let now = Instant::now();
     assert!(app.live_cache.select(&app.p, "sing-box", now).is_none());
     app.live_cache.remember_exit(now, "192.0.2.1", "FR");
     for i in 0..SITES.len() {
-        app.live_cache.remember_site(app.service_mode, i, 55, now);
+        app.live_cache.remember_site(i, 55, now);
     }
     for missing in [false, true] {
         if missing {
-            app.live_cache.remember_site(app.service_mode, 3, -1, now);
+            app.live_cache.remember_site(3, -1, now);
         }
         app.core = Some(crate::core::spawn(&app.p, app.p.current().unwrap()).unwrap());
         app.network = Some(crate::network::Session::for_display());
         app.path_ready(&ctx);
         assert!(app.exit_job.is_none());
         assert_eq!(app.exit.as_deref(), Some("192.0.2.1"));
-        assert_eq!(
-            app.service_job.as_ref().map(|w| w.total),
-            missing.then_some(1)
-        );
+        assert!(app.delay_job.is_none(), "already measured");
+        assert_eq!(app.service_job.as_ref().unwrap().total, SITES.len());
         assert_eq!(app.sites[3], if missing { 0 } else { 55 });
-        if missing {
-            let started = app.service_job.as_ref().unwrap().cancel.clone();
-            app.show_services(&ctx);
-            assert!(std::sync::Arc::ptr_eq(
-                &started,
-                &app.service_job.as_ref().unwrap().cancel
-            ));
-        } else {
-            app.sites.fill(0);
-            assert!(app.queue_services(&ctx, true));
-            assert_eq!(app.service_job.take().unwrap().total, OVERVIEW_SITES);
-            app.sites[..OVERVIEW_SITES].fill(55);
-            app.sites[0] = -1;
-            app.open(Dialog::Services);
-            assert_eq!(
-                app.pending_sites(false),
-                std::array::from_fn(|i| i >= OVERVIEW_SITES)
-            );
-            app.dialog = None;
-        }
+        let started = app.service_job.as_ref().unwrap().cancel.clone();
+        app.show_services(&ctx);
+        assert!(!started.load(std::sync::atomic::Ordering::Acquire));
+        assert!(app.queue_services(&ctx, true));
+        assert!(std::sync::Arc::ptr_eq(
+            &started,
+            &app.service_job.as_ref().unwrap().cancel
+        ));
+        app.dialog = None;
         app.disconnect();
+        assert!(started.load(std::sync::atomic::Ordering::Acquire));
         app.stopping.take().unwrap().join().unwrap().0.unwrap();
         assert!(app.exit.is_none() && app.service_job.is_none());
     }
@@ -2395,10 +2751,87 @@ fn reconnect_reuses_exit_and_starts_only_missing_site_checks() {
 }
 
 #[test]
+fn service_sheet_starts_stops_and_rechecks_without_accepting_old_replies() {
+    use std::sync::{
+        Arc,
+        atomic::{AtomicBool, Ordering},
+        mpsc,
+    };
+    let ctx = Context::default();
+    let mut app =
+        RainApp::load(std::env::temp_dir().join(format!("rain-sheet-{}.json", std::process::id())));
+    let worker = |total| {
+        let (tx, receiver) = mpsc::channel();
+        let cancel = Arc::new(AtomicBool::new(false));
+        let w = Worker {
+            kernels: [false; crate::engine::Engine::ALL.len()],
+            receiver,
+            ping_indices: None,
+            cancel: cancel.clone(),
+            total,
+            done: 0,
+            kind: "service",
+            scope: String::new(),
+        };
+        (w, tx, cancel)
+    };
+    let start = |app: &mut RainApp, w| {
+        assert_eq!(app.sites, [0; SITES.len()]);
+        assert!(app.site_times.iter().all(Option::is_none));
+        app.service_job = Some(w);
+        true
+    };
+    app.sites.fill(55);
+    let (overview, old, cancelled) = worker(SITES.len());
+    app.service_job = Some(overview);
+    old.send(Event::Site(0, 99, Instant::now())).unwrap();
+    app.reset_services();
+    let (full, first, stopped) = worker(SITES.len());
+    app.service_action(false, |app| start(app, full));
+    app.show_services(&ctx);
+    assert!(app.dialog == Some(Dialog::Services));
+    assert!(cancelled.load(Ordering::Acquire));
+    assert!(old.send(Event::Site(0, 99, Instant::now())).is_err());
+    app.show_services(&ctx);
+    assert!(!stopped.load(Ordering::Acquire));
+    first.send(Event::Site(2, 72, Instant::now())).unwrap();
+    app.poll(&ctx);
+    assert_eq!(app.sites[2], 72);
+    first.send(Event::Site(0, 999, Instant::now())).unwrap();
+    app.service_action(false, |_| panic!("stop must never enqueue"));
+    app.poll(&ctx);
+    assert!(stopped.load(Ordering::Acquire));
+    assert!(app.service_job.is_none());
+    assert_eq!(app.sites[2], 72);
+    assert_eq!(app.sites[0], 0);
+    app.dialog = None;
+    app.service_action(true, |_| panic!("opening must respect a manual stop"));
+    let (second, tx, _) = worker(SITES.len());
+    app.service_action(false, |app| start(app, second));
+    assert!(first.send(Event::Site(0, 999, Instant::now())).is_err());
+    for i in 0..SITES.len() {
+        tx.send(Event::Site(i, 120, Instant::now())).unwrap();
+    }
+    app.poll(&ctx);
+    assert_eq!(app.sites, [120; SITES.len()]);
+    assert!(app.service_job.is_none());
+    app.dialog = None;
+    app.service_action(true, |_| panic!("opening must reuse the finished batch"));
+    assert_eq!(app.sites, [120; SITES.len()]);
+    app.dialog = None;
+    app.expire_sites(Instant::now() + crate::exits::SITE_TTL);
+    let (fresh, _tx, _) = worker(SITES.len());
+    app.service_action(true, |app| start(app, fresh));
+    assert_eq!(app.service_job.as_ref().unwrap().total, SITES.len());
+    app.reset_services();
+    app.show_services(&ctx);
+    assert!(app.service_job.is_none());
+}
+
+#[test]
 fn service_results_expire_in_the_open_view_including_failures() {
     let mut app =
         RainApp::load(std::env::temp_dir().join(format!("rain-ttl-{}.json", std::process::id())));
-    assert_eq!(app.service_mode, 1);
     let t = Instant::now();
     app.sites[..3].copy_from_slice(&[220, -1, 160]);
     app.site_times[..3].copy_from_slice(&[Some(t), Some(t), Some(t + Duration::from_secs(1))]);
@@ -2406,9 +2839,74 @@ fn service_results_expire_in_the_open_view_including_failures() {
     assert_eq!(&app.sites[..3], &[220, -1, 160]);
     app.expire_sites(t + Duration::from_secs(120));
     assert_eq!(&app.sites[..3], &[0, 0, 160]);
-    assert_eq!(&app.pending_sites(false)[..3], &[true, true, false]);
+    assert_eq!(&app.site_times[..2], &[None, None]);
     app.reset_services();
     assert!(app.site_times.iter().all(Option::is_none));
+}
+
+#[test]
+fn applied_switch_is_saved_even_when_the_same_reply_reports_an_error() {
+    let path = std::env::temp_dir().join(format!("rain-mode-ack-{}.json", std::process::id()));
+    let mut app = RainApp::load(path);
+    app.p = Profile::default();
+    app.dirty = false;
+    app.network = Some(crate::network::Session::for_display());
+
+    // The bridge died before the user enabled the system proxy. The proxy
+    // switch really took effect, so its preference must not be discarded just
+    // because the same reply also reports the lost bridge.
+    let changed = app.acknowledge_mode(
+        ModeChange::System(true),
+        Modes {
+            system: true,
+            tun: false,
+        },
+        Some("TUN 桥接意外退出".into()),
+    );
+    assert!(changed);
+    assert!(app.p.system_proxy);
+    assert!(app.dirty);
+    assert!(app.toast.0.contains("TUN 桥接意外退出"));
+
+    let mut app = RainApp::load(
+        std::env::temp_dir().join(format!("rain-mode-ack-failed-{}.json", std::process::id())),
+    );
+    app.p = Profile::default();
+    app.dirty = false;
+    app.network = Some(crate::network::Session::for_display());
+    let changed = app.acknowledge_mode(
+        ModeChange::System(true),
+        Modes::default(),
+        Some("系统代理启动失败".into()),
+    );
+    assert!(!changed);
+    assert!(!app.p.system_proxy);
+    assert!(!app.dirty);
+}
+
+#[test]
+fn configured_singbox_is_not_replaced_by_xray_for_a_pinned_hysteria2_node() {
+    let path = std::env::temp_dir().join(format!("rain-engine-choice-{}.json", std::process::id()));
+    let mut app = RainApp::load(path);
+    let pin = "a".repeat(64);
+    app.p.nodes = crate::parser::parse_share_links(
+        &format!("hysteria2://secret@example.com:443?pinSHA256={pin}&sni=example.com#pinned"),
+        None,
+        "",
+    );
+    app.p.normalize();
+    app.p.selected = Some(app.p.nodes[0].id.clone());
+    assert!(
+        app.p
+            .choose_engine("Hysteria2", crate::engine::Engine::SingBox)
+    );
+    app.start_connection(&Context::default());
+    assert!(app.launching.is_none() && app.core.is_none());
+    assert!(
+        app.toast.0.contains("sing-box") && app.toast.0.contains("证书指纹"),
+        "missing engine reason: {}",
+        app.toast.0
+    );
 }
 
 impl eframe::App for RainApp {
@@ -2466,6 +2964,7 @@ impl eframe::App for RainApp {
         crate::frame_trace::record(self, ctx, start);
     }
     fn on_exit(&mut self) {
+        self.cancel_port_search();
         // Signal cancellation before waiting on a downloader, profile write or
         // switch. A pending handoff must not start taking over Windows on exit.
         if let Some(stop) = self.launch_cancel.take() {
@@ -2484,20 +2983,33 @@ impl eframe::App for RainApp {
         self.stop_job();
         self.subscription_job = None;
         self.finish_batch();
+        self.cancel_delay();
         self.exit_job = None;
         self.service_job = None;
-        self.steam.reset();
         self.switching = None;
         if let Some(worker) = self.launch_handle.take() {
             let (_, tail) = finish_launch(worker, self.launching.take());
             self.record_usage(tail);
         }
-        if let Some(mut net) = self.network.take() {
-            let _ = net.stop();
-        }
+        let mut incomplete = self
+            .network
+            .take()
+            .is_some_and(|mut net| net.stop().is_err());
         if let Some(task) = self.stopping.take() {
-            if let Ok((_, tail)) = task.join() {
-                self.record_usage(tail);
+            match task.join() {
+                Ok((result, tail)) => {
+                    incomplete |= result.is_err();
+                    self.record_usage(tail);
+                }
+                Err(_) => incomplete = true,
+            }
+        }
+        if !cfg!(test) {
+            let journal = self.path.with_file_name("system-proxy.json");
+            if crate::recovery::recover(&journal).is_err()
+                || (incomplete && crate::recovery::owner_running(&journal))
+            {
+                crate::recovery::warn();
             }
         }
         if let Some(mut core) = self.core.take() {
@@ -2506,6 +3018,9 @@ impl eframe::App for RainApp {
         self.finish_mapping();
         if self.dirty || self.unsaved || self.save_after.is_some() || self.usage_pending {
             self.flush()
+        }
+        if !cfg!(test) && !self.readonly && self.path.is_file() {
+            self.live_cache.store(&self.path);
         }
     }
 }

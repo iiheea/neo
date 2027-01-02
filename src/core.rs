@@ -2,7 +2,7 @@ use crate::{kernel_process::LaunchLimit, model::*, parser::ProxyNode};
 use serde_json::{Value, json};
 use std::{
     io::{Read, Write},
-    net::{TcpListener, TcpStream, UdpSocket},
+    net::{TcpListener, UdpSocket},
     path::PathBuf,
     time::{Duration, Instant},
 };
@@ -58,6 +58,7 @@ fn validate_limited(
 }
 pub struct Core {
     pub relay: Option<crate::relay::Relay>,
+    pub(crate) port_notice: Option<String>,
     pub name: &'static str,
     pub start: Instant,
     pub http: u16,
@@ -272,14 +273,45 @@ pub fn launch(
     n: &ProxyNode,
     stop: &std::sync::atomic::AtomicBool,
 ) -> Result<Core, String> {
-    let (http, socks) = (free(p.http)?, free(p.socks)?);
-    let mut c = prepare(p, n, stop)?;
+    launch_inner(p, n, None, stop)
+}
+pub fn launch_engine(
+    p: &Profile,
+    n: &ProxyNode,
+    engine: crate::engine::Engine,
+    stop: &std::sync::atomic::AtomicBool,
+) -> Result<Core, String> {
+    launch_inner(p, n, Some(engine), stop)
+}
+fn launch_inner(
+    p: &Profile,
+    n: &ProxyNode,
+    engine: Option<crate::engine::Engine>,
+    stop: &std::sync::atomic::AtomicBool,
+) -> Result<Core, String> {
+    let (http, socks) = crate::ingress::bind(p.http, p.socks, stop)?;
+    let (http_port, socks_port) = (http.port, socks.port);
+    let mut c = match engine {
+        Some(engine) => prepare_engine_until(p, n, engine, stop, None)?,
+        None => prepare(p, n, stop)?,
+    };
     if cancelled(Some(stop)) {
         return Err("已取消".into());
     }
     c.relay = Some(crate::relay::Relay::start(http, socks, &c).map_err(|_| "本地入口启动失败")?);
-    c.http = p.http;
-    c.socks = p.socks;
+    c.http = http_port;
+    c.socks = socks_port;
+    let changed = [("HTTP", p.http, c.http), ("SOCKS5", p.socks, c.socks)]
+        .into_iter()
+        .filter(|(_, old, new)| *old != 0 && old != new)
+        .map(|(name, old, new)| format!("{name} {old} → {new}"))
+        .collect::<Vec<_>>();
+    if !changed.is_empty() {
+        c.port_notice = Some(format!(
+            "本机端口无响应，本次临时改用 {}",
+            changed.join("，")
+        ));
+    }
     Ok(c)
 }
 pub fn prepare(
@@ -297,8 +329,7 @@ pub fn prepare(
             stop: Some(stop),
             until: None,
         },
-        true,
-        None,
+        Launch::Session(None),
     )
 }
 #[cfg(test)]
@@ -327,8 +358,7 @@ pub(crate) fn prepare_engine_until(
             stop: Some(stop),
             until,
         },
-        true,
-        Some(engine),
+        Launch::Session(Some(engine)),
     )
 }
 fn cancelled(stop: Option<&std::sync::atomic::AtomicBool>) -> bool {
@@ -378,7 +408,10 @@ fn probe_node<T>(
     session.route = 1;
     session.system_proxy = false;
     session.tun = false;
-    for engine in crate::engine::Engine::ordered(&session, n) {
+    // Temporary speed/exit probes follow the configured engine too. Trying an
+    // Xray fallback here made a sing-box selection show an Xray process while
+    // the user was only testing a node.
+    for engine in crate::engine::Engine::ordered(&session, n).take(1) {
         if cancelled(Some(stop)) || Instant::now() >= until {
             break;
         }
@@ -389,8 +422,7 @@ fn probe_node<T>(
                 stop: Some(stop),
                 until: Some(until),
             },
-            false,
-            Some(engine),
+            Launch::NodeProbe(engine),
         ) else {
             continue;
         };
@@ -429,8 +461,7 @@ pub(crate) fn for_update(
             stop: Some(stop),
             until: Some(Instant::now() + Duration::from_secs(10)),
         },
-        false,
-        None,
+        Launch::Private,
     )
 }
 
@@ -444,23 +475,101 @@ pub fn spawn_until(
         p,
         n,
         LaunchLimit { stop, until: None },
-        p.http != 0 || p.socks != 0,
-        None,
+        if p.http != 0 || p.socks != 0 {
+            Launch::Session(None)
+        } else {
+            Launch::Private
+        },
     )
 }
+
+#[derive(Clone, Copy)]
+enum Launch {
+    Session(Option<crate::engine::Engine>),
+    Private,
+    NodeProbe(crate::engine::Engine),
+}
+
+impl Launch {
+    fn preflight(self, p: &Profile) -> bool {
+        // A one-shot probe already runs a single chosen engine with a generated
+        // config. Startup must succeed, the listeners must open and HTTPS must
+        // pass. The caller tries the next engine on any failure. Running a
+        // separate config-check process first duplicates startup on every node.
+        !matches!(self, Self::NodeProbe(_))
+            || p.http != 0
+            || p.socks != 0
+            || p.route != 1
+            || p.system_proxy
+            || p.tun
+    }
+}
+
+#[test]
+fn only_isolated_node_probes_avoid_duplicate_kernel_launches() {
+    use crate::engine::Engine;
+    let p = Profile {
+        http: 0,
+        socks: 0,
+        route: 1,
+        system_proxy: false,
+        tun: false,
+        ..Default::default()
+    };
+    for engine in Engine::ALL {
+        let probe = Launch::NodeProbe(engine);
+        assert!(!probe.preflight(&p));
+        for changed in [
+            Profile {
+                http: 10809,
+                ..p.clone()
+            },
+            Profile {
+                socks: 10808,
+                ..p.clone()
+            },
+            Profile {
+                route: 0,
+                ..p.clone()
+            },
+            Profile {
+                system_proxy: true,
+                ..p.clone()
+            },
+            Profile {
+                tun: true,
+                ..p.clone()
+            },
+        ] {
+            assert!(probe.preflight(&changed));
+        }
+        assert!(Launch::Session(Some(engine)).preflight(&p));
+    }
+    assert!(Launch::Session(None).preflight(&p));
+    assert!(Launch::Private.preflight(&p));
+}
+
 fn spawn_inner(
     p: &Profile,
     n: &ProxyNode,
     limit: LaunchLimit<'_>,
-    need_stats: bool,
-    exact: Option<crate::engine::Engine>,
+    launch: Launch,
 ) -> Result<Core, String> {
     if limit.stopped() {
         return Err("已取消".into());
     }
-    let http_lock = free(p.http)?;
-    let (socks_lock, udp_lock) = socks_slot(p.socks)?;
-    let locks = [http_lock, socks_lock, free(0)?, free(0)?];
+    let preflight = launch.preflight(p);
+    let (need_stats, exact) = match launch {
+        Launch::Session(engine) => (true, engine),
+        Launch::Private => (false, None),
+        Launch::NodeProbe(engine) => (false, Some(engine)),
+    };
+    let tcp =
+        |port| crate::ingress::internal(port, limit, |n| free(n).map(|s| (s, ()))).map(|p| p.0);
+    let pair = |port| crate::ingress::internal(port, limit, socks_slot);
+    let http_lock = tcp(p.http)?;
+    let (socks_lock, udp_lock) = pair(p.socks)?;
+    let locks = [http_lock, socks_lock, tcp(0)?, tcp(0)?];
     let mut dynamic;
     let p = if p.http == 0 || p.socks == 0 {
         dynamic = p.clone();
@@ -472,7 +581,7 @@ fn spawn_inner(
     };
     let named_lock =
         (need_stats && p.route == 0 && (p.bypass_china || !p.route_overrides.is_empty()))
-            .then(|| socks_slot(0))
+            .then(|| pair(0))
             .transpose()?;
     let named = named_lock
         .as_ref()
@@ -508,7 +617,9 @@ fn spawn_inner(
                 if let Some(port) = named {
                     crate::routing::named_inbound(engine, &mut cfg, port);
                 }
-                validate_limited(engine, &cfg, limit)?;
+                if preflight {
+                    validate_limited(engine, &cfg, limit)?;
+                }
                 Ok::<_, String>(cfg)
             })();
             match result {
@@ -559,6 +670,7 @@ fn spawn_inner(
     let core = Core {
         _running: running,
         relay: None,
+        port_notice: None,
         name,
         start: Instant::now(),
         http: p.http,
@@ -586,9 +698,7 @@ fn spawn_inner(
                 .chain(named)
                 .all(|port| {
                     let remaining = limit.remaining(Duration::from_millis(50));
-                    !remaining.is_zero()
-                        && TcpStream::connect_timeout(&([127, 0, 0, 1], port).into(), remaining)
-                            .is_ok()
+                    !remaining.is_zero() && crate::ingress::dial(port, remaining).is_ok()
                 });
         // The API can become available after the proxy listeners.
         // Only a real session needs it; short-lived latency probes do not.
@@ -619,7 +729,7 @@ fn counters_before(
     let max = Instant::now() + Duration::from_millis(350);
     let deadline = until.map_or(max, |t| t.min(max));
     let timeout = deadline.checked_duration_since(Instant::now())?;
-    let mut socket = TcpStream::connect_timeout(&([127, 0, 0, 1], port).into(), timeout).ok()?;
+    let (mut socket, _) = crate::ingress::dial(port, timeout).ok()?;
     socket
         .set_write_timeout(Some(deadline.checked_duration_since(Instant::now())?))
         .ok()?;
@@ -687,10 +797,24 @@ fn parse_counters(name: &str, response: &[u8]) -> Option<[u64; 2]> {
 #[cfg(test)]
 #[test]
 fn stalled_stats_stream_cannot_hold_startup_or_shutdown() {
-    let server = TcpListener::bind(("127.0.0.1", 0)).unwrap();
+    // Binding alone is not sufficient on Windows. Make sure the fixture
+    // is reachable and never hang the harness waiting for a missing client.
+    let server = crate::ingress::test_listener();
     let port = server.local_addr().unwrap().port();
     let sender = std::thread::spawn(move || {
-        let (mut s, _) = server.accept().unwrap();
+        let deadline = Instant::now() + Duration::from_secs(2);
+        let mut s = loop {
+            match server.accept() {
+                Ok((s, _)) => break s,
+                Err(e)
+                    if e.kind() == std::io::ErrorKind::WouldBlock && Instant::now() < deadline =>
+                {
+                    std::thread::sleep(Duration::from_millis(5));
+                }
+                Err(e) => panic!("mock stats connection failed: {e}"),
+            }
+        };
+        s.set_nonblocking(false).unwrap();
         s.set_read_timeout(Some(Duration::from_secs(2))).unwrap();
         let mut request = [0; 512];
         assert!(s.read(&mut request).unwrap() > 0);

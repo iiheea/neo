@@ -125,10 +125,10 @@ fn state_and_scope() {
     assert_eq!(p.backups.len(), 3);
     assert!(!p.replace("s1", vec![]));
     assert_eq!(p.nodes().count(), 4);
-    assert!(!p.ports("0", "10808"));
-    assert!(!p.ports("80", "80"));
-    assert!(!p.ports("-1", "65536"));
-    assert!(p.ports("45678", "45679"));
+    assert!(LocalPorts::parse("0", "10808").is_err());
+    assert!(LocalPorts::parse("80", "80").is_err());
+    assert!(LocalPorts::parse("-1", "65536").is_err());
+    LocalPorts::parse("45678", "45679").unwrap().apply(&mut p);
     assert_eq!(
         crate::runtime::quota("upload=2; download=7; total=16"),
         Some((9, 16))
@@ -166,7 +166,7 @@ fn node_view_legacy_explicit_all_and_subscription_lifecycle() {
     app.flush();
     let mut app = RainApp::load(path.clone());
     assert_eq!(app.p.node_scope(), "s1");
-    assert_eq!(app.p.node_filter, 2);
+    assert_eq!(app.p.node_filter, 0, "speed filters are session-only");
     app.p.subs[0].enabled = false;
     app.check_scope();
     assert_eq!(app.p.node_scope(), "s0");
@@ -362,11 +362,11 @@ fn loopback_core() {
     loopback_short_transfer(true);
 }
 fn loopback_short_transfer(cancel_launch: bool) {
-    let target = TcpListener::bind("127.0.0.1:0").unwrap();
+    let target = crate::ingress::test_listener();
     let port = target.local_addr().unwrap().port();
-    target.set_nonblocking(true).unwrap();
-    let a = TcpListener::bind("127.0.0.1:0").unwrap();
-    let (b, udp) = crate::core::socks_slot(0).unwrap();
+    let a = crate::ingress::test_listener();
+    let (b, udp) =
+        crate::ingress::internal(0, Default::default(), crate::core::socks_slot).unwrap();
     let p = Profile {
         http: a.local_addr().unwrap().port(),
         socks: b.local_addr().unwrap().port(),
@@ -404,7 +404,7 @@ fn loopback_short_transfer(cancel_launch: bool) {
         }
         panic!("no proxy request")
     });
-    let mut client = TcpStream::connect(("127.0.0.1", p.http)).unwrap();
+    let (mut client, _) = crate::ingress::dial(p.http, Duration::from_secs(2)).unwrap();
     client
         .set_read_timeout(Some(Duration::from_secs(5)))
         .unwrap();
@@ -518,6 +518,22 @@ fn local_refresh_and_cancel() {
     std::fs::remove_file(file).unwrap();
     std::fs::remove_dir(dir).unwrap();
 }
+
+#[test]
+fn readonly_subscription_refresh_does_not_enter_a_fake_busy_state() {
+    let mut app = RainApp::load(
+        std::env::temp_dir().join(format!("rain-readonly-refresh-{}.json", std::process::id())),
+    );
+    let ctx = Context::default();
+    app.p = test_profile();
+    app.readonly = true;
+    let id = app.p.subs[0].id.clone();
+    app.enqueue_refresh(&id, &ctx);
+    assert!(!app.refreshing(&id));
+    assert!(app.subscription_job.is_none());
+    assert!(app.toast.0.contains("只读"));
+}
+
 #[test]
 fn sing_box_local_start() {
     let a = TcpListener::bind("127.0.0.1:0").unwrap();
@@ -658,6 +674,103 @@ fn node_toolbar_boundaries() {
         }
     }
 }
+#[test]
+fn service_sheet_renders_one_action_and_all_twelve_rows_in_memory() {
+    let ctx = Context::default();
+    crate::load_windows_fonts(&ctx);
+    let mut app = RainApp::load(std::env::temp_dir().join("rain-service-sheet-unused.json"));
+    app.readonly = true;
+    app.animations = false;
+    app.network = Some(crate::network::Session::for_display());
+    app.open(Dialog::Services);
+    let glass = Glass::new(&app.p.optics);
+    let bounds = Rect::from_min_size(pos2(0., 0.), vec2(980., 680.));
+    let mut t = 0.;
+    for running in [true, false] {
+        app.sites = [128, -1, 91, -2, 110, 85, 125, 89, 23, 19, 40, 51];
+        if running {
+            app.sites[11] = 0;
+            app.service_job = Some(crate::runtime::Worker {
+                kernels: [false; crate::engine::Engine::ALL.len()],
+                receiver: std::sync::mpsc::channel().1,
+                ping_indices: None,
+                cancel: Default::default(),
+                total: SITES.len(),
+                done: 11,
+                kind: "service",
+                scope: String::new(),
+            });
+        } else {
+            app.service_job = None;
+        }
+        for frame in 0..3 {
+            t += 0.1;
+            app.tick = t;
+            let out = ctx.run(
+                RawInput {
+                    screen_rect: Some(bounds),
+                    time: Some(t),
+                    ..Default::default()
+                },
+                |ctx| app.dialogs(ctx, &glass, bounds),
+            );
+            if frame != 2 {
+                continue;
+            }
+            let labels = out
+                .shapes
+                .iter()
+                .filter_map(|s| {
+                    if let egui::Shape::Text(text) = &s.shape {
+                        Some((
+                            text.galley.job.text.as_str(),
+                            text.galley.rect.translate(text.pos.to_vec2()),
+                        ))
+                    } else {
+                        None
+                    }
+                })
+                .collect::<Vec<_>>();
+            let locate = |name: &str| {
+                labels
+                    .iter()
+                    .find(|(s, _)| *s == name)
+                    .unwrap_or_else(|| panic!("missing {name} in {labels:?}"))
+                    .1
+            };
+            let title = locate("连通性检测");
+            let count = locate(if running {
+                "检测中 11 / 12"
+            } else {
+                "10 / 12 有响应"
+            });
+            let button = locate(if running {
+                "停止检测"
+            } else {
+                "重新检测"
+            });
+            let close = ctx
+                .data(|d| d.get_temp::<Rect>(egui::Id::new("dialog-close")))
+                .unwrap();
+            assert!(title.right() < count.left() && count.right() < close.left());
+            for (name, _) in SITES {
+                let r = locate(name);
+                assert!(r.top() > title.bottom() && r.bottom() < button.top());
+            }
+            assert!(!labels.iter().any(|(s, _)| *s
+                == if running {
+                    "重新检测"
+                } else {
+                    "停止检测"
+                }));
+            assert!(
+                ctx.data(|d| d.get_temp::<Vec<Rect>>(egui::Id::new(("test-tabs", "method"))))
+                    .is_none()
+            );
+        }
+    }
+}
+
 #[test]
 fn modal_escape_and_motion_policy() {
     let ctx = Context::default();
@@ -1250,6 +1363,16 @@ fn render_scene(review: bool) {
                     "{name}: long latency clipped"
                 );
             }
+            if name.starts_with("ui032-port-rejection-") {
+                let (_, elided, clip, ink) = labels
+                    .iter()
+                    .find(|l| l.0 == app.toast.0)
+                    .expect("port rejection is visible");
+                assert!(
+                    !elided && clip.contains_rect(*ink) && bounds.contains_rect(*ink),
+                    "truncated port error {name}"
+                );
+            }
             if name == "ui032-general" {
                 for removed in [
                     "关闭时验证代理 HTTPS",
@@ -1290,6 +1413,9 @@ fn render_scene(review: bool) {
                     "关闭到托盘",
                     "SOCKS5",
                     "HTTP",
+                    "随机端口",
+                    "恢复默认",
+                    "保存端口",
                     "连接选项",
                     "修复系统代理",
                     "分流规则",
@@ -1357,22 +1483,8 @@ fn render_scene(review: bool) {
                         expected.push((hit(&ctx, ("engine", row, e.id())), e.label()));
                     }
                 }
-            } else if name.starts_with("center-services") || name.starts_with("center-steam") {
-                let steam = name.starts_with("center-steam");
-                let tabs = slots(&ctx, if steam { "steam-path" } else { "method" });
-                assert_eq!(tabs.len(), if steam { 3 } else { 2 });
-                expected.extend(tabs.into_iter().zip(["当前分流", "强制代理", "本机接入"]));
-                if steam {
-                    expected.push((hit(&ctx, "back-services"), "返回站点"));
-                    expected.push(if name.starts_with("center-steamclient") {
-                        (hit(&ctx, "watch-steam"), "开始观察")
-                    } else {
-                        (hit(&ctx, "run-steam"), "开始诊断")
-                    });
-                } else {
-                    expected.push((hit(&ctx, "steam-check"), "Steam 诊断"));
-                    expected.push((hit(&ctx, "check"), "开始检测"));
-                }
+            } else if name.starts_with("center-services") {
+                expected.push((hit(&ctx, "check"), "重新检测"));
             } else if name.starts_with("center-routing") {
                 expected.push((hit(&ctx, "lookup-route"), "查路径"));
                 for (i, label) in ["指定直连", "指定代理", "恢复自动"].into_iter().enumerate()
@@ -1384,6 +1496,8 @@ fn render_scene(review: bool) {
                     ("map", "协议内核"),
                     ("rule-editor", "分流规则"),
                     ("backup", "备用节点"),
+                    ("random-ports", "随机端口"),
+                    ("reset-ports", "恢复默认"),
                     ("save-ports", "保存端口"),
                 ] {
                     expected.push((hit(&ctx, id), caption));
@@ -1914,7 +2028,10 @@ fn render_scene(review: bool) {
         app.p.choose_engine("VMess", crate::engine::Engine::Xray);
         app.p
             .choose_engine("Shadowsocks", crate::engine::Engine::SingBox);
-        app.log(2, format!("订阅节点更新成功 · Rain {}", env!("CARGO_PKG_VERSION")));
+        app.log(
+            2,
+            format!("订阅节点更新成功 · Rain {}", env!("CARGO_PKG_VERSION")),
+        );
         app.log(1, "本地端口配置已保存".into());
         app.log(3, "检查连接 · HTTP / SOCKS5 · 12345".into());
         app.log(
@@ -2071,21 +2188,10 @@ fn render_scene(review: bool) {
         }
         app.dialog = None;
         app.page = 4;
-        for kind in [
-            "settings",
-            "picker",
-            "services",
-            "steam",
-            "steamclient",
-            "routing",
-        ] {
+        for kind in ["settings", "picker", "services", "routing"] {
             app.dialog = None;
             match kind {
                 "picker" => app.open(Dialog::Mapping),
-                "steam" | "steamclient" => {
-                    app.open(Dialog::Steam);
-                    app.steam.local = kind == "steamclient";
-                }
                 "routing" => app.open(Dialog::Routing),
                 "services" => {
                     app.page = 0;
@@ -3110,7 +3216,6 @@ fn render_scene(review: bool) {
         Dialog::Import,
         Dialog::Exit,
         Dialog::Services,
-        Dialog::Steam,
         Dialog::Routing,
         Dialog::Backup,
         Dialog::Mapping,
@@ -4221,6 +4326,19 @@ fn render_scene(review: bool) {
     }
     app.page = 4;
     app.setting = 0;
+    for width in [640, 1120] {
+        render(&mut app, width, 620, 1., "", vec![]);
+        app.notice("SOCKS5 65535 本机连接超时，未保存", true);
+        render(
+            &mut app,
+            width,
+            620,
+            1.,
+            &format!("ui032-port-rejection-{width}"),
+            vec![],
+        );
+        app.toast.1 = 0.;
+    }
     render(&mut app, 1120, 760, 1., "", vec![]);
     render(&mut app, 1120, 760, 1., "ui032-general", vec![]);
     let gap = hit(&ctx, ("network-setting", 0_usize)).center().y - hit(&ctx, "map").center().y;
@@ -4246,8 +4364,9 @@ fn render_scene(review: bool) {
     }
     app.download = None;
     app.readonly = false;
-    app.socks = "13461".into();
-    app.http = "13462".into();
+    let candidate = crate::ingress::random_ports(&[], &Default::default()).unwrap();
+    app.socks = candidate.socks.to_string();
+    app.http = candidate.http.to_string();
     app.animations = true;
     render(&mut app, 1120, 760, 1., "", vec![]);
     let pos = hit(&ctx, "save-ports").center();
@@ -4265,7 +4384,10 @@ fn render_scene(review: bool) {
     assert!(app.finish_mapping());
     assert_eq!(app.toast.0, "端口已保存");
     let reopened = Profile::read(&app.path).unwrap();
-    assert_eq!((reopened.socks, reopened.http), (13461, 13462));
+    assert_eq!(
+        (reopened.socks, reopened.http),
+        (candidate.socks, candidate.http)
+    );
     for i in 0..=70 {
         let name = if [4, 10, 22, 45, 70].contains(&i) {
             format!("ui032-toast-{i}")
